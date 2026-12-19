@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="全民國防測驗">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23163a5f'/><text x='50' y='68' font-size='56' text-anchor='middle'>🛡️</text></svg>">
+<meta name="theme-color" content="#0f2942">
+<title>114年全民國防教育線上模擬測驗系統（完整500題庫）</title>
+<style>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --primary: #163a5f;
+  --primary-light: #2563eb;
+  --primary-soft: #eff6ff;
+  --accent: #0ea5e9;
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --success-border: #6ee7b7;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-border: #fca5a5;
+  --warning: #d97706;
+  --warning-bg: #fffbeb;
+  --warning-border: #fcd34d;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.12);
+  --radius: 14px;
+  --nav-h: 64px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #131c31;
+  --surface-2: #1b2742;
+  --border: #263554;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-light: #60a5fa;
+  --primary-soft: rgba(59, 130, 246, 0.15);
+  --accent: #38bdf8;
+  --success: #10b981;
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --success-border: #059669;
+  --danger: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --danger-border: #dc2626;
+  --warning: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.15);
+  --warning-border: #d97706;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Helvetica Neue", sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, #0f2942 0%, #163a5f 100%);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  padding-top: env(safe-area-inset-top);
+}
+[data-theme="dark"] .topbar {
+  background: linear-gradient(135deg, #0a1428 0%, #112240 100%);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  height: 58px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+.brand-badge {
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.desktop-nav {
+  display: flex;
+  gap: 4px;
+}
+.desktop-nav button {
+  background: transparent;
+  color: rgba(255,255,255,0.82);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: inherit;
+}
+.desktop-nav button:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.desktop-nav button.active { background: rgba(255,255,255,0.22); color: #fff; }
+.theme-btn {
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.22);
+  color: #fff;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.theme-btn:hover { background: rgba(255,255,255,0.24); }
+
+/* Mobile Bottom Nav */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+}
+.mobile-nav-inner {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+}
+.mobile-nav button {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 2px;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  position: relative;
+}
+.mobile-nav button .ico { font-size: 1.25rem; line-height: 1.2; }
+.mobile-nav button.active { color: var(--primary-light); background: var(--primary-soft); }
+.nav-pill {
+  position: absolute;
+  top: 2px;
+  right: 12%;
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.desktop-pill {
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-left: 4px;
+}
+
+/* Main Container */
+.main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+/* Cards & Common UI */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.card-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.stat-val { font-size: 1.65rem; font-weight: 800; color: var(--primary-light); line-height: 1.2; }
+.stat-val.danger { color: var(--danger); }
+.stat-val.success { color: var(--success); }
+.stat-lbl { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; font-weight: 600; }
+
+.hero-card {
+  background: linear-gradient(135deg, #163a5f 0%, #1e40af 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  transition: transform 0.16s, box-shadow 0.16s;
+  border: none;
+  text-align: left;
+  font-family: inherit;
+}
+.hero-card.practice {
+  background: linear-gradient(135deg, #047857 0%, #0d9488 100%);
+}
+.hero-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22); }
+.hero-card h2 { margin: 0; font-size: 1.3rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.hero-card p { margin: 0; font-size: 0.92rem; opacity: 0.92; line-height: 1.55; }
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.2);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  width: fit-content;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 18px;
+  border-radius: 11px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+  font-family: inherit;
+  min-height: 44px;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--primary-light); color: #fff; }
+.btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-success { background: var(--success); color: #fff; }
+.btn-success:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn-outline:hover:not(:disabled) { background: var(--surface-2); border-color: var(--primary-light); }
+.btn-soft { background: var(--primary-soft); color: var(--primary-light); }
+.btn-sm { padding: 7px 12px; font-size: 0.84rem; min-height: 36px; border-radius: 9px; }
+.btn-block { width: 100%; }
+
+/* Rules Table */
+.rules-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.rules-table th, .rules-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.rules-table th {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+.rules-table tr:last-child td { border-bottom: none; font-weight: 800; background: var(--primary-soft); }
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.b-cat { background: var(--primary-soft); color: var(--primary-light); }
+.b-unit { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+.b-easy { background: var(--success-bg); color: var(--success); }
+.b-hard { background: var(--danger-bg); color: var(--danger); }
+.b-type { background: var(--warning-bg); color: var(--warning); }
+
+/* Form controls */
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 0.88rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s;
+  font-family: inherit;
+}
+.chip.active {
+  border-color: var(--primary-light);
+  background: var(--primary-soft);
+  color: var(--primary-light);
+}
+.input, .select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+}
+.input:focus, .select:focus { border-color: var(--primary-light); background: var(--surface); }
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  gap: 12px;
+}
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: var(--border);
+  border-radius: 999px;
+  transition: 0.2s;
+}
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+.switch input:checked + .slider { background: var(--primary-light); }
+.switch input:checked + .slider:before { transform: translateX(20px); }
+
+/* Quiz / Exam Bar */
+.quiz-sticky-bar {
+  position: sticky;
+  top: 58px;
+  z-index: 80;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.quiz-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.timer-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary-light);
+}
+.timer-box.warn { background: var(--warning-bg); color: var(--warning); }
+.timer-box.danger { background: var(--danger-bg); color: var(--danger); animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+.progress-track {
+  height: 7px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--primary-light);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* Question Card */
+.q-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.q-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.q-actions { display: flex; gap: 6px; }
+.icon-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+}
+.icon-btn.active-star { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-border); }
+.icon-btn.active-flag { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+
+.q-stem {
+  font-size: 1.14rem;
+  font-weight: 700;
+  line-height: 1.7;
+  margin: 0 0 18px;
+  color: var(--text);
+}
+.q-num-inline {
+  color: var(--primary-light);
+  margin-right: 6px;
+}
+
+/* Options */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.options-list.tf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.opt-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  min-height: 54px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.14s;
+  font-family: inherit;
+}
+.tf-grid .opt-btn {
+  justify-content: center;
+  align-items: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  min-height: 68px;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary-light); background: var(--primary-soft); }
+.opt-btn.selected { border-color: var(--primary-light); background: var(--primary-soft); font-weight: 700; }
+.opt-btn.correct { border-color: var(--success); background: var(--success-bg); color: var(--text); font-weight: 700; }
+.opt-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--text); font-weight: 700; }
+.opt-key {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+.opt-btn.selected .opt-key { background: var(--primary-light); color: #fff; border-color: var(--primary-light); }
+.opt-btn.correct .opt-key { background: var(--success); color: #fff; border-color: var(--success); }
+.opt-btn.wrong .opt-key { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+/* Explanation Box */
+.exp-box {
+  margin-top: 16px;
+  border-radius: 12px;
+  padding: 15px 16px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+}
+.exp-box.is-wrong {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+.exp-box.is-correct {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+.exp-head {
+  font-weight: 800;
+  font-size: 0.96rem;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.exp-text {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+.exp-source {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* Nav Controls */
+.quiz-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* Palette Grid */
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.pal-btn {
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  position: relative;
+  font-family: inherit;
+}
+.pal-btn.current { border-color: var(--primary-light); box-shadow: 0 0 0 2px var(--primary-soft); }
+.pal-btn.answered { background: var(--primary-soft); border-color: var(--primary-light); color: var(--primary-light); }
+.pal-btn.ok { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+.pal-btn.ng { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+.pal-btn.flagged::after {
+  content: "⚑";
+  position: absolute;
+  top: -5px;
+  right: -3px;
+  font-size: 0.72rem;
+  color: var(--danger);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.58);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Score Report */
+.score-hero {
+  text-align: center;
+  padding: 22px 16px;
+  background: linear-gradient(135deg, var(--primary-soft), var(--surface-2));
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.score-big {
+  font-size: 3.1rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--primary-light);
+}
+.score-big.pass { color: var(--success); }
+.score-big.fail { color: var(--danger); }
+
+.bar-row { margin-bottom: 12px; }
+.bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700; margin-bottom: 5px; }
+.bar-bg { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--primary-light); border-radius: 999px; }
+
+/* Bank item */
+.bank-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.bank-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 14px;
+  margin: 10px 0;
+  font-size: 0.93rem;
+}
+.bank-opt {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.bank-opt.is-ans {
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  font-weight: 700;
+}
+
+/* Tabs inside views */
+.subtabs {
+  display: flex;
+  gap: 6px;
+  background: var(--surface-2);
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+.subtabs button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.subtabs button.active {
+  background: var(--surface);
+  color: var(--primary-light);
+  box-shadow: var(--shadow);
+}
+
+.kbd-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 12px;
+}
+.hidden { display: none !important; }
+
+/* Responsive */
+.bank-filter-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+@media (max-width: 768px) {
+  .bank-filter-grid { grid-template-columns: 1fr 1fr; }
+  .bank-filter-grid input { grid-column: 1 / -1; }
+  .desktop-nav { display: none; }
+  .mobile-nav { display: block; }
+  .main { padding: 14px 12px calc(86px + env(safe-area-inset-bottom)); }
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .bank-opts { grid-template-columns: 1fr; }
+  .q-stem { font-size: 1.05rem; }
+  .kbd-hint { display: none; }
+  .brand span.brand-sub { display: none; }
+  .quiz-sticky-bar { top: 58px; padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" onclick="switchView('home')">
+      <span>🛡️ 全民國防模擬測驗</span>
+      <span class="brand-badge">114年 500題</span>
+    </div>
+    <nav class="desktop-nav" id="desktopNav">
+      <button data-view="home" class="active" onclick="switchView('home')">首頁</button>
+      <button data-view="exam" onclick="switchView('exam')">考試模式</button>
+      <button data-view="practice" onclick="switchView('practice')">不計時練習</button>
+      <button data-view="bank" onclick="switchView('bank')">完整題庫</button>
+      <button data-view="review" onclick="switchView('review')">錯題與紀錄<span class="desktop-pill hidden" id="desktopWrongPill">0</span></button>
+    </nav>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深淺色主題">🌙</button>
+  </div>
+</header>
+
+<main class="main" id="app"></main>
+
+<nav class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-inner">
+    <button data-view="home" class="active" onclick="switchView('home')"><span class="ico">🏠</span><span>首頁</span></button>
+    <button data-view="exam" onclick="switchView('exam')"><span class="ico">⏱️</span><span>考試</span></button>
+    <button data-view="practice" onclick="switchView('practice')"><span class="ico">📝</span><span>練習</span></button>
+    <button data-view="bank" onclick="switchView('bank')"><span class="ico">📚</span><span>題庫</span></button>
+    <button data-view="review" onclick="switchView('review')"><span class="ico">❌</span><span>錯題</span><span class="nav-pill hidden" id="mobileWrongPill">0</span></button>
+  </div>
+</nav>
+
+<div id="modalRoot"></div>
+
+<script>
+const QUESTIONS = [{"id":1,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":1,"q":"國家安全就是一個國家的安全狀態。","opts":null,"ans":"O","exp":""},{"id":2,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":2,"q":"科幻電影中，外星人入侵可視為大規模傳染性疾病的國家安全威脅。","opts":null,"ans":"X","exp":"外星人入侵應視為外敵入侵。"},{"id":3,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":3,"q":"冷戰結束後，國際政治進入全球化時代，國家安全的威脅也日趨減緩。","opts":null,"ans":"X","exp":"國家安全威脅的來源變得更複雜多元。"},{"id":4,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":4,"q":"國家安全威脅的根源並非僅由國內產生，而是受到區域情勢變化影響，使各國必須面對嚴重的國家安全議題。","opts":null,"ans":"O","exp":""},{"id":5,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":5,"q":"俗話說「出外靠朋友」，國家也是如此，友邦國家的維繫與支持，是國家安全的一環。","opts":null,"ans":"O","exp":""},{"id":6,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":6,"q":"全民國防是以「心防」為基礎的綜合安全防衛體系，達成維護國家安全，促進全民福祉。","opts":null,"ans":"O","exp":""},{"id":7,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":7,"q":"實施全民國防教育是為了推動全民的國防知識及全民防衛國家意識。","opts":null,"ans":"O","exp":""},{"id":8,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":8,"q":"全民國防教育的對象為高中學生，希望透過教育培育學子提早接受軍事訓練。","opts":null,"ans":"X","exp":"全民國防教育對象為全體人民，希望透過教育培育一群具備共同國防意志與齊一行動的人民。"},{"id":9,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":9,"q":"全民動員是為了因應國防軍事或緊急事變的需要，而將全國人力、物力、財力與精神力，由平時狀態轉變為戰時或非常時期的狀態。","opts":null,"ans":"O","exp":""},{"id":10,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":10,"q":"因為能貫徹全民國防的理念並加以實踐，以色列才能在列強環伺的環境下自立自強。","opts":null,"ans":"O","exp":""},{"id":11,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":11,"q":"以色列建國以來，因為獲得歐美國家在國防武器上大力的支持與供應，才能建構嚇阻其他國家的強大軍事力量。","opts":null,"ans":"X","exp":"以色列憑其快速高效的動員體系，建構嚇阻其他國家的強大軍事力量。"},{"id":12,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":12,"q":"全民國防教育為每個國家都應該重視而實踐，瑞士可以說是其中的典範與指標。","opts":null,"ans":"O","exp":""},{"id":13,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":13,"q":"為了達到潛移默化的教育效果，美軍常以多樣化、讓民眾樂於參與、容易接受的方式實施國防教育。","opts":null,"ans":"O","exp":""},{"id":14,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":14,"q":"新加坡依靠強大經濟力量，用以支持大量的常備部隊。","opts":null,"ans":"X","exp":"新加坡沒有龐大的常備部隊，依靠明確的國防戰略與國防預算有效運用，以維持著高素質的戰備力量。"},{"id":15,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":15,"q":"關於全民防衛的教育，即早教育教導，如小學階段便可教導關於防衛國家的意義，有利於全民防衛的意識的凝聚。","opts":null,"ans":"O","exp":""},{"id":16,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":16,"q":"中國大陸的國防教育法目的在強化愛國愛黨教育，控制人民，而非為了人民的權利、義務。","opts":null,"ans":"O","exp":""},{"id":17,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":17,"q":"國家安全概念的發展隨著關鍵事件的發生有所轉變，過去的國家安全大致等同軍事安全，強調發動戰爭來保衛國家；現階段的國家安全轉而重視政治、經濟、環境、能源等非軍事威脅。","opts":null,"ans":"O","exp":""},{"id":18,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":18,"q":"以色列與阿拉伯國家之間，因為宗教、領土、水源等問題，爆發大小戰爭不計其數，卻能一次次轉危為安，立足中東，關鍵在於其軍民強烈的憂患意識和高效快速的動員體系。","opts":null,"ans":"O","exp":""},{"id":19,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":19,"q":"瑞典位處兩次世界大戰的中心卻沒有捲入戰爭，原因在於該國相當重視國防教育，每個公民隨時都在準備打仗，不因中立地位而感到安逸。","opts":null,"ans":"X","exp":"應為瑞士。"},{"id":20,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"TF","num":20,"q":"美國 911 事件後，各國更加重視以傳統軍事威脅對國土安全的影響。","opts":null,"ans":"X","exp":"美國 911 事件後各國非常重視非軍事威脅對國土安全的影響，原本以因應傳統外交威脅為主的國家安全戰略內涵也隨之調整。"},{"id":21,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":1,"q":"國家安全源自於安全的概念，以何者為主體？","opts":["主權","國家","政府","人民"],"ans":"B","exp":"國家安全源自於安全的概念，以國家為主體，思考可能影響國家安全的威脅因素。"},{"id":22,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":2,"q":"哪一重大國際事件，使全球國家安全威脅升高？","opts":["伊斯蘭國崛起導致歐洲難民潮","義大利黑手黨横行，社會犯罪率高","蓋達組織發起美國雙子星大樓攻擊事件","北非突尼西亞茉莉花革命"],"ans":"C","exp":"美國 911 事件後，國際恐怖攻擊導致國家安全威脅升高。"},{"id":23,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":3,"q":"2023 年 10 月巴勒斯坦的哈瑪斯組織對以色列進行突襲，以色列隨即發動報復，使中東地區再度成為火藥庫。對於可能帶來的影響，選出錯誤的敘述","opts":["一旦印太區域因領土主權再發生衝突，區域國家將面臨爆發世界大戰的風險","因戰爭造成的全球性通貨膨脹、經濟蕭條讓國際情勢重回冷戰格局的可能性大增","各國積極尋求安全同盟防範戰爭","各國形成安全同盟可加強鄰國的安全感"],"ans":"D","exp":"由於各國努力尋求安全同盟防範戰爭，可能造成鄰國的不安全感，形成區域的「安全困境」。"},{"id":24,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":4,"q":"COVID-19 在 2020 年全球大流行，造成的死亡病例高達百萬，也使各國社會、經濟產業動盪不安。請問以上敘述包含哪些國家安全威脅？a.外敵入侵 b.重大天災 c.大規模傳染性疾病 d.經濟低迷 e.社會紊亂 f.環境與生態破壞","opts":["abc","bdf","cde","def"],"ans":"C","exp":""},{"id":25,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":5,"q":"何者不是容易影響國家安全的因素？","opts":["國家處於動亂狀態","天災人禍發生","人民生命財產無法獲得保障","知名偶像、政治人物的日常"],"ans":"D","exp":""},{"id":26,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":6,"q":"為因應中國大陸的威脅，下列何者不是我們應有的作為？","opts":["以總體性國家安全思考","建立團結的憂患意識","確保美日安保連線","結合全民資源與力量"],"ans":"C","exp":"中國大陸持續對我的全方位威脅，更需以總體性國家安全思考模式，結合全民資源與力量，建立憂患意識，防衛家園安全。"},{"id":27,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":7,"q":"下列何者不是全民國防的效益？","opts":["整合國防實力","支持國防建設","凝聚全民向心力","取代國軍的工作"],"ans":"D","exp":""},{"id":28,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":8,"q":"全民國防的基本理念為何？","opts":["國家安全為國軍的責任","國防建設由科技人員參與","國家安全人人有責","國防建設靠政府"],"ans":"C","exp":"全民國防的基本理念為「國家安全人人有責、國防建設人人參與」。"},{"id":29,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":9,"q":"下列何者為全民國防教育的第一階段？","opts":["普及國防常識","建構防衛意識","落實國防政策","驗證動員機制"],"ans":"A","exp":""},{"id":30,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":10,"q":"下列何者為全民國防教育的第二階段？","opts":["普及國防常識","建構防衛意識","落實國防政策","驗證動員機制"],"ans":"B","exp":""},{"id":31,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":11,"q":"下列何者為全民國防教育的第三階段？","opts":["普及國防常識","建構防衛意識","落實國防政策","驗證動員機制"],"ans":"C","exp":""},{"id":32,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":12,"q":"我國全民國防教育日為每年","opts":["9月 21 日","8 月 14 日","9 月 3 日","9 月 27日"],"ans":"C","exp":"8 月 14 日為空軍節，9 月 21 日為國家防災日， 9 月 27 日為青年節。"},{"id":33,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":13,"q":"國防建設的強化除了硬體的軍備武器，精神戰力與國防共識也是重要的一環。其中精神戰力和「心防」大有關聯，透過國際新聞建立憂患意識，除了體認國家安全的重要性，也達到「知己知彼」的心理建設；而吸收資訊的同時，也需留意訊息的真偽，以免被假新聞誤導。閱讀上文後，請選出錯誤的敘述","opts":["透過國際新聞，可以了解其他國家的軍備實力和制度","假新聞的目的是為了誤導大眾","正確媒體識讀也是建立心防的一環","國防建設中最重要的是軍備武器的發展"],"ans":"D","exp":"國防建設需有軍備武器、精神戰力與國防共識。"},{"id":34,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":14,"q":"未來戰爭型態，敵人打擊的不再只是我方軍事力量，下列何者也是目標之一？","opts":["儲備軍事院校","民間關鍵基礎設施","國際生存空間","環境民生設施"],"ans":"B","exp":""},{"id":35,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":15,"q":"以色列是在二戰後由哪一個族群所新建立的國家，周遭圍繞著敵對的阿拉伯國家？","opts":["基督教","維京人","猶太人","羅馬人"],"ans":"C","exp":""},{"id":36,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":16,"q":"瑞士能在世界大戰中全身而退，與何者沒有直接關係？","opts":["發達的精細工業","許多國家需瑞士經濟資助，方能有足夠軍費","中立國的身分","堅實的動員體系所建構出的嚇阻力量"],"ans":"A","exp":""},{"id":37,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":17,"q":"瑞士時刻備戰的團結意志有哪兩項特色？","opts":["國防教育與資訊作戰","軍事動員與全民心防","國防教育與全民心防","全民心防與資訊作戰"],"ans":"C","exp":""},{"id":38,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":18,"q":"何者不是中國大陸制定國防教育法的主要目的？","opts":["弱化資本主義教育","發揚愛國主義精神","促進國防建設","促進社會主義精神文明建設"],"ans":"A","exp":""},{"id":39,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":19,"q":"美國引導人民樹立責任義務觀念，將保衛國家和（　　）視為主要職責與作為公民的社會責任。","opts":["軍事發展","民族利益","民族融合","文化強權"],"ans":"B","exp":""},{"id":40,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":20,"q":"下列關於美國國防教育體系的敘述，何者正確？","opts":["將國防教育的重點放在社會教育","中小學有軍事、國防知識課程","預備役軍官訓練團為美軍現役軍官的重要來源","候補軍官學校用來補充常備軍官的不足"],"ans":"B","exp":"美國國防教育的重點在青少年教育和未來國防人才的培養；美軍現役少尉軍官來自候補軍官學校；預備役軍官訓練團結業後部分服現役，以補充常備軍官的不足。"},{"id":41,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":21,"q":"美國非常重視（　　），建立軍事機構與民間院校、科技單位結合的軍事科研體制。","opts":["軍事訓練創新","軍事教育普及","科技研發機構","國防教育的研究"],"ans":"D","exp":""},{"id":42,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":22,"q":"安全的概念，小至個人及國家，大至國際及全人類，要達到客觀上的絕對安全狀態，幾乎不可能，且各種安全問題之間會互相轉化及影響，因此，探討安全問題必須掌握重點。請問：下列何者並非探討安全問題時應掌握的重點？","opts":["採取哪些作法，才能快速解決威脅","確認威脅的來源、種類","威脅可大可小，由誰來維護安全格外重要","釐清個人面對安全問題的態度"],"ans":"D","exp":"探討安全問題必須掌握的重點：主體是誰：安全問題涉及個人、國家、國際或是全人類，必須先界定釐清；威脅的存在：有威脅探討安全才有意義，因此必須確認威脅的來源、種類等。誰來維護：威脅可大可小，由誰來維護安全就顯得格外重要；如何維護：要透過和採取哪些作法，才能快速解決威脅。"},{"id":43,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":23,"q":"下列何者為當前全球主流的國防概念？","opts":["寓兵於民","全民防衛","全民皆兵","全民國防"],"ans":"D","exp":"「全民國防」是當前全球主流的國防概念，以軍民一體、文武合一的形式，不分平時或戰時，將有形武力、民間可用資源與精神意志合而為一的總體國防力量。"},{"id":44,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":24,"q":"下列有關全民國防的敘述，何者有誤？","opts":["是西方國家前瞻性的國防概念","採取軍民一體、文武合一的形式","是將有形武力、民間可用資源與精神意志合而為一的總體國防力量","平日應落實全民國防，威脅來臨時，能藉由軍民總體戰力，使國家快速轉危為安"],"ans":"A","exp":"「全民國防」是當前全球主流的國防概念。"},{"id":45,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":25,"q":"下列何者並非推展全民國防的途徑？","opts":["寒暑期戰鬥營","政府機關實習","有獎徵答","儀隊競賽"],"ans":"B","exp":"推展全民國防的途徑包括寒暑期戰鬥營、南沙研習營、海報徵選、儀隊競賽、創意愛國歌曲競賽、全民國防教育有獎徵答、社群媒體及節目、實彈射擊體驗、全民國防知性之旅、活化各地眷村戰爭地景保存。"},{"id":46,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":26,"q":"下列有關以色列的全民國防特色，何者敘述有誤？","opts":["以色列每逢特定節日都會舉行活動宣揚民族英雄的功績，教育人民不要忘記歷史","政府投入大量預算支持國防工業與科技發展","民間公司團體自費修築或更新國防教育場域","以色列兵役法規定，凡年滿 18 歲的公民，無特殊情況都要應召服役"],"ans":"C","exp":"政府每年撥款結合社會集資，修築或更新國防教育場域。"},{"id":47,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":27,"q":"下列何者並非新加坡的「全體防衛」所涵蓋的面向？","opts":["軍事防衛","社區防衛","經濟防衛","數位防衛"],"ans":"B","exp":"新加坡的「全體防衛」原先涵蓋五大面向，包含：軍事防衛、民間防衛、經濟防衛、社會防衛、心理防衛，隨著科技與時代進步，近年加入「數位防衛」，藉此提醒大眾培養良好的網路使用習慣，對假訊息提高警覺，並提升媒體素養，藉此鞏固抵禦資訊戰威脅的能力。"},{"id":48,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":28,"q":"下列何者「非」新加坡的全民國防理念？","opts":["戰時以擊退來犯敵軍與確保國家安全為目的","維護領土主權的完整","平時嚇阻假想敵國的侵略","確保新加坡民主精神穩定發展"],"ans":"D","exp":"新加坡的國防理念是「確保新加坡和平穩定發展，維護領土主權的完整」。"},{"id":49,"unit":"第一單元 全民國防概論","diff":"易","cat":"全民國防","type":"MC","num":29,"q":"有關美國的國防教育，下列敘述何者正確？","opts":["形式多元，例如曾運用好萊塢電影提升美軍招募成效","軍隊實力堅強，因此不重視國防教育，只強調軍人的軍事訓練","每年 5 月第 3 個星期六為「追悼紀念日」，提醒民眾居安思危","政府在世界各地進行的戰事常受到美國人反對，對於戰亡軍人並無特別紀念活動"],"ans":"A","exp":"美國擁有當今世界上最強的軍事實力，同時也相當重視國防教育；每年 5 月第 3 個星期六為「武裝部隊日」，向民眾展現各式現代化武器裝備；在戰爭中喪命的美國軍人受到多數國民崇敬，城鎮街道或武器裝備以英雄名字命名。"},{"id":50,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"TF","num":1,"q":"根據馬斯洛的需求理論，滿足基本需求與安全是最為基礎的；國家也是如此，由此可見國家安全的重要性。","opts":null,"ans":"O","exp":""},{"id":51,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"TF","num":2,"q":"小明除了在國防課程格外認真，對國防建設、國艦國造等議題也十分關心，並利用暑假期間參加暑期戰鬥營，透過活動建立國家安全的認知與共識，是學生能夠體現支持全民國防的一種表現。","opts":null,"ans":"O","exp":""},{"id":52,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"TF","num":3,"q":"在戰鬥（爭）開始前，我們往往可以看到指揮官激勵人心的演說，其實這也是一種全民國防教育的手段，旨在建立國人的憂患意識、鞏固全民心防，與激勵己方戰鬥意志。","opts":null,"ans":"O","exp":""},{"id":53,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"TF","num":4,"q":"讓政府及社會各組織了解自身的能力與功能，建立確實的防衛動員體系，為全民國防教育的效益。","opts":null,"ans":"O","exp":""},{"id":54,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"TF","num":5,"q":"國防建設與防衛作戰的準備工作應以精良的軍備武器為優先考量，是總體防衛作戰的基礎。","opts":null,"ans":"X","exp":"除軍備武器，尚需精神戰力與國防共識為重要的基礎，堅強心理防線，保持堅定意志。"},{"id":55,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"TF","num":6,"q":"以色列擅長將戰爭的殘酷，以紀念碑、博物館等方式融入教育中，讓每個人都能意識到自己肩負的重責大任，藉以維繫其民族精神。","opts":null,"ans":"O","exp":""},{"id":56,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"TF","num":7,"q":"美國崇尚英雄主義，如：電影中的超級英雄。藉由對英雄的推崇與尊敬，引導人民樹立責任義務觀念，將保衛國家視為公民的社會責任。","opts":null,"ans":"O","exp":""},{"id":57,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"TF","num":8,"q":"美國大學院校設立預備軍官訓練團（ROTC），以補充常備軍官的不足，是美國獨有的軍官培養方式。","opts":null,"ans":"X","exp":"我國也有 ROTC 軍官訓練團的制度。"},{"id":58,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"TF","num":9,"q":"新加坡大部份僱主會將員工服役時的成就列為陞遷與考核的依據。","opts":null,"ans":"O","exp":""},{"id":59,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"TF","num":10,"q":"新加坡全民防衛與教育的內涵，早先從中學便開始教育，至高中時則另開設其他相關課程。","opts":null,"ans":"X","exp":"新加坡從小學便開始教導「防衛新加坡的意義」。"},{"id":60,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"MC","num":1,"q":"關於國家安全的挑戰何者正確？","opts":["國家安全的維護需要全民的支持與配合","維護國家安全是警察的責任","冷戰結束後國家安全的威脅來源變得單純","今日國家的安全挑戰多為戰爭、軍事威脅"],"ans":"A","exp":""},{"id":61,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"MC","num":2,"q":"全民國防是以什麼奠定根基，以軍事作戰為核心？","opts":["民防","保防","心防","消防"],"ans":"C","exp":"全民國防是以「心防」奠定根基，以「軍事作戰」為核心，以「民防」達成加乘效果，以「全民動員」作為防衛作戰成敗的關鍵，四者缺一不可。"},{"id":62,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"MC","num":3,"q":"近年來政府大力推行，邀請全體國人共襄盛舉的全民國防教育活動有哪些？ a.創意愛國歌曲競賽 b.全國高中儀隊競賽 c.四個月軍事訓練 d.寒暑假戰鬥營 e.南沙研習營f.軍事要地導覽","opts":["abcd","abde","bcef","acdf"],"ans":"B","exp":"全民國防教育活動包括國防體驗之旅的小小戰士體驗營、學校申請營區參訪、國防科學營、寒暑假戰鬥營、南沙研習營、高中職校儀隊競賽、國防知性之旅的營區、敦睦支隊開放等。"},{"id":63,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"MC","num":4,"q":"全民國防成功關鍵在於","opts":["培養高素質軍隊與抗敵意志","建構強力軍武戰隊嚇阻敵軍","有效運用全民有形及無形的資源","動員廣大民眾進行群眾戰"],"ans":"C","exp":""},{"id":64,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"MC","num":5,"q":"如何實現全民動員的常態化與制度化？","opts":["加重高中生全民國防學科比重，灌輸全民動員觀念","透過外交手段結交友邦建立軍事互助","強化軍隊戰技體能等專業能力，強化國軍實力","透過全民國防教育，建立防衛動員體系並讓民眾習於動員應變機制"],"ans":"D","exp":"透過全民國防教育，讓政府及社會各組織了解自身的能力與功能，掌握資源供需，有效建立確實的防衛動員體系，讓民眾習於動員應變機制。只要習慣養成，就會使動員體系與任務形成常態，將有助於處理任何緊急事件。"},{"id":65,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"MC","num":6,"q":"何者不是以色列「全民武裝」軍事力量的特色？","opts":["男女皆須服兵役","以志願役為主，戰力堅強可靠","預備役部隊人數眾多、裝備精良","有類似「民團」的準軍事組織"],"ans":"B","exp":"以色列實行以義務役為主的徵兵制。"},{"id":66,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"MC","num":7,"q":"瑞士生活中有何特色與其國防息息相關？","opts":["隨處可見牛羊漫步，多為田園景象，都會區綠能發達","分布不均且不連貫的地下坑道","醫院分布密集","隨處可見軍事碉堡且時時儲備糧食和武器"],"ans":"D","exp":"瑞士有大量祕密掩體和庇護所，建築物均須附設核防護室，許多民眾也擁有槍砲彈藥以因應突如其來的戰禍或核災。"},{"id":67,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"MC","num":8,"q":"下列何者不是中國大陸實施全民國防教育的目的？","opts":["精緻國防知識","培訓軍事技能","培育國防後備人才","激發愛國熱情"],"ans":"A","exp":"中國大陸實施全民國防教育的目的在於普及國防知識、培訓軍事技能、培育國防後備人才、激發愛國熱情、強化國防觀念、增強民族自尊心、自信心、自豪感和凝聚力、向心力、提高公民履行國防義務的自覺性為基本任務等。"},{"id":68,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"MC","num":9,"q":"課堂上介紹了多個國家在全民國防理念的實踐經驗，課後小獅和同學們聊起自己印象深刻的內容，以下是他們的對話，請選出錯誤的敘述","opts":["以色列不分男女，全民皆兵，政府每年會有專款進行國防教育場所和內容更新，但軍人的社會價值沒有特別高","瑞士政府發給每個家庭「民防手冊」，教導人民發生戰爭時應如何行動，建立大眾的國防觀念","美國建立完善的國防教育體系，也透過多種傳播媒介，如軍事電影，增強國人的全民國防觀念","新加坡為小型國家，雖無法擁有高額國防預算，但憑藉高素質的戰備力量，仍能實現堅強的自我防衛"],"ans":"A","exp":"以色列公民的社會地位來自戰功或軍隊經歷，在軍隊付出愈多、表現愈好，在社會上愈受到尊重且更有發展性。"},{"id":69,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"MC","num":10,"q":"有關主觀安全的意涵，下列何者敘述正確？","opts":["人們的一種心理狀態和感受，通常是絕對的狀態","可透過和他人或與自身經驗相比較","能夠防禦各種威脅可稱為安全","是一種無須懼怕威脅侵犯的狀態"],"ans":"B","exp":"主觀的安全指人們的一種心理狀態和感受，通常是相對的狀態，可透過和他人或與自身經驗相比較，認為受威脅侵犯較小，恐懼感較低，則可稱為安全。能夠防禦各種威脅，或是受威脅後有足夠的修復及再生能力，使得人們完全無須懼怕威脅侵犯的狀態，為客觀安全的安全。"},{"id":70,"unit":"第一單元 全民國防概論","diff":"難","cat":"全民國防","type":"MC","num":11,"q":"下列何者為新加坡的國防教育特色？","opts":["「全體防衛」涵蓋軍事防衛、心理防衛、數位防衛三大面向","新加坡是全球海陸交通樞紐，具備豐富資源與戰略縱深","從小學就開始教導「防衛新加坡的意義」","總體防衛教育在軍中實施，以義務役男和職業軍人為對象"],"ans":"C","exp":"「全體防衛」涵蓋六大面向：軍事防衛、民間防衛、經濟防衛、社會防衛、心理防衛、數位防衛；新加坡是全球海陸交通樞紐，但缺乏資源與戰略縱深，高度仰賴國際貿易所得。因此需建構充足國防戰力，促進與他國的軍事合作關係；新加坡國防教育以促進人民團結意識與灌輸對國家應當擔負的責任為目的，總體防衛教育不僅在軍中實施，也以一般國民為對象。"},{"id":71,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":1,"q":"極地氣候造成的熱浪、暴雨、洪災、野火災害頻傳，危及人類生命財產安全。","opts":null,"ans":"X","exp":"應為極端氣候。"},{"id":72,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":2,"q":"新興傳染病快速增加，甚至出現抗藥性捲土重來，對衛生安全和社會心理安全都產生危機。","opts":null,"ans":"O","exp":""},{"id":73,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":3,"q":"「中」印貿易戰讓各國重新檢視與中國大陸、印度之間的科技、經貿合作關係。","opts":null,"ans":"X","exp":"應為美「中」貿易戰。"},{"id":74,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":4,"q":"在地緣政治方面，俄烏戰爭造成長年中立的國家改變立場，是基於強大鄰國做出必要讓步。","opts":null,"ans":"O","exp":""},{"id":75,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":5,"q":"美國透過軍事武力恫嚇，迫使中國大陸與美國達成雙邊貿易第一階段協議，美「中」貿易戰獲得緩解。","opts":null,"ans":"X","exp":"美國透過提高產品關稅迫使中國大陸與美國達成雙邊貿易第一階段協議。"},{"id":76,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":6,"q":"美「中」貿易戰及疫情使全球貿易及金融市場波動，也導致國際大廠遷徙等影響。","opts":null,"ans":"O","exp":""},{"id":77,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":7,"q":"北約將日、韓、澳、越四個國家統稱為「亞太四夥伴」。","opts":null,"ans":"X","exp":"應為日、韓、澳、紐。"},{"id":78,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":8,"q":"中國大陸從 2013 年開始推動「一帶一路」倡議，受到內部經濟萎縮及各國負面反應後，許多國家已紛紛修訂或退出此計畫。","opts":null,"ans":"O","exp":""},{"id":79,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":9,"q":"美韓簽署協議在南韓部署核子潛艦，南韓強化與北約國家合作後，北韓更進一步與俄羅斯合作。","opts":null,"ans":"O","exp":""},{"id":80,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":10,"q":"美國為重申對南海主權之爭國家的戰略保證，以「護航行動」派遣軍艦與轟炸機進入人工島礁領海範圍，凸顯對島礁擴建的法律爭議。","opts":null,"ans":"X","exp":"應為「航行自由行動」。"},{"id":81,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":11,"q":"雖然「中」印之間定期舉行軍長級談判，避免軍事衝突爆發，但只要雙方對主權問題無法退讓，邊界衝突爆發的危機仍難以化解。","opts":null,"ans":"O","exp":""},{"id":82,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":12,"q":"反獨促統、以軍事武力恫嚇反對臺獨，另以經貿文化手段促進統一，是中國大陸對我國一貫的政策。","opts":null,"ans":"O","exp":""},{"id":83,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":13,"q":"中國大陸提供我國人更多的就業、就學機會，是基於國際友好、互惠，不應刻意拒絕、反對。","opts":null,"ans":"X","exp":"中國大陸對臺加強各種優惠及拉攏措施，主要在拉攏臺灣民心。"},{"id":84,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":14,"q":"因為「中」、美貿易戰凸顯了中國大陸在晶片等關鍵科技上缺乏能量與人才，進而將目標轉向我國，剽竊我國科技專利或吸收人才。","opts":null,"ans":"O","exp":""},{"id":85,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":15,"q":"中國大陸強硬通過港版國安法後，香港在法治與安全形同「一國一制」。","opts":null,"ans":"O","exp":""},{"id":86,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":16,"q":"我國在國際經濟組織活動受限，未來在發展中的跨亞太經濟圈也可能失去重大的經濟利益與優勢。","opts":null,"ans":"X","exp":"應為跨太平洋經濟圈。"},{"id":87,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":17,"q":"就地理位置而言，我國位居第二島鏈核心，對亞太地區的交通、戰略上，都有極重要之地位。","opts":null,"ans":"X","exp":"我國位居於第一島鏈核心。"},{"id":88,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":18,"q":"只要晶片產能留在臺灣，全球主要需求國家不願臺海發生戰事，便可降低戰爭風險。","opts":null,"ans":"O","exp":""},{"id":89,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":19,"q":"除地緣價值外，我國在自由、民主、人權、法治的價值基礎上，結合理念相近的美國、日本，加強交流並拓展安全合作。","opts":null,"ans":"O","exp":""},{"id":90,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":20,"q":"面對全球經濟變動，供應鏈重組，我推動「四大核心戰略產業」，驅動新世代產業成長。","opts":null,"ans":"X","exp":"應為「六大核心戰略產業」。"},{"id":91,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":21,"q":"我國致力參與國際人道救援，即是以軟性影響力維持區域和平穩定的重要一環。","opts":null,"ans":"O","exp":""},{"id":92,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":22,"q":"國家安全戰略的定位、層次與內涵，不會因為外在環境變動而不同。","opts":null,"ans":"X","exp":"會因為外在環境變動而不同。"},{"id":93,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":23,"q":"美「中」貿易戰、科技戰仍然是影響美「中」關係的重要變數。","opts":null,"ans":"O","exp":""},{"id":94,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":24,"q":"不論面對傳統武力攻擊或非傳統破壞性攻擊，為有效維護基礎設施，須強化安全防護的政策規畫與指揮機制，才能使危機帶來的損害降到最低。","opts":null,"ans":"O","exp":""},{"id":95,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":25,"q":"隨著資訊科技的發展，針對網路系統的犯罪行為也與日俱增，常見的就是駭客攻擊。","opts":null,"ans":"O","exp":""},{"id":96,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":26,"q":"2022 年俄羅斯入侵烏克蘭，不僅造成烏克蘭生靈塗炭，更造成全世界的能源和糧食危機。","opts":null,"ans":"O","exp":""},{"id":97,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":27,"q":"北韓長期發展核武器及大規模毀滅性武器，頻繁試射與試爆影響東北亞安全情勢。","opts":null,"ans":"O","exp":""},{"id":98,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":28,"q":"2017 年美國將「印太戰略」列入國家安全戰略，正式定調為國家安全戰略，以「自由開放的印太區域」為理念，藉由與該區域的盟友和夥伴加強合作，企圖圍堵俄羅斯逐漸擴張的勢力。","opts":null,"ans":"X","exp":"「印太戰略」以「自由開放的印太區域」為理念，企圖圍堵中國大陸逐漸擴張的勢力。"},{"id":99,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":29,"q":"面對中國大陸軍事擴張，澳洲、印度和美國成立三方安全夥伴（AUKUS），澳洲將獲得核潛艦技術，構築美國新印太戰略聯盟合作。","opts":null,"ans":"X","exp":"澳洲、英國和美國成立澳英美三方安全夥伴（AUKUS），澳洲將獲美、英核潛艦技術。"},{"id":100,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":30,"q":"近年中國大陸東部戰區因應臺海形勢變化而進行「特別軍事行動」，在臺灣周圍海域實施軍事演習，讓區域緊張情勢急遽升級。","opts":null,"ans":"X","exp":"中國大陸東部戰區「常態化軍事行動」，戰機與船艦越過海峽中線、入侵我防空別區，更在臺灣周圍海域實施軍事演習，恐嚇意味明顯，讓區域緊張情勢急遽升級。"},{"id":101,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":31,"q":"中國大提出陸 31 條、26 條惠臺措施其實也是一種統戰手段，我國不得不提防，不可僅看到表面的利益。","opts":null,"ans":"O","exp":""},{"id":102,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":32,"q":"中國大陸以機艦侵擾、網路威脅、認知戰等未達戰爭門檻的手段，對我國進行「紅色地帶威脅」。不僅消耗我方戰力，也動搖民心士氣，企圖達成「不戰奪臺」。","opts":null,"ans":"X","exp":"應為「灰色地帶威脅」。"},{"id":103,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":33,"q":"我國在地緣戰略、國際供應鏈的重要性，成為我國能與他國博弈和競合的籌碼。","opts":null,"ans":"O","exp":""},{"id":104,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":34,"q":"全球航路中，臺灣地處東亞與太平洋地區的重要節點，同時扼控巴士海峽與麻六甲海峽，又位居聯繫太平洋與印度洋各國海上交通的重要樞紐。","opts":null,"ans":"X","exp":"臺灣同時控扼巴士海峽與臺灣海峽間的水道。"},{"id":105,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":35,"q":"海巡署隸屬於國防部，負責海域及海岸巡防。治安、護漁、救難、保育、海洋事務，為海巡署五大核心任務。","opts":null,"ans":"X","exp":"海巡署隸屬於行政院海洋委員會，負責海域及海岸巡防。"},{"id":106,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":36,"q":"全球化之下，海洋政策的發展，關乎國家安全。我國 2020 國家海洋政策白皮書提出六大面向的政策目標，期能建構繁榮永續的海洋國家。","opts":null,"ans":"O","exp":""},{"id":107,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":37,"q":"臺灣位在第一島鏈中心，具備戰略價值，對中國大陸而言，若能掌控臺灣周邊海域航道，獲取臺灣資源，在軍事、政治及經濟等層面，都具有強烈的戰略意義。","opts":null,"ans":"O","exp":""},{"id":108,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":38,"q":"南海周邊各國因對於南海諸島礁的主權歸屬、海域畫分和權利主張時有爭議。我國面對南海主權爭端中，提出「和平倡議」，以維持區域和平穩定為優先。","opts":null,"ans":"O","exp":""},{"id":109,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":39,"q":"「國家安全戰略」是一個國家為了捍衛國家利益與生存發展，經由國家安全機制的運作，所擬定的一系列策略作為，各國維護國家利益的優先順序均相同。","opts":null,"ans":"X","exp":"「國家安全戰略」是一個國家為了捍衛國家利益與生存發展，經由國家 安全機制的運作，所擬定的一系列策略作為。各國基於地理環境、歷史文化背景，安全威脅各不相同，維護國家利益的優先順序也各異。"},{"id":110,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"TF","num":40,"q":"全臺各地的老舊眷村或軍事戰地遺址，透過文化創意產業設立文化區規畫主題展覽，呈現文化紋理與時代氛圍，保護國防文物，傳承戰地軍史文化，作為全民國防教育管道。","opts":null,"ans":"O","exp":""},{"id":111,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":1,"q":"近年來，哪一戰事造成能源與糧食危機，衝擊全球經濟，各國也擔心中國大陸藉此機會擴張？","opts":["以巴衝突","以哈戰爭","蘇丹衝突","俄烏戰爭"],"ans":"D","exp":""},{"id":112,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":2,"q":"中國大陸透過「一帶一路」倡議，擴大對哪些地方的影響力？","opts":["亞洲、非洲、歐洲及東太平洋","亞洲、非洲、歐洲及南太平洋","亞洲、非洲、歐洲及西太平洋","亞洲、非洲、歐洲及北太平洋"],"ans":"B","exp":""},{"id":113,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":3,"q":"習近平上任之後，何者不是中國大陸積極強化的軍備發展？","opts":["擴建萬噸級船艦","擴建航空母艦","擴建兩棲攻擊艦","發展各式近程飛彈與極音速飛彈"],"ans":"D","exp":"發展各式中程飛彈與極音速飛彈。"},{"id":114,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":4,"q":"中國大陸半導體產業發展快速，美國透過以下何者對其投資設限？","opts":["貿易制裁法","晶片與科學法","國防戰略法","科技保護法"],"ans":"B","exp":""},{"id":115,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":5,"q":"下列何項不是極端氣候所造成的？","opts":["暴雨","野火災害","熱浪","物種增加"],"ans":"D","exp":""},{"id":116,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":6,"q":"我國預計於 113 年針對排碳大戶開徵碳費，哪種行業不在其列？","opts":["電力","媒體","水泥","半導體"],"ans":"B","exp":""},{"id":117,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":7,"q":"美國「911 事件」後，雖在短暫時間完成反恐軍事行動，但漫長綏靖與肅清恐怖份子的行動，造成了什麼影響？","opts":["經濟衰退與國防危機","政治動盪與經濟衰退","生態衝擊與科技斷層","國力衰退與軍隊損失"],"ans":"D","exp":""},{"id":118,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":8,"q":"21 世紀出現許多前所未見的新興傳染病，對人類生命安全造成重大威脅，以下何者為非？","opts":["茲卡病毒感染症，疫情自中南美洲擴散蔓延到東北亞國家","COVID-19 在全球爆發大流行，導致社會不安與經濟衰退","SARS 的疫情衝擊東亞國家經濟，GDP 大幅下滑","禽流感、非洲豬瘟的大規模感染，使家禽家畜死亡，造成物價上揚"],"ans":"A","exp":"茲卡病毒感染症，疫情自中南美洲擴散蔓延到東南亞國家。"},{"id":119,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":9,"q":"美「中」貿易戰與戰略競爭讓各國重新檢視，不包含下列何者？","opts":["美「中」之間的經貿合作","地緣政治衝突","疫情的影響","美「中」之間的科技合作"],"ans":"C","exp":""},{"id":120,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":10,"q":"以下哪個區域衝突事件，演變為世界大戰的可能性較低？","opts":["「中」印邊境衝突","俄烏戰爭的爆發","中東以色列及哈瑪斯的衝突","臺海緊張情勢緊繃"],"ans":"A","exp":""},{"id":121,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":11,"q":"何國打破外交不結盟傳統，於 2024 年成功加入北約？","opts":["瑞士","芬蘭","丹麥","瑞典"],"ans":"D","exp":""},{"id":122,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":12,"q":"什麼原因使全球貿易及金融市場波動，導致國際大廠遷徙等影響？","opts":["美「中」貿易戰及疫情","「中」日貿易戰","美俄貿易戰","俄烏戰爭"],"ans":"A","exp":""},{"id":123,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":13,"q":"美國「911 事件」後，時任總統小布希將當時支持國際恐怖主義的哪些國家稱為邪惡軸心國家？a.伊拉克 b.俄羅斯 c.北韓 d.伊朗 e.烏克蘭. f 印度","opts":["cef","acd","cbd","bef"],"ans":"B","exp":""},{"id":124,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":14,"q":"從地緣政治來看， 「中」俄基於大國利益，主導極權聯盟，對抗以何為首的聯盟？","opts":["美國、歐盟","伊朗、北韓","美國、北約","北韓、北約"],"ans":"C","exp":""},{"id":125,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":15,"q":"北約將哪四個國家統稱為「亞太四夥伴」？","opts":["中、日、韓、澳","日、韓、澳、紐","日、越、澳、紐","中、日、印、韓"],"ans":"B","exp":""},{"id":126,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":16,"q":"美韓簽署協議在南韓部署核子潛艦，南韓強化與北約國家合作後，北韓更進一步與何國合作？","opts":["日本","烏克蘭","俄羅斯","中國大陸"],"ans":"C","exp":""},{"id":127,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":17,"q":"釣魚臺列嶼在行政上屬我國何縣市？","opts":["宜蘭縣","花蓮縣","基隆市","臺東縣"],"ans":"A","exp":""},{"id":128,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":18,"q":"菲律賓總統小馬可仕上任後，原本期待與中國大陸經濟合作，卻政策改變，是因為中國大陸在何議題上步步進逼？","opts":["東海主權","核武發展","擴張軍備","南海主權"],"ans":"D","exp":""},{"id":129,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":19,"q":"中國大陸讓南海島礁成為前進軍事基地，下列何者不是在南海島礁上的作為？","opts":["擴建民生設施","部署船艦","部署防空飛彈","部署軍機"],"ans":"A","exp":"應為擴建軍事設施。"},{"id":130,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":20,"q":"「中」印邊界衝突爆發的危機難以化解，其主因為何？","opts":["一帶一路倡議未讓經濟復甦","關稅問題未解","具有人數優勢的解放軍占上風","主權問題無法退讓"],"ans":"D","exp":""},{"id":131,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":21,"q":"何者不是中國大陸對我常見的手法？","opts":["軍事武力恫嚇","經貿文化促統","提升黨國形象","和平統一、一國兩制"],"ans":"C","exp":""},{"id":132,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":22,"q":"中國大陸對臺加強各種優惠及拉攏措施，主要目的為何？","opts":["促進兩岸交流","拉攏臺灣民心","影響國際輿論","資源互通共享"],"ans":"B","exp":""},{"id":133,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":23,"q":"109 年中國大陸通過哪一項制度或律法，使香港在法治與安全形同「一國一制」？","opts":["一帶一路","港版國安法","反分裂法","惠港措施"],"ans":"B","exp":""},{"id":134,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":24,"q":"臺灣在何處不論地緣位置，經貿實力與民主自由典範的發展，都扮演重要角色？","opts":["西太平洋","東太平洋","中國大陸外海","南太平洋"],"ans":"A","exp":""},{"id":135,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":25,"q":"在全球航路中，臺灣地處東亞與太平洋地區的重要節點，同時扼控","opts":["印度洋與南太平洋之間","巴士海峽與宮古海峽之間","巴士海峽與臺灣海峽之間","宮古海峽與臺灣海峽水道之間"],"ans":"C","exp":""},{"id":136,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":26,"q":"我國何種產業的優勢在世界居於領先的地位，至少在五年內各國也無法追上？","opts":["綠能產業","資安產業","半導體產業","國防及產略產業"],"ans":"C","exp":"應為半導體產業。"},{"id":137,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":27,"q":"我國軟性影響力維持區域和平穩定，未來可持續與區域內先進國家加強資安合作，是屬於哪一方面的軟性影響力？","opts":["維護資訊安全","堅持自由、民主、人權的普世價值","致力參與國際人道救援","自由創新經濟動能"],"ans":"A","exp":""},{"id":138,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":28,"q":"以下敘述何者不符合臺灣軟性影響力？","opts":["遵守不生產、不發展、不取得、不儲存、不使用核子武器等國際非核擴散規範","持續實踐民主、自由、和平的普世價值，與美國、日本等世界民主社群國家共同合作，發揮民主軟實力","設有國家中山科學研究院，持續研發軍武裝備，壯大建軍實力","推動「六大核心戰略產業」，驅動新世代產業成長"],"ans":"C","exp":"研發軍武裝備屬於軍事實力，為硬實力。"},{"id":139,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":29,"q":"在外交戰略方面，我國所推動的何項策略關注於跟周邊國家的短期經貿利益與長遠關係？","opts":["新南向政策","新南攻政策","新南侵政策","新南海政策"],"ans":"A","exp":""},{"id":140,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":30,"q":"暴風雪、龍捲風等天然重大災害類的電影應歸類為何種安全威脅？","opts":["環境與生態安全","文化安全","衛生安全","經濟與金融貿易安全"],"ans":"A","exp":""},{"id":141,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":31,"q":"自然環境保育、動植物的復育，屬於","opts":["心理安全","衛生安全","文化安全","環境與生態安全"],"ans":"D","exp":""},{"id":142,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":32,"q":"下列有關國家傳統安全威脅的敘述，何者正確？","opts":["在非傳統安全思維中，國家安全等同於軍事安全","美國不承諾放棄使用核武，對我國防安全威脅與日俱增","在傳統安全思維中，發展強大的武力和軍備是維護國家安全最佳的方法","若兩個國家呈現對立狀態，軍事衝突是唯一解決之道"],"ans":"C","exp":"在傳統安全思維中，國家安全等同於軍事安全，故發展強大的武力和軍備是維護國家安全最佳的方法；我國面臨的軍事安全威脅主要來自於中國大陸不承諾放棄使用武力統一，對我國防安全威脅與日俱增；當兩國因對立狀態，而無法以外交或政治談判方式解決時，會演變成軍事衝突。"},{"id":143,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":33,"q":"非傳統安全威脅正逐步取代傳統軍事戰爭的危險，成為各國生存發展所面臨的主要威脅，特別是網路安全威脅事件時有所聞，對於國家、企業及個人影響甚深。以下哪一種作法不能降低網路威脅風險？","opts":["加強網路防護","培養資安意識","公用電腦儲存登入資訊以免忘記密碼","做好個人資安管理"],"ans":"C","exp":"做好個人資安管理，培養資安意識，加強網路防護能提升網路安全。使用公用電腦避免儲存登入資訊，使用完畢應登出帳號。"},{"id":144,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":34,"q":"毒品氾濫問題是全球關注的焦點，被視為非傳統安全威脅。關於毒品造成的危害，下列敘述何者有誤？","opts":["毒品氾濫為難解的社會問題","以食物包裝偽裝，讓人防不勝防","毒品造成少子女化問題","跨國毒品犯罪形式複雜，成為國安問題"],"ans":"C","exp":"造成少子女化現象的成因複雜，包括晚婚的趨勢及結婚率的降低、生育年齡的延後、育兒成本的增加、高房價對結婚率及家庭經濟的影響等，皆是造成少子女化的成因。"},{"id":145,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":35,"q":"下列有關非傳統安全威脅的描述，何者不正確？","opts":["駭客攻擊藉由癱瘓網站、竊取資料等手法，引起社會恐慌，對經濟產業造成衝擊","新型態的恐怖攻擊朝向單獨化、個人化，並運用媒體網路等方式，宣揚極端思想，鼓吹暴力行動","動物疫病傳染問題與國家安全威脅無關","跨國毒品犯罪形式複雜，成為國安問題"],"ans":"C","exp":"動物疫病傳染問題如非洲豬瘟、口蹄疫、禽流感及牛結節疹等，都直接或間接影響經濟與社會安定，屬於非傳統安全威脅。"},{"id":146,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":36,"q":"有關俄烏戰爭的情況，下列敘述何者正確？","opts":["俄烏戰爭造成全世界的金融危機，俄羅斯因此受到西方世界同聲譴責","各國紛紛投入物資、軍武援助俄羅斯","為二戰後歐洲最大規模的戰爭","以美國為首的北大西洋公約組織聯軍出兵，和俄羅斯陣營持續交火中"],"ans":"C","exp":"2022 年俄烏造成全世界的能源和糧食危機，俄羅斯受到西方世界同聲譴責；西方各國、歐盟投入物資、軍武援助烏克蘭，提供人道救援，北大西洋公約組織並未直接參戰。"},{"id":147,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":37,"q":"有關兩韓對峙的情況，下列敘述何者正確？","opts":["南韓長期發展核武器及大規模毀滅性武器，頻繁試射與試爆影響東北亞安全情勢","2023 年，去核談判得到突破性進展，兩韓局勢和緩","南韓與日本加強聯合軍演，反制北韓濫射飛彈","2022 年北韓發射大量飛彈，飛越南、北韓分界線，是韓戰以來首例"],"ans":"C","exp":"北韓長期發展核武器及大規模毀滅性武器，頻繁的試射與試爆影響東北亞安全情勢；兩韓互稱彼此為敵人，加劇邊境緊張情勢；南韓與美國加強聯合軍演。"},{"id":148,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":38,"q":"中國大陸威權統治下的「中國夢」、 「強軍夢」，對國際情勢增添許多變數，近年以什麼方式在傳統安全領域滲透非洲、中、南美洲、南太平洋群島，引起西方各國關注？","opts":["軍事侵略","核武威脅","締結姊妹市","金援方式"],"ans":"D","exp":""},{"id":149,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":39,"q":"美國政府藉由「印太戰略」試圖維持印太區域秩序，有關美國印太戰略的演進與概念，下列敘述何者正確？","opts":["因 2001 年 911 事件開啟序幕","2018 美國成立太平洋司令部，投入維持區域安全","強調「自由開放的印太區域」為理念","藉以強化區域盟友加強合作，圍堵俄羅斯的擴張"],"ans":"C","exp":"2017 年美國將印太戰略列入國家安全戰略；2018 年美國將太平洋司令部改為印太司令部，持續投入維持印太地區的穩定局勢，強調支 持自由開放的國際秩序，反對威權政權的脅迫，圍堵中國大陸的擴張。"},{"id":150,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":40,"q":"為因應中國大陸軍事擴張，2021 年 AUKUS 成立，藉以構築美國新印太戰略聯盟合作機制。請問 AUKUS 由哪三個國家共同成立？","opts":["澳、日、英","澳、英、美","日、英、美","印、澳、美"],"ans":"B","exp":"面對中國大陸軍事擴張，澳洲、英國和美國成立「澳英美三方安全夥伴」 （AUKUS）。"},{"id":151,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":41,"q":"2016 年後，中國大陸在軍事與政治上對我國採取不友善的敵對態度，縮限與臺灣之間的交流。以下有關臺海衝突現況，何者有誤？","opts":["中國大陸南部戰區因應臺海形勢變化而進行「緊急事態軍事行動」","戰機與船艦多次越過海峽中線","在國際場合，中國大陸對臺灣的打壓持續加劇","在經濟、藝術文化、運動賽事等非官方的場合處處設限"],"ans":"A","exp":"中國大陸東部戰區因應臺海形勢變化而進行「常態化軍事行動」。"},{"id":152,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":42,"q":"因應中國大陸在南海島礁擴建軍事設施，美國透過什麼方式，抗衡中國大陸的南海島礁軍事化？","opts":["發聲明嚴正譴責","持續執行航行自由行動，派遣軍艦航經南海海域","加重中國大陸貿易關稅","指派軍事人員登島插旗"],"ans":"B","exp":""},{"id":153,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":43,"q":"2024年5月，我國防部發布新聞稿，表示一艘美艦由北向南航經臺灣海峽，國軍全程掌握周邊海、空域動態，狀況正常。通過臺海後，這艘美艦持續航行至南海的西沙群島海域，引發中國大陸抗議。請問美國海軍可能在執行何種任務？","opts":["聯合軍演","航行自由行動","侵入中國大陸防空識別","南海國有化"],"ans":"B","exp":"針對南海主權爭議，美國持續執行「航行自由行動」任務，透過與東南亞的盟邦、夥伴合作，共同抗衡中國大陸南海島礁軍事化建設等相關作為。"},{"id":154,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":44,"q":"下列何者不是中國大陸積極且強硬爭奪南海主權的手段？","opts":["填海造陸","在南海海域擴大監控及軍事投射能力","發射飛彈擊沉菲律賓海警船","南海島礁軍事化"],"ans":"C","exp":"中國大陸海警船與菲律賓船隻屢次於南海海域發生正面衝突，雙方船隻碰撞，中國大陸噴射高壓水柱企圖驅逐菲船。"},{"id":155,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":45,"q":"2023年5月印度正式超越中國大陸，成為全世界最多人口國家。關於印度的崛起，何者敘述不正確？","opts":["印度已成為世界前三大經濟體","為「四方安全對話」 （Quad）成員之一","具備生產核武器的能力","成為美國印太戰略的關鍵"],"ans":"A","exp":"2022 年，印度 GDP 正式超越英國，成為世界第五大經濟體。"},{"id":156,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":46,"q":"為加強美國半導體晶片的生產、研發能力，降低美國對其他國家的依賴，美國於 2022 年通過（　　），藉以加強管制中國大陸晶片。","opts":["臺美旅行法","反制共產中國","晶片與科學法案","生物安全法案"],"ans":"C","exp":"2022 年美國通過晶片與科學法案，加強管制中國大陸晶片。"},{"id":157,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":47,"q":"「島鏈」是美國在 1951 年冷戰時，為了防止亞洲東岸共產主義擴張所提出的軍事戰略。臺灣位於第一島鏈的中樞，具有重要戰略地位，請問下列何者沒有位在第一島鏈？","opts":["琉球群島","菲律賓","關島","馬來西亞"],"ans":"C","exp":"關島為第二島鏈。"},{"id":158,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":48,"q":"「島鏈」是美國在 1951 年冷戰時，為了防止亞洲東岸共產主義擴張所提出的軍事戰略。請問下列哪一個國家位在第一島鏈的中樞？","opts":["日本","中華民國","印度","馬來西亞"],"ans":"B","exp":""},{"id":159,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":49,"q":"在外交戰略方面，我國所推動的何項策略關注於跟周邊國家的短期經貿利益與長遠關係？","opts":["新南向政策","新南攻政策","新南侵政策","新南海政策"],"ans":"A","exp":""},{"id":160,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":50,"q":"舉凡非洲豬瘟、COVID-19 等，特別是人類有感染疑慮的疫病，較不適合歸類於何種安全威脅？","opts":["生態安全","文化安全","環境安全","衛生安全"],"ans":"B","exp":""},{"id":161,"unit":"第二單元 國際情勢與國家安全","diff":"易","cat":"國防政策","type":"MC","num":51,"q":"每年約 10 月是流感疫苗施打的期程，此一作為是為了保障","opts":["生態安全","心理安全","衛生安全","環境安全"],"ans":"C","exp":""},{"id":162,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":1,"q":"評估與了解一個國家政策的轉變，除了內部因素外，最重要的還有國際情勢與戰略環境的變化。","opts":null,"ans":"O","exp":""},{"id":163,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":2,"q":"促成印太國家在安全機制上的合作契機，是有鑑於歐洲爆發難民潮，印太地區國家的防範作為。","opts":null,"ans":"X","exp":"促成印太國家在安全機制上合作的主因是中國大陸軍事崛起與周邊領海主權問題。"},{"id":164,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":3,"q":"近年中國大陸常態性派遣大型海警船、軍機至釣魚臺海空域巡弋，頻繁活動，海軍軍艦穿梭宮古水道，就是在強化對東海的掌控及遠程兵力投射能力。","opts":null,"ans":"O","exp":""},{"id":165,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":4,"q":"印度 2019 年取消喀什米爾自治權、改由中央管轄後，與新疆接壤的拉達克地區加勒萬河谷頻頻出現「中」印以石頭及棍棒互毆情況，雙方多次談判未果，軍事衝突仍不斷上演。","opts":null,"ans":"X","exp":"「中」印談判後，雙方已撤回到原來的實際控制線。"},{"id":166,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":5,"q":"中國大陸持續釋出善意，依九二共識的基礎，持續推動兩岸關係和平穩定發展。","opts":null,"ans":"X","exp":"中國大陸以未完成「九二共識」的答卷為由，暫停兩岸的制度性交往。"},{"id":167,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":6,"q":"中國大陸近年來頻繁以海警及海上民兵對臺灣周邊海域進行擾亂行動，並以各式飛機侵入我防空識別區，目的在對我國下最後通牒。","opts":null,"ans":"X","exp":"其融合軍事武力威懾及增加對臺影響力及控制力的行為，屬於灰色地帶行動的運用。"},{"id":168,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":7,"q":"因為中國大陸採取對外資緊縮政策，以反間諜法控制外媒及外資，已造成外資轉移到東南亞及印度。","opts":null,"ans":"O","exp":""},{"id":169,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":8,"q":"中國大陸欲通過港版國安法，後被美、英等國強烈關注而暫停，維持落實「一國兩制」政策。","opts":null,"ans":"X","exp":"中國大陸強硬通過港版國安法，美、英等國非常關切，雖然透過協助移民或關注權益的法案，恐仍對香港人民被損害的自由無助益。"},{"id":170,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":9,"q":"以港版國安法為鑑，中國大陸可能會對我國同樣採取強硬態度，企圖推動臺灣版「一國兩制」，沒收我國的民主自由制度與價值。","opts":null,"ans":"O","exp":""},{"id":171,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":10,"q":"中國大陸以維護主權與領土完整為理由，將「臺灣問題」定義為政治問題，並以此作為發展國際關係與外交的重要原則，打壓我國外交生存空間。","opts":null,"ans":"X","exp":"應為內政問題。"},{"id":172,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":11,"q":"全球航路中，臺灣地處東亞與太平洋地區的重要節點，同時扼控巴士海峽與麻六甲海峽，又位居聯繫太平洋與印度洋各國海上交通的重要樞紐。","opts":null,"ans":"X","exp":"臺灣同時扼控巴士海峽與臺灣海峽水道之間。"},{"id":173,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":12,"q":"臺灣位居南海、東海、西太平洋的中心位置，美、日「亞太戰略觀」提出後，我國地緣政治將具有一定的影響力。","opts":null,"ans":"X","exp":"應為印太戰略觀。"},{"id":174,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":13,"q":"雖然我國向來與美、日等國友好，可藉優越的戰略地位與價值，成為區域爆發軍事衝突時的安全夥伴；但不能過度依賴外援，仍須自力自強。","opts":null,"ans":"O","exp":""},{"id":175,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":14,"q":"我國軟性影響力維持區域和平穩定，其中不包含資訊產業。","opts":null,"ans":"X","exp":"我國資訊產業已具備世界級資安人才、硬體技術及網路安全防護經驗，未來可持續與區域及先進國家加強資安合作。"},{"id":176,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":15,"q":"當美「中」戰略對峙持續升高時，兩國在全球區域的競爭也會升高，僅影響臺海。","opts":null,"ans":"X","exp":"影響不僅在臺海，也會擴及到印太。"},{"id":177,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":16,"q":"我國已經完成國土防衛法、國土復育條例等各種法制建構，確保生態環境、水土資源及山川不再被破壞。","opts":null,"ans":"X","exp":"應為國土計畫法、國土復育條例。"},{"id":178,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":17,"q":"據聯合國統計，敘利亞內戰目前是 21 世紀死亡人數最多的戰爭，並引發塔利班恐怖組織興起、人權與難民問題、古文明遺跡保存等棘手考驗。","opts":null,"ans":"X","exp":"敘利亞內戰造成恐怖組織伊斯蘭國（ISIS）興起。"},{"id":179,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":18,"q":"美國政府為了加強在南太平洋地區的影響力，承諾為太平洋島國提供大額援助，以解決氣候、健康和海上安全問題，並加強與英國、法國等的聯繫。","opts":null,"ans":"X","exp":"加強與日本、澳洲和印度等美國夥伴的聯繫。"},{"id":180,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":19,"q":"中國大陸對臺威脅日趨嚴峻，我國當務之急，要持續建立更完善的「對稱作戰」機制，針對中國大陸的弱點實施精準打擊。","opts":null,"ans":"X","exp":"我國當務之急，要持續建立更完善的「不對稱作戰」機制，針對中國大陸的弱點實施精準打擊，並且提升國軍人力素質，朝現代化、科技化及專業化發展。"},{"id":181,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"TF","num":20,"q":"面對中國大陸的威脅，我國應全面加強社會溝通，凝聚九二共識，團結內部，以維護國家安全與社會安定。","opts":null,"ans":"X","exp":"全面加強社會溝通，凝聚人民對兩岸政策共識，團結內部，以一致行動捍衛國家主權，防制中國大陸對我進行輿論操弄、社會滲透等，以維護國家安全與社會安定。"},{"id":182,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":1,"q":"美「中」雙方在科技方面競爭更為激烈，對此，美國採取科技制裁政策，以下何者正確？","opts":["2018 年，中國大陸通訊大廠華為因從事間諜活動，時任美國總統川普禁止政府機構使用華為系統、設備","2020 年 11 月，川普禁止美國企業投資「國防部認定為『中共軍事企業』的公司」","2022 年拜登政府上臺後，與日本及法國協議，合作封鎖中國大陸高科技產業","2023 年美國通過晶片法案，將對中國大陸從事半導體和人工智慧等先進技術開發的企業實施投資限制"],"ans":"B","exp":"2018 年，時任美國總統川普禁止政府機構使用華為系統、設備和服務。2022 年拜登政府上臺後，與日本及荷蘭協議，合作封鎖中國大陸高科技產業。2023 年美國通過國防授權法修正案，晶片法案為 2022 年簽署。"},{"id":183,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":2,"q":"俄烏戰爭中，關於俄羅斯的勝敗，下列敘述何者正確？","opts":["若俄羅斯戰勝，占領烏克蘭，將危及歐洲國家安全","若俄羅斯挫敗，可能造成俄羅斯分裂","若俄羅斯戰勝，歐盟成員必須擴大規模，重建安全秩序","若俄羅斯挫敗，將會升高美俄之間的戰略競爭，然而俄羅斯也可能升高核戰風險"],"ans":"B","exp":"若俄羅斯戰勝，取得戰爭勝利，占領烏克蘭，將危及歐洲及北約國家安全，影響美國外交政策，北約成員必須擴大規模，重建安全秩序。若俄羅斯挫敗，可能造成俄羅斯分裂，北約向東擴展，重塑全球地緣政治版圖，美國將戰略重點置於印太，升高美「中」之間的戰略競爭，然而俄羅斯也可能升高核戰風險。"},{"id":184,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":3,"q":"下列何者不是中國大陸崛起的衝擊？","opts":["在東海爭議島礁填海造陸","發展各式中程飛彈與極音速飛彈","擴建航空母艦","增加核彈頭數量"],"ans":"A","exp":"在南海爭議島礁填海造陸。"},{"id":185,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":4,"q":"中國大陸創造出不同於西方世界民主自由體制與資本主義結合的發展模式稱為？","opts":["上海模式","華盛頓模式","北京模式","中國模式"],"ans":"C","exp":""},{"id":186,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":5,"q":"下列何者不是 COVID-19 疫情爆發後，美國與中國大陸進入新冷戰階段的原因？","opts":["美國對「中」特定產業與科技實施更嚴格的制裁","拜登上任後並未改變對「中」政策","美國要求跨國企業返國投資","美國利用科技戰的優勢，施壓中國大陸以獲得更多利益"],"ans":"D","exp":"美國利用貿易戰的優勢，施壓中國大陸以獲得更多利益。"},{"id":187,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":6,"q":"關於中國大陸「一帶一路」倡議後的轉折與影響，下列何者有誤？","opts":["涵蓋中亞、中東、歐陸、非洲國家及南海、印度洋","許多國家紛紛修訂或退出此計畫","受到美「中」關係惡化、中國大陸專制體制等因素，在東歐地區的投資變得敏感","藉此成功抵制美國的影響力"],"ans":"D","exp":"在美「中」戰略對峙及中國大陸實質意圖下已產生轉折，因為無法立即廢止大型計畫，大而無當的「一帶一路」就成為拖累中國大陸經濟的重擔之一。"},{"id":188,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":7,"q":"以下何者不是「中」菲南海爭議與衝突？","opts":["中國大陸阻撓菲在南海專屬經濟海域進行整補","「中」菲軍艦數度在東海對峙","中國大陸企圖清除菲刻意擱淺在仁愛礁以伸張主權的軍艦","中國大陸海警及民兵船封鎖具主權爭議的南海島礁"],"ans":"B","exp":"「中」菲軍艦數度在南海對峙。"},{"id":189,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":8,"q":"下列關於後疫情時代對印太區域國家的影響，何者有誤？","opts":["美國對「中」採取強硬態度","為維持地緣戰略利益，必須跟隨美國「印太戰略」指導","改變過去「經濟靠中國、安全靠美國」的策略","強化與中國大陸安全合作"],"ans":"D","exp":"除了與美國簽訂同盟協議國家外，其他印太國家也因中國大陸的擴張，將逐步強化與美安全合作。"},{"id":190,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":9,"q":"下列何者不是中國大陸對我灰色地帶行動？","opts":["派遣大型海警船、軍機至釣魚臺海空域巡弋","影響我國對外海空運輸","海上民兵擾亂我國周邊海域","各式飛機侵入我國西南防空識別區"],"ans":"A","exp":"因「中」、日東海主權爭端，中國大陸常態性派遣大型海警船、軍機至釣魚臺海空域巡弋，是強化對東海的掌控及遠程兵力投射能力。"},{"id":191,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":10,"q":"臺灣在地理位置上十分獨特，是中國大陸東出第一島鍵的關鍵，對周邊海域國家的影響力也不容小覷。下列何者不正確？","opts":["南可掌握呂宋島近海航運","位居太平洋與印度洋各國海上交通樞紐","可向東控制日本、韓國的西南航線","可串連中國大陸南北兩大海域──黃海和南海"],"ans":"D","exp":"應為南海和東海。"},{"id":192,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":11,"q":"從資安戰略發展來看，政府本身除了從法規治理出發，還要重視相關事項才能有效進行，以下何者為非？","opts":["推動防禦、應變與復原","產業投資環境與綠能意識","物聯網安全","重視關鍵基礎建設安全"],"ans":"B","exp":"應為產業資安環境與資安意識。"},{"id":193,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":12,"q":"連續劇裡，男主角運用高科技資訊器材操控、規避監視器，成功取得機密資料。此類場景凸顯出何者的重要性？","opts":["建構能於虛擬網路世界作戰的作戰單位","資安人員培訓，加強其本職專長","資訊與科技安全的維護與確保","建立高強度防火牆，將企圖不法之徒拒於門外，使其不得其門而入"],"ans":"C","exp":""},{"id":194,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":13,"q":"非傳統安全威脅是一種「新的安全威脅」，是一種發生在傳統戰場以外的安全威脅，例如以極端方式的恐怖攻擊，造成社會恐慌，危害公共安全。下列哪一事件的發生開啟全球反恐戰爭序幕？","opts":["伊拉克入侵科威特","非洲索馬利亞汽車炸彈攻擊","美國波音767 撞上紐約世貿中心北塔","法國查理周刊事件"],"ans":"C","exp":"911 事件為 2001 蓋達組織恐怖分子劫持架民航客機，衝撞美國世貿中心雙塔的自殺式恐怖攻擊，開啟全球反恐戰爭序幕。非洲索馬利亞首都摩加迪汽車炸彈攻擊事件頻傳，2017 年曾造成 500 多人死亡，是索馬利亞史上最嚴重汽車炸彈攻擊；2015 年法國的諷刺刊物《查理周刊》的巴黎總部遭遇的恐怖攻擊，導致主編在內 12 死 11 傷。槍擊事件後百萬民眾走上街頭，傳達反恐怖主義，並支持言論自由與尊重多元文化。"},{"id":195,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":14,"q":"21 世紀是資訊的世代，人類生活無法脫離電腦、手機與網路，由於高度依賴網路，網路系統的犯罪行為也與日俱增。以下有關「網路安全」的論述，何者有誤？","opts":["駭客攻擊是最常見的方式","只有政府機關與軍事機構才會遭受攻擊","駭客藉由癱瘓網站、竊取資料，引起社會恐慌","做好個人資安管理，培養資安意識，加強網路防護很重要"],"ans":"B","exp":"網路威脅風險不分領域，如教育與研究機構、政府與軍事機構、醫療保健機構、網路服務和通訊業等都是高風險產業。"},{"id":196,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":15,"q":"關於國家安全的挑戰敘述，何者正確？","opts":["過去國家安全著重於保護領土的完整性","非傳統安全威脅面向單一","冷戰結束後，國家安全的威脅來源變得單純","今日各國的安全挑戰多為戰爭、軍事威脅"],"ans":"A","exp":"非傳統安全各個面向間相互影響，具備互動性、廣泛性、多樣性、突發性的特性；冷戰結束後，非傳統安全威脅逐漸成為多數國家面臨的主要威脅， 「新興安全威脅」成為現代國家安全的重點，如恐怖攻擊、天然災害、疾病傳染、網路安全、毒品威脅、經濟安全、環境威脅。"},{"id":197,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":16,"q":"有關阿富汗戰爭及政局的變化，下列敘述何者正確？","opts":["受阿拉伯之春影響，由民眾抗議引發","美國、北約聯軍、蓋達組織、塔利班間爆發的戰爭，象徵全球反恐戰爭的開始","歷時 20 餘年，至今仍未落幕","2021 年美軍和北約軍隊全面從阿富汗撤軍，阿富汗政權回歸政府軍"],"ans":"B","exp":"阿富汗戰爭始於美國對於 911 事件的反擊；2021 年美軍和北約軍隊全面從阿富汗撤軍，塔利班趁勢擊潰政府軍，重新取回阿富汗政權。"},{"id":198,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":17,"q":"面積約 4.4 平方公里的釣魚臺列嶼隸屬於我國宜蘭縣頭城鎮大溪里，長久以來中國大陸與日本均聲稱擁有釣魚臺列嶼的主權，並使用具爭議性作法強調其主權，請問哪一選項敘述有誤？","opts":["中國大陸派遣航公務船、武裝海景船、軍機進入釣魚臺列嶼周邊海空域巡弋","日本海上保安廳部署大型巡邏船警戒","日本自衛隊戰機緊急升空攔截我國軍機","日本於 2012 年將釣魚臺列嶼「國有化」"],"ans":"A","exp":"中國大陸積極派遣公務船和武裝海警船、軍機進入釣魚臺列嶼周邊海空域巡弋，日本自衛隊戰機緊急升空攔截中國大陸軍機。"},{"id":199,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":18,"q":"中國大陸認知戰藉由操作真假難辨的消息，製造臺灣內部紛擾，破壞社會信任，削弱我國防衛意志，以達成對中國大陸有利的態勢。下列何者不是中國大陸常見的認知戰手段？","opts":["協力模式：透過在地協力者，潛伏國內，鎖定特定民眾散布假消息","農場模式：以網路內容農場，製造、散播不實訊息，並以演算法擴散","粉紅模式：由推崇中國大陸極權主義的「小粉紅」於網路傳播資訊","內宣模式：官方藉由傳統媒體對內宣傳"],"ans":"D","exp":"依據國防部報告，中國大陸認知戰主要手段有四：外宣模式、粉紅模式、農場模式、協力模式。外宣模式為透過官方和非官方故事，以軟性訴求「說好中國故事」提升中國大陸形象。"},{"id":200,"unit":"第二單元 國際情勢與國家安全","diff":"難","cat":"國防政策","type":"MC","num":19,"q":"「國家海洋政策白皮書」以永續為核心， 「建構生態、安全、繁榮的永續海洋國家」為願景，並提出建構區域戰略思維，保衛海域主權權益等六大政策目標。下列何者並非白皮書中所強調的主張？","opts":["海洋權益維護與治理","海洋科研與技發展","海岸開發與海上觀光","海洋保育與環境保護"],"ans":"C","exp":"海洋權益維護與治理、海上安全與海域治安、海洋保育與環境保護、海洋產業發展與創新、海洋文教與人才培訓、海洋科研與技術發展。"},{"id":201,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":1,"q":"國防政策可以反映國家國防體制運作的目的與取向，另一方面還可以透過國防政策的單一化，爭取國人認同，擴大國防政策的效益。","opts":null,"ans":"X","exp":"應透過國防政策的透明化。"},{"id":202,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":2,"q":"我國依「國防法」有關國防政策的指導，評估國內外戰略環境與趨勢。","opts":null,"ans":"O","exp":""},{"id":203,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":3,"q":"軍事戰略是指導軍事作戰的原則，現階段我國軍事戰略指導為「防衛固守，重層嚇阻」。","opts":null,"ans":"O","exp":""},{"id":204,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":4,"q":"國防部因應後備戰力組織調整，111 年成立「全民動員部」，強化全民防衛動員能量。","opts":null,"ans":"X","exp":"應為全民防衛動員署。"},{"id":205,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":5,"q":"近年來我國為貫徹民主國家「文人領軍」的理念，民選國家元首為三軍統帥，國防部長也由文人擔任。","opts":null,"ans":"O","exp":""},{"id":206,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":6,"q":"民防系統負責國土守備、支援作戰、重要軍事與民間設施防護。","opts":null,"ans":"X","exp":"國土守備、支援作戰、重要軍事與民間設施防護為守備部隊的任務；民防系統負責執行支援軍事作戰、搶救災害、醫護、工程搶修、災民收容及協助治安維護等勤務，確保社會持續運作。"},{"id":207,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":7,"q":"入伍訓練著重射擊訓練、戰鬥教練、心理素質訓練、災害防救、戰傷救護等基礎單兵職能訓練與自救課程。","opts":null,"ans":"O","exp":""},{"id":208,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":8,"q":"雲豹甲車具有高速機動性，適合臺灣地區進行跨作戰區的兵力轉用。","opts":null,"ans":"O","exp":""},{"id":209,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":9,"q":"雷霆 2000 多管火箭因為構造簡單，大幅簡化國軍操作訓練的時間與難度。","opts":null,"ans":"X","exp":"雷霆 2000 因為具有全球唯一中文化操作指令電腦與內建射表及資料庫，大幅簡化國軍操作訓練的時間與難度。"},{"id":210,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":10,"q":"海軍四型主戰艦艇中，排水量最大者為基隆級艦。","opts":null,"ans":"O","exp":""},{"id":211,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":11,"q":"光六飛彈快艇具匿蹤特色不規則形狀的船體。","opts":null,"ans":"X","exp":"應為沱江級艦；光六飛彈快艇的匿蹤效果在於其特殊的可抗雷達塗料。"},{"id":212,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":12,"q":"我國新型快速布雷艇全船為玻璃纖維製，不具磁性、雷達反射面積小、航行音頻低，並藉由水雷處理器偵蒐及清除水雷，可即時開闢安全航道。","opts":null,"ans":"X","exp":"全船為玻璃纖維製，不具磁性、雷達反射面積小、航行音頻低，可即時開闢安全航道者為永靖級獵雷艦。"},{"id":213,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":13,"q":"為提升國防產業，聯合網際網路訊息作戰能力為我國當前急需強化的戰力需求。","opts":null,"ans":"X","exp":"我國戰力需求提升包含聯合防空作戰能力、創新不對稱作戰能力聯合資電作戰能力、聯合應變利變作戰能力、聯合截擊作戰能力、聯合國土防衛作戰能力、先進科技作戰能力，結合軍民資源；無聯合網際網路訊息作戰能力。"},{"id":214,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":14,"q":"未來的國防科技元件設計不僅體積要更小，且須具備更強的功能與低耗功率。","opts":null,"ans":"O","exp":""},{"id":215,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":15,"q":"我國的國防基本理念是捍衛國家主權與民主自由價值、為國人打造一個不受威脅的安全環境、做為國家生存發展的後盾、維持世界和平穩定。","opts":null,"ans":"X","exp":"應為維持區域和平穩定。"},{"id":216,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":16,"q":"國家安全與國際事務、區域情勢相互影響，尤其我國位於西太平洋地緣戰略關鍵位置，中國大陸近年試圖將勢力突破第二島鏈，影響我國國家安全。惟有透過深化與國際戰略合作，才能維護區域和平穩定。","opts":null,"ans":"X","exp":"中國大陸近年試圖將勢力突破第一島鏈，影響我國國家安全。"},{"id":217,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":17,"q":"軍事戰略是建立與運用武力的一門藝術，也是國軍建軍、備戰、用兵的指導及整體軍事行動的準據，以達成國防政策的布局與安排。","opts":null,"ans":"O","exp":""},{"id":218,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":18,"q":"「國家、榮譽、責任」是國軍的中心思想，在「軍隊國家化」的規範下，國軍是國家的軍隊也是全民的軍隊。","opts":null,"ans":"O","exp":""},{"id":219,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":19,"q":"國軍的任務是在堅定自我防衛決心及力量，建軍備戰，嚇阻敵人，使敵人不敢輕啟戰端；如果敵執意進犯，則透過平時訓練與作戰準備，發揮總體作戰能力，擊退敵人。","opts":null,"ans":"O","exp":""},{"id":220,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":20,"q":"憲兵平時任務以建置基本戰力與整備應變作戰能力為主，執行應急戰備任務，協力維護重要目標安全，並依令支援反恐行動及適切支援地區重大災害防救工作。","opts":null,"ans":"X","exp":"應為陸軍。"},{"id":221,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":21,"q":"陸軍戰時任務，聯合海、空軍空中火力進行聯合作戰，擊滅進犯敵軍，確保國土安全。","opts":null,"ans":"X","exp":"聯合海、空軍地面兵力進行聯合作戰，擊滅進犯敵軍，確保國土安全。"},{"id":222,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":22,"q":"海軍平時負責我周邊海域偵巡、維護領海及區域安全，加強兵力整建、精進戰備訓練，適切支援各項重大災害防救工作。","opts":null,"ans":"O","exp":""},{"id":223,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":23,"q":"空軍平時負責臺海偵巡、維護我空域安全，堅實戰備整備及部隊訓練任務，充實戰力完成戰備，適時支援各項重大災害防救工作。","opts":null,"ans":"O","exp":""},{"id":224,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":24,"q":"後備部隊平時執行責任地境內戰備整備、重要目標防護、反恐制變、特種勤務及災害防救等任務。","opts":null,"ans":"X","exp":"應為憲兵。"},{"id":225,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":25,"q":"我國的主戰部隊，以志願役軍人為主，守護國家安全第一線。","opts":null,"ans":"O","exp":""},{"id":226,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":26,"q":"我國民防系統是由保安警察、地方政府轄屬民防團隊、替代役組成，支援軍事作戰，救災、醫療、治安維護、工程搶修。","opts":null,"ans":"O","exp":""},{"id":227,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":27,"q":"我國自 93 年開始招募及培訓「役期長、意願強、經驗熟」志願役人力，年齡 18～36 歲的男、女均可報考志願役。","opts":null,"ans":"X","exp":"應為 18～32 歲。"},{"id":228,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":28,"q":"經判定替代役體位者與申請服宗教因素替代役者，役期 1 年；申請服家庭因素替代役者，役期 1 年 2 個月。","opts":null,"ans":"X","exp":"經判定替代役體位者與申請服家庭因素替代役者，役期 1 年；申請服宗教因素替代役者，役期 1 年 2 個月。"},{"id":229,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":29,"q":"M1A2T 夜戰能力強，目前是金門、澎湖、花東防區的戰車部隊主力。","opts":null,"ans":"X","exp":"應為 M60A3（TTS）戰車。我國向美採購 108 輛 M1A2T 戰車，預計 2024 年起陸續交貨。"},{"id":230,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":30,"q":"雲豹裝甲車為我國自行整合完成的八輪裝甲車，設計滿足臺灣地形的需求，可擔負增援地區防禦任務，及機步、裝甲部隊第一線偵蒐與警戒。","opts":null,"ans":"O","exp":""},{"id":231,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":31,"q":"AH-64E 直升機可擔任多用途任務載臺，執行運輸運補、突擊作戰等任務，滿足高山與夜間海上搜救需求。","opts":null,"ans":"X","exp":"應為UH-60M黑鷹通用直升機。AH-64E阿帕契攻擊直升機擁有先進戰場偵蒐能力和強大攻擊火力，具備全天候作戰實力。"},{"id":232,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":32,"q":"AH-64E 阿帕契攻擊直升機射控系統以長弓火控雷達為主，搭配目標獲得暨瞄準系統、飛行員的整合頭盔顯示瞄準系統等，精準接戰目標。","opts":null,"ans":"O","exp":""},{"id":233,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":33,"q":"基隆級飛彈驅逐艦具有強大的防空、反水面、反潛及戰場管理能力，可擔任作戰支隊旗艦，控制重要海域，阻敵進犯，也可於作戰中心與戰管中心損毀時擔任備援。","opts":null,"ans":"O","exp":""},{"id":234,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":34,"q":"康定級飛彈巡防艦主要負責執行臺灣海峽周邊防空、反潛、護航、反封鎖及聯合水面截擊作戰，可停泊 S-70C 反潛直升機負責反潛作戰任務。","opts":null,"ans":"O","exp":""},{"id":235,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":35,"q":"成功級飛彈巡防艦為美國派里級巡防艦的修改型，船艦具備優越靈活的機動力與精良準確的系統，可滿足防衛作戰「縱深淺、預警短、決戰快」特性需求，為鞏固海疆第一道防線。","opts":null,"ans":"O","exp":""},{"id":236,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":36,"q":"磐石油彈補給艦為我國自製快速戰鬥支援艦，滿載排水量超過 2 萬噸，是國軍目前最大的船艦。","opts":null,"ans":"O","exp":""},{"id":237,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":37,"q":"我國劍龍級潛艦為中科院研製，特色為淚滴型艦身與十字型尾鰭，可發射線導 SUT 重型魚雷攻擊水面及水下目標。","opts":null,"ans":"X","exp":"劍龍級潛艦為購自荷蘭的劍魚級潛艦，目前由中科院及國外廠商合作提升戰鬥系統。"},{"id":238,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":38,"q":"國防科技不僅運用在武器研發，相關研發可以促進國內產業升級，例美國國防產業的全球衛星導航（GPS）從軍用釋出，應用在導航，公車到站系統、遊戲軟體等。","opts":null,"ans":"O","exp":""},{"id":239,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"TF","num":39,"q":"建立國防廠商安全管控機制，用意在於確保國營事業利潤。","opts":null,"ans":"X","exp":"為了確保國防安全與關鍵技術的機密性，國防相關廠商設有完善安全管理機制。"},{"id":240,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"TF","num":40,"q":"現今社會高度依賴網路，資訊安全尤為重要，國防產業發展結合我國高科技產業優勢，穩固並強化資訊機密性與安全性。","opts":null,"ans":"O","exp":""},{"id":241,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"MC","num":1,"q":"國防政策透明化，不局限軍事事務，涵蓋範疇廣，主要目的在期望","opts":["建構高科技武器","培養高素質軍事人才","擴大國防政策的效益","普及全民國防教育"],"ans":"C","exp":""},{"id":242,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"MC","num":2,"q":"下列關於我國現階段國防戰略目標的敘述，何者有誤？","opts":["國軍積極以不對稱思維發展有效防衛戰力","持續強化國際戰略合作，維護區域穩定","國軍秉持「救災防疫視同作戰」原則，守護家園","面對當前國家安全的威脅，全面建構外購武器體系"],"ans":"D","exp":"應建構自立自主的國防工業。"},{"id":243,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"MC","num":3,"q":"除了在戰爭來臨時奮勇抗敵，日常生活中也處處可見國軍為社會奉獻的身影。下列何者不是國軍保家衛國的任務？","opts":["疫情時化學兵協助清消環境","旱災時支援送水","颱風及一般急難出動救援","捕蜂捉蛇為民服務"],"ans":"D","exp":""},{"id":244,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":4,"q":"下列關於我國國國防基本理念的敘述，何者有誤？","opts":["強大的國防是為了捍衛國家主權完整及民主自由體制","強化國防的目的在預防戰爭及遏阻外來軍事威脅","結合國防科技與民間能量加速推動國防事務革新，可建構強大國防戰力","借鏡國外經驗招聘境外部隊"],"ans":"D","exp":"應建構自立自主的防衛戰力。"},{"id":245,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"MC","num":5,"q":"下列何者不是陸軍部隊的主要任務？","opts":["戍守本島及外島各地區","建置基本戰力","支援海、空軍部隊作戰","整備應變制變能力"],"ans":"C","exp":""},{"id":246,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"MC","num":6,"q":"海軍部隊平日負責任務為何？","opts":["扮演網絡作戰與支援角色","編組後備部隊","掌理軍事（法）警察職務","臺海及南海偵巡及主動協助地區災害防救"],"ans":"D","exp":"網絡作戰與支援為資通電軍戰略任務；編組後備部隊為後備部隊戰時任務；掌理軍事（法）警察職務為憲兵平時任務。"},{"id":247,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"MC","num":7,"q":"憲兵部隊除了平、戰時任務外，也扮演什麼角色？","opts":["軍法警察","司法警察","司法特警","軍法特警"],"ans":"B","exp":"依刑事訴訟法、調度司法警察條例，憲兵兼理司法警察勤務。"},{"id":248,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"MC","num":8,"q":"負責後備軍人管理的後備部隊，戰時負責","opts":["後備軍人組訓工作","掌握管轄後備軍人","編組後備部隊協力作戰","統合運用全民後備力量"],"ans":"C","exp":""},{"id":249,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"MC","num":9,"q":"近年來我國為貫徹民主國家的何種理念，民選國家元首為三軍統帥？","opts":["民主憲政","文人領軍","軍隊國家化","軍務透明化"],"ans":"B","exp":""},{"id":250,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"MC","num":10,"q":"守備部隊主要是由何人組成？","opts":["志願役","義務役","替代役","保安警察"],"ans":"B","exp":""},{"id":251,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"MC","num":11,"q":"下列何者不是後備系統第一次動員的範圍？","opts":["常備部隊","戰耗補充","軍勤隊","學生"],"ans":"D","exp":""},{"id":252,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":12,"q":"下列何者不是陸軍的武器裝備？","opts":["雄風三型反艦飛彈","眼鏡蛇攻擊直升機","阿帕契攻擊直升機","雲豹甲車"],"ans":"A","exp":"雄風三型反艦飛彈屬於海軍武器裝備。"},{"id":253,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":13,"q":"雷霆 2000 多管火箭如何大幅簡化國軍操作訓練的時間與難度？","opts":["內建 AI 人工智慧","模組化設計","中文化操作","維修容易"],"ans":"C","exp":""},{"id":254,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":14,"q":"下列何者堪稱是史上最致命的攻擊直升機？","opts":["AH-1W","AH-64E","UH-60M","CH-47SD"],"ans":"B","exp":"CH-47SD 為運輸直升機。"},{"id":255,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":15,"q":"國人自行組裝建造的艦艇為","opts":["基隆級艦","康定級艦","成功級艦","濟陽級艦"],"ans":"C","exp":""},{"id":256,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":16,"q":"我國針對臺海防空作戰而研製的第一種噴射戰鬥機為","opts":["F-CK-1","F-5E","C-130H","F-16"],"ans":"A","exp":""},{"id":257,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":17,"q":"M142海馬斯多管火箭系統是一種陸軍遠程火箭系統，射程可達300公里，部署在臺灣本島西岸，打擊範圍可涵蓋對岸哪些地方？","opts":["福建、浙江沿岸","四川","新疆、西藏","兩湖地區"],"ans":"A","exp":""},{"id":258,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":18,"q":"下列何者不是我國新型快速布雷艇的特色？","opts":["配備自動化布雷系統","全船為玻璃纖維製","可在最短時間完成海域、港口布雷任務","可進出旭海、新型兩棲船塢運輸艦"],"ans":"B","exp":"全船玻璃纖維製為永靖級獵雷艦的特色。"},{"id":259,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":19,"q":"下列何者並非我國的國防戰略目標？","opts":["鞏固國家安全","建構專業國防","發展國防產業","拓展戰略合作"],"ans":"C","exp":"國防戰略目標：鞏固國家安全、建構專業國防、貫徹國防自主、守護人民福祉、拓展戰略合作。"},{"id":260,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":20,"q":"有關我國當前五大國防戰略目標，下列何者有誤？","opts":["國軍全面提升作戰實力，積極發展不對稱作戰思維","戰爭型態轉變，持續優化國防武器以及培育高素質人力，打造現代化、知識化與專業化部隊，有效發揮戰力","持續透過軍民技術整合推動產業升級，促進國防科技與國家經濟發展，滿足國防安全需求","惟有透過深化與國際戰略合作，才能維護區域和平穩定"],"ans":"B","exp":"戰爭型態轉變，持續優化國防事務以及培育高素質人力，打造現代化、知識化與專業化部隊，有效發揮戰力。"},{"id":261,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"MC","num":21,"q":"下列何者不是我國軍事戰略調整改變的影響因素？","opts":["國際情勢","印太情勢","兩岸關係","通貨膨脹"],"ans":"D","exp":"我國的軍事戰略隨著我國國防政策及國際情勢、印太情勢與兩岸關係變化而調整，不論軍事戰略如何改變，都是在確保我國國家安全。"},{"id":262,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"MC","num":22,"q":"有關空軍平時的任務，下列何者有誤？","opts":["執行責任地境內反恐制變","堅實戰備整備及部隊訓練任務","支援各項重大災害防救工作","負責臺海偵巡"],"ans":"A","exp":"執行責任地境內反恐制變為憲兵平時的任務。"},{"id":263,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"MC","num":23,"q":"有關資通電軍平時的任務，下列何者正確？","opts":["整合國軍網路、電子及資通平臺等三大領域","依令執行國軍資通安全防護任務","提供國軍各式指、管、通、資、監、偵系統","協防國家關鍵資訊基礎設施"],"ans":"A","exp":"依令執行國軍資通安全防護任務，提供國軍各式指、管、通、資、監、偵系統，並協防國家關鍵資訊基礎設施，以確保數位疆土安全，為資通電軍戰時的任務。"},{"id":264,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"MC","num":24,"q":"有關我國的兵役制度，下列何者敘述正確？","opts":["依據憲法第 20 條「人民有依法律服兵役之義務」","納稅是充實我國國防基礎及國力的泉源","依據國防法第 1 條明定「男性皆有服兵役之義務」","國防部公布強化全民國防兵力結構調整方案，建立三大防禦區塊"],"ans":"A","exp":"兵役是充實我國國防基礎及國力的泉源。我國兵役法第 1 條明定「男性皆有服兵役之義務」。國防部公布強化全民國防兵力結構調整方案，建立四大防禦區塊。"},{"id":265,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"MC","num":25,"q":"國防部公布強化全民國防兵力結構調整方案，建立四大防禦區塊，各部隊及系統的主要人力組成，下列何者正確？","opts":["民防系統以義務役為主","主戰部隊由保安警察為主","守備部隊由地方政府轄屬民防團隊、替代役組成","後備系統以退役志願役充實主戰部隊、退役義務役充實守備部隊為原則"],"ans":"D","exp":"民防系統由保安警察、地方政府轄屬民防團隊、替代役組成。主戰部隊以志願役軍人為主。守備部隊以義務役為主。"},{"id":266,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防政策","type":"MC","num":26,"q":"有關我國志願役的發展與現況，下列何者有誤？","opts":["年齡 18～36 歲的男、女均可報考","考量戰爭型態改變以及面對敵人時能保證作戰能量的充實，確立招募與訓練志願役士兵","結合先進武器裝備更新換裝，建立「小而精、小而強、小而巧」的專業化常備部隊","93 年開始招募及培訓「役期長、意願強、經驗熟」志願役人力"],"ans":"A","exp":"年齡 18～32 歲的男、女均可報考志願役。"},{"id":267,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":27,"q":"何種兵役服役期間的訓練課程除救災避難及緊急救護訓練，另須實施打靶射擊訓練及全民防衛動員課程？","opts":["志願役","常備役","退役志願役","替代役"],"ans":"D","exp":""},{"id":268,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":28,"q":"由美國通用公司與我國戰車發展中心共同研發，採用不同主砲塔及戰車底盤結合而成，負責支援步兵與反登陸作戰任務的戰車為何？","opts":["M1A2T 艾布蘭戰車","CM11 勇虎式戰車","M60A3 戰車","雲豹裝甲車"],"ans":"B","exp":""},{"id":269,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":29,"q":"下列何者不是我國陸軍的武器裝備？","opts":["UH-60M 黑鷹通用直升機","AH-1W 眼鏡蛇直升機","AH-64E 阿帕契攻擊直升機","EC225 超級美洲獅直升機。1"],"ans":"D","exp":"EC225 超級美洲獅直升機屬空軍武器裝備。"},{"id":270,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":30,"q":"武器裝備若具有匿蹤設計則較不易被雷達偵測，下列哪一武器並無匿蹤設計？","opts":["沱江級巡邏艦","濟陽級飛彈巡防艦","光華六號飛彈快艇","康定級飛彈巡防艦"],"ans":"B","exp":""},{"id":271,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":31,"q":"下列哪一艦艇平時提供海軍離島物資運補、人員運送，擔負救災、海上臨時野戰醫院及國際人道救援任務；戰時則執行兩棲作戰任務，進行增援、應援及外離島歸復作戰？","opts":["玉山級船塢運輸艦","康定級飛彈巡防艦","成功級飛彈巡防艦","沱江級巡邏艦"],"ans":"A","exp":""},{"id":272,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":32,"q":"我國哪一種飛彈被譽為「航艦殺手」？","opts":["雄風二型","雄風三型","天弓三型","天劍二型"],"ans":"B","exp":""},{"id":273,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":33,"q":"下列哪一武器裝備不屬於我國海軍？","opts":["玉山級船塢運輸艦","雷霆 2000 多管火箭系統","紅雀無人機","AAV-7 兩棲突擊車"],"ans":"B","exp":"雷霆 2000 多管火箭系統為陸軍裝備。"},{"id":274,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":34,"q":"下列何者為國造艦艇？","opts":["基隆級飛彈驅逐艦","康定級飛彈巡防艦艦","沱江級巡邏艦","濟陽級艦飛彈驅逐艦"],"ans":"C","exp":""},{"id":275,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":35,"q":"下列何者為我國首架自行設計製造的高性能戰機，主要負責中低空防禦及部分對地攻擊任務？","opts":["E-2K 空中預警機","F-CK-1 戰機","P-3C 反潛機","幻象 2000-5戰機"],"ans":"B","exp":""},{"id":276,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":36,"q":"下列有關國軍的國造飛彈武器裝備，何者有誤？","opts":["天弓三型防空飛彈為中科院自行研發的中遠程陸基型防空飛彈系統","PAC-3 愛國者增程型飛彈系統為中科院研發的中程地對空飛彈","雄風系列反艦飛彈為中科院自行研發的反艦飛彈","天劍系列防空飛彈配備於 F-CK-1 戰機"],"ans":"B","exp":"PAC-3 愛國者增程型飛彈系統為美國雷神公司研發的中程地對空飛彈。"},{"id":277,"unit":"第三單元 我國國防現況與發展","diff":"易","cat":"國防科技","type":"MC","num":37,"q":"我國國防軍事為因應複雜且多元的現代最戰場景，積極轉型，以建立可恃國防戰力。除了對外軍購，也積極發展國防自主，充沛研發能量。關於我國軍民通用科技發展與趨勢，下列何者正確？","opts":["國防與民生無法同步發展，要適度取捨，取得平衡","國防科技透過產、官、學、研整合，發展民生經濟需求","為確保國防安全與關鍵技術機密，軍需物資不可由民間獲得","為鼓勵軍民合作，國防相關產業採取公開競標，民間參與廠商不必特別管理"],"ans":"B","exp":"國防與民生相輔相成，整體國防產業 進步成長，也能促進經濟的循環效益；國防資源釋商秉持「國內廠商有能力供應，不向外採購，能量不足部分，輔導提升技術水準」原則，將國軍武器裝備的研發、產製、維修及戰訓、行政等一般性軍需從民間獲得或釋放到民間；為了確保國防安全與關鍵技術的機密性，國防相關廠商設有完善安全管理機制，依國防產業專長領域實施級別評鑑，並進行人員、設備及資訊系統安全查核，認證合格廠商資格，確保國防安全。"},{"id":278,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防政策","type":"TF","num":1,"q":"面對傳統安全威脅與日俱增，國軍專心致力於軍事事務，救災防疫則屬民防單位的責任。","opts":null,"ans":"X","exp":"守護人民福祉，秉持「救災防疫視同作戰」原則投入救援，並在捍衛我國主權上協力相關單位，皆為國軍任務。"},{"id":279,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防政策","type":"TF","num":2,"q":"面對傳統安全威脅與日俱增，國軍專心致力於軍事事務，救災防疫則屬民防單位的責任。","opts":null,"ans":"X","exp":"守護人民福祉，秉持「救災防疫視同作戰」原則投入救援，並在捍衛我國主權上協力相關單位，皆為國軍任務。"},{"id":280,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防政策","type":"TF","num":3,"q":"因應全球戰略態勢變化及人口結構改變，自113年1月1日起，94年1月1日以後出生的役男只須服 4 週軍事訓練。","opts":null,"ans":"X","exp":"考量全球戰略態勢變化、區域安全衝突升高、全民國防實務需要及人口結構改變，並參酌先進國家實戰訓練經驗與實施徵兵制之民主國家服役年限，評估 1 年義務役役期較符合我國防衛作戰兵力需求，故自 113 年 1 月 1 日起調整役期。"},{"id":281,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"TF","num":4,"q":"M48 戰車為我國陸軍最初以美援戰車為主力裝備時，我國與美國合作研製的戰車。","opts":null,"ans":"X","exp":"應為 CM11 戰車。"},{"id":282,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"TF","num":5,"q":"我國擁有車載式、雙聯式、人攜式 3 種刺針飛彈。","opts":null,"ans":"O","exp":""},{"id":283,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"TF","num":6,"q":"CH-47SD 運輸直升機的加入，充分滿足高山與夜間海上搜救的需求。","opts":null,"ans":"X","exp":"應為黑鷹通用直升機。"},{"id":284,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"TF","num":7,"q":"「中華第一艦」所指的是颶風級艦。","opts":null,"ans":"X","exp":"應為基隆級艦。"},{"id":285,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"TF","num":8,"q":"我國最佳的潛艦殺手是指光六飛彈快艇。","opts":null,"ans":"X","exp":"應為濟陽級艦。"},{"id":286,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"TF","num":9,"q":"雄三飛彈具抗電戰干擾能力及穿透敵方船艦的防禦網，為海疆防衛作戰的重要武器。","opts":null,"ans":"O","exp":""},{"id":287,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"TF","num":10,"q":"F-16 戰鬥機是國軍二代戰機中的輕型多功能戰鬥機，可掛載完整的對空、對海、對地攻擊武器。","opts":null,"ans":"O","exp":""},{"id":288,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"TF","num":11,"q":"EC225 具備航速快、航程遠、更大的後艙空間等優點，使其足以擔負我國本島各種地形與海上全天候的搜救任務以及外島醫療後送作業。","opts":null,"ans":"O","exp":""},{"id":289,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"TF","num":12,"q":"刺針飛彈為人攜式肩射防空飛彈，因為受到限制，我國購得後編成車載式復仇者及雙聯式防空飛彈，對於野戰防空有很大助益。","opts":null,"ans":"O","exp":""},{"id":290,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"TF","num":13,"q":"為貫徹我國防自主施政規畫，全面中止外購武器計畫，積極建立我國具競爭力的國防產業。","opts":null,"ans":"X","exp":"國防部藉向外採購武器裝備，執行外購案工業合作，如建立 F-16 戰機維修中心，引進技術，落實技術轉移。"},{"id":291,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"TF","num":14,"q":"光華六號飛彈快艇為我國自造的匿蹤雙船體飛彈巡邏艦，配有 8 枚雄二反艦飛彈、8 枚雄三反艦飛彈。","opts":null,"ans":"X","exp":"應為沱江級巡邏艦。光華六號為我國自製飛彈快艇，配置 4 枚雄二反艦飛彈及艦艉機砲，具備匿蹤外型，特殊匿蹤塗料。"},{"id":292,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"TF","num":15,"q":"為積達成「防衛固守、重層嚇阻」的戰略目標，製造戰艦極為重要，我國積極向國外招商，提升製造水面艦艇能力。","opts":null,"ans":"X","exp":"我國具備自製水面艦艇的能力，帶動民間船廠參與造艦，已陸續展開國艦國造。"},{"id":293,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防政策","type":"MC","num":1,"q":"我國軍事戰略中， 「重層嚇阻，結合區域聯防」為軍事戰略主要內涵之一，內容提出我國具備海峽天塹的特色。試反向思考，我國軍事戰略上的限制因素可能為何？","opts":["在國際間沒有友好國家，若爆發軍事衝突則孤立無援","因地域狹長，相對左右橫寬不足，戰略空間運用將受限","經濟金融能力雖佳，欲借鏡國外經驗招聘境外部隊卻不受青睞","我國四面環海卻無良好港口以培養海軍、建構海軍基地"],"ans":"B","exp":""},{"id":294,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防政策","type":"MC","num":2,"q":"對於不對稱作戰，可以用哪句話來形容","opts":["快速機動，決戰境外","機動打擊，灘岸殲敵","兵貴神速，不容遲疑","攻其無備，出其不意"],"ans":"D","exp":""},{"id":295,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防政策","type":"MC","num":3,"q":"下列關於主戰部隊的敘述，何者正確？","opts":["以義務役人力為主","後備部隊有意願者可自由加入","負責保衛領土、領海、領空安全","執行救災、醫護、及協助治安維護等勤務"],"ans":"C","exp":"主戰部隊以志願役人力為主，義務役專業專長人員可參加遴選加入。"},{"id":296,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"MC","num":4,"q":"具有高速機動性，適合臺灣地區進行跨作戰區的兵力轉用，擔負增援地區防禦任務，可提升機步部隊地面作戰能力的是哪一個武器載具？","opts":["CM11 戰車","雲豹甲車","黑鷹直升機","勇虎式戰車"],"ans":"B","exp":""},{"id":297,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"MC","num":5,"q":"下列關於死神無人偵察機的敘述，何者正確？","opts":["為我國中科院自力研發的無人飛行載具","最大特徵就是機背上的雷達罩，有「空中指揮所」之稱","足以擔負我國本島各種地形與海上全天候的搜救任務以及外島醫療後送作業","可配備飛彈執行防衛及獵殺任務"],"ans":"D","exp":"有「空中指揮所」之稱的是 E-2K 空中預警機；能擔負我國本島各種地形與海上全天候的搜救任務以及外島醫療後送作業的是 EC225 直升機。"},{"id":298,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"MC","num":6,"q":"何者為我國陸軍最初以美援戰車為主力裝備時，我國與美國合作研製的戰車？","opts":["M60A3 戰車","勇虎式戰車","M998 戰車","M1A2 戰車"],"ans":"B","exp":""},{"id":299,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"MC","num":7,"q":"中華第一艦所指的是","opts":["基隆級艦","康定級艦","濟陽級艦","成功級艦"],"ans":"A","exp":""},{"id":300,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"MC","num":8,"q":"我國無人機是由何單位研發？","opts":["漢翔公司","軍備局","中科院","中研院"],"ans":"C","exp":""},{"id":301,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"MC","num":9,"q":"下列關於我國刺針防空飛彈的敘述，何者有誤？","opts":["過去因為受到限制，我國將刺針飛彈編成車載式復仇者及雙聯式防空飛彈","刺針飛彈為車載式防空飛彈","可用來反制低空或直升機的空中威脅","我國取得個人攜行的刺針飛彈後，將同時擁有「雙聯裝」、 「車載式復仇者」、 「阿帕契空載型」及「人攜式肩射型」4 種不同型態的刺針飛彈"],"ans":"B","exp":"刺針飛彈為人攜式肩射防空飛彈，因為受到限制，我國購得後編成車載式復仇者及雙聯式防空飛彈。"},{"id":302,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"MC","num":10,"q":"我國國防產業發展指導包括","opts":["輔導國外廠商進入我國市場","確保軍品研製修能量","單獨發展航太科技產業","推動軍需工業外包代工"],"ans":"B","exp":"我國國防產業發展指導包含建構適足國防自主能量、確保軍品研製修能量、完善國內國防產業環境、降低採購風險、獎勵廠商投入產業供應鏈、擴大合作供應商參與機會、接軌國際供應鏈、整合各界專業意見、鼓勵產學研人才培育發展、促進國防產學研良性循環、精進採購流程。"},{"id":303,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防政策","type":"MC","num":11,"q":"有關我國國軍平時的任務，下列何者正確？","opts":["陸軍聯合海、空軍地面兵力進行聯合作戰","海軍聯合友軍進行反制與阻敵對我的海上封鎖或武力進犯","空軍負責臺海偵巡、維護我空域安全","資通電軍依令執行國軍資通安全防護任務，提供國軍各式指、管、通、資、監、偵系統"],"ans":"C","exp":"陸軍戰時聯合海、空軍地面兵力進行聯合作戰。海軍戰時聯合友軍進行反制與阻敵對我的海上封鎖或武力進犯。資通電軍戰時依令執行國軍資通安全防護任務，提供國軍各式指、管、通、資、監、偵系統。"},{"id":304,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防政策","type":"MC","num":12,"q":"有關我國國軍戰時的任務，下列何者正確？","opts":["空軍負責臺海偵巡、維護我空域安全","陸軍依令支援反恐行動及適切支援地區重大災害防救工作","資通電軍執行網路空間安全維護、電磁頻譜偵蒐及指管系統建立與維運","海軍聯合友軍進行反制與阻敵對我的海上封鎖或武力進犯"],"ans":"D","exp":"空軍平時負責臺海偵巡、維護我空域安全。陸軍平時依令支援反恐行動及適切支援地區重大災害防救工作。資通電軍戰時執行網路空間安全維護、電磁頻譜偵蒐及指管系統建立與維運。"},{"id":305,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"MC","num":13,"q":"有關我國國防部組織變革發展現況，下列何者正確？","opts":["朝指管制度化發展","資通電軍指揮部改隸屬國防部直屬軍事機構","空軍聯合兵種的編組","海、陸部隊國艦國造與國機國造的武器裝備發展進程"],"ans":"B","exp":"應為指管扁平化；陸軍聯合兵種的編組；海、空部隊國艦國造與國機國造的武器裝備發展進程。"},{"id":306,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防政策","type":"MC","num":14,"q":"有關我國兵役制度的現況，下列何者有誤？","opts":["年齡 18～32 歲的男、女均可報考志願役","年滿 18～36 歲的男子須履行兵役義務","自 113 年起，94 年 1 月 1 日起出生的役男服 1 年期兵役，接受 8 週專長訓練及 44 週的部隊訓練","申請服宗教因素替代役者，役期 1 年 2 個月"],"ans":"C","exp":"接受 8 週入伍基礎訓練。"},{"id":307,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"MC","num":15,"q":"有關現階段我國軍事作戰構想，下列何者敘述有誤？","opts":["在敵登陸脆弱階段運用高效能艦艇、機動飛彈車及無人載具等「機動、遠距、精準」制敵手段，再次重層削弱敵戰力","致力強化國防戰力與韌性、建構完整不對稱戰力、提升戰力防護成效","以不對稱作戰思維，利用海峽天塹及地理環境，構築多層次防禦縱深","若敵人仍執意進犯，則依「整體防空、聯合截擊、聯合國土防衛」實施反制、重層攔截及聯合火力打擊"],"ans":"A","exp":"在敵航渡脆弱階段運用高效能艦艇、機動飛彈車及無人載具等「機動、遠距、精準」制敵手段，再次重層削弱敵戰力。"},{"id":308,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防政策","type":"MC","num":16,"q":"國防部公布強化全民國防兵力結構調整方案，建立四大防禦區塊，有關各部隊及系統的任務，下列何者正確？","opts":["主戰部隊負責城鄉守備","民防系統支援主戰部隊、協助民防工作","守備部隊主要負責國土守備、重要軍事與民間設施防護","後備系統支援軍事作戰，救災、醫療、治安維護、工程搶修"],"ans":"C","exp":"主戰部隊負責守護國家安全第一線。民防系統負責支援軍事作戰，救災、醫療、治安維護、工程搶修。後備系統負責戰時支援作戰，並負責城鄉守備任務。"},{"id":309,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"MC","num":17,"q":"有關幻象 2000-5 戰機的介紹，下列何者有誤？","opts":["由法國達梭公司開發","是我空防鐵三角之一","三角翼設計具備更好匿蹤性能","作戰半徑約為 740 公里，主要負責高空攔截"],"ans":"C","exp":"三角翼設計在低速下獲得更好的操控性。"},{"id":310,"unit":"第三單元 我國國防現況與發展","diff":"難","cat":"國防科技","type":"MC","num":18,"q":"關於我國國防產業落實國防自主的現況，以下敘述何者正確？","opts":["我國已具備自製水面艦艇的能力，帶動民間船廠參與造船","為更新老舊戰機，我國新一代戰機研發自製率達 99％","推動六大核心戰略產業，發展國防及戰略產業，成為軍武輸出國","資源釋商，輔導國外廠商進入我國市場"],"ans":"A","exp":"我國新一代戰機研發，飛控、航電系統軟體是自主研發，整合國內外系統後自製率達 55％；六大核心戰略產業國防及戰略產業願景為推動國防主，讓臺灣成為全球航太船艦及太空產業重要供應鏈；國防資源釋商秉持「國內廠商有能力供應，不向外採購，能量不足部分，輔導提升技術水準」原則，將國軍武器裝備的研發、產製、維修及戰訓、行政等一般性軍需從民間獲得或釋放到民間。"},{"id":311,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":1,"q":"現今我國的敵人或潛在威脅已不再只是軍事武力為主，故平時就應做好各項準備才能將傷害降到最低。","opts":null,"ans":"O","exp":""},{"id":312,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":2,"q":"我國將全民防衛動員機制區分成三個階段。","opts":null,"ans":"X","exp":"分為「動員準備階段」、 「動員實施階段」。"},{"id":313,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":3,"q":"人力動員、衛生動員及物資經濟動員均屬於行政動員範疇。","opts":null,"ans":"O","exp":""},{"id":314,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":4,"q":"軍隊動員、軍需工業動員及精神動員均屬於軍事動員範疇。","opts":null,"ans":"X","exp":"「精神動員」屬於行政動員，由教育部負責。"},{"id":315,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":5,"q":"以色列及瑞士之所以能在艱困的環境中生存，其防衛動員機制是重要關鍵。","opts":null,"ans":"O","exp":""},{"id":316,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":6,"q":"為強化跨部會整合及增進動員效能，國防部戰略規畫司定期邀集各動員主管部會、機關及地方政府召開協調會議及合署作業，檢視戰略物資儲備、盤點重要維生設施及規畫動員演習等。","opts":null,"ans":"X","exp":"應為國防部全民防衛動員署。"},{"id":317,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":7,"q":"學校青年服勤動員由各地方政府依需求人數、專長及服勤地區完成人員任務分配，以就地服勤為原則。","opts":null,"ans":"O","exp":""},{"id":318,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":8,"q":"動員實施階段透過各直轄市、縣（市）政府「聯合應變指揮管制中心」體系協調學校青年人力運用。","opts":null,"ans":"O","exp":""},{"id":319,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":9,"q":"CPR 操作中，正確的步驟為「叫、叫、A、B、C」。","opts":null,"ans":"X","exp":"正確的步驟應為「叫、叫、C、A、B、D」。"},{"id":320,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":10,"q":"遇到交通事故時應先撥打 119、110 專線電話通報緊急救護單位，簡易描述時間、地點、現場狀況。","opts":null,"ans":"O","exp":""},{"id":321,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":11,"q":"行人應走行人穿越道，不任意穿越車道。","opts":null,"ans":"O","exp":""},{"id":322,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":12,"q":"常見的天然災害有水災、震災等。","opts":null,"ans":"O","exp":""},{"id":323,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":13,"q":"災害防制的應變原則為「減災、整備、應變、復原」。","opts":null,"ans":"O","exp":""},{"id":324,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":14,"q":"校安中心是民國 90 年教育部為有效處理我國各級學校校園災害意外事件所依法成立。","opts":null,"ans":"O","exp":""},{"id":325,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":15,"q":"在災害防救的應變原則中，受災人員的安置屬復原重建階段。","opts":null,"ans":"O","exp":""},{"id":326,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":16,"q":"當校園發生緊急狀況時，指揮中心需依情況調動各組織間相互支援。","opts":null,"ans":"O","exp":""},{"id":327,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":17,"q":"注意水土保持及定期清理排水設施均有助於防止減少颱風、水災所帶來的災害。","opts":null,"ans":"O","exp":""},{"id":328,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":18,"q":"地震躲避三步驟為趴下、掩護及穩住，並應聽從指示疏散，不影響救災與救護工作。","opts":null,"ans":"O","exp":""},{"id":329,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":19,"q":"每到一個新的環境遊覽、用餐、從事休閒活動時，首先應注意主要出入口及逃生動線、緊急逃生口是否通暢，以減少火災發生時人員的損傷。","opts":null,"ans":"O","exp":""},{"id":330,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"TF","num":20,"q":"實彈射擊前，須遵守未穿著鋼盔及防彈背心不得進入管制線的規定。","opts":null,"ans":"O","exp":""},{"id":331,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"TF","num":21,"q":"國軍 T91 步槍的射擊方式有單發、五連發及全自動三種。","opts":null,"ans":"X","exp":"T91 步槍的射擊方式有單發、三連發及全自動三種。"},{"id":332,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"TF","num":22,"q":"裝填子彈一律在射擊線上實施。","opts":null,"ans":"O","exp":""},{"id":333,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"TF","num":23,"q":"一般學生在射擊中採臥姿時，應注意臥倒時以個人舒適度為優先。","opts":null,"ans":"X","exp":"應注意臥倒姿勢及持槍姿勢、要領等為優先。"},{"id":334,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":24,"q":"當國家發生緊急危難時，全國人民可以快速動員來應付緊急狀況，達到勝利或解除危機，所以全民動員是全民國防的關鍵力量。","opts":null,"ans":"O","exp":""},{"id":335,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":25,"q":"根據國防法第 3 條，全民防衛屬於全民國防的範疇之一，全民防衛動員是以國軍作為國防基礎，藉由政府政策的推動、民間產業的配合及各類演習的整備，使國家資源能有效運用，發揮國力，達到平時能救災，戰時能作戰的目的。","opts":null,"ans":"X","exp":"應是以民眾作為國防基礎。"},{"id":336,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":26,"q":"由學校遴選具服務熱忱、學習態度認真及體能較佳的學生，在不影響學業原則下，依意願、體能與專長擔任服勤工作。戰時或遇重大災害時協助作戰，結合全民總動員。","opts":null,"ans":"X","exp":"戰時或遇重大災害時發揮所長，結合全民總動員。"},{"id":337,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":27,"q":"防護團設團部，下設消防班、救護班、工程班、防護班、供應班及其他必要的特業班，並得視需要設管制中心。","opts":null,"ans":"O","exp":""},{"id":338,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":28,"q":"政府於民國 89 年制定災害防救法、99 年設立災害防救辦公室，專責獨立負責防救災工作，提升國家防救災效能。","opts":null,"ans":"X","exp":"災害防救辦公室，跨部會協調整合防救災工作，提升國家防救災效能。"},{"id":339,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":29,"q":"校安中心負責統整全國各級學校防災、救災資源，發揮早期預警、即時通報、資源整合及緊急應變等功能。","opts":null,"ans":"O","exp":""},{"id":340,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":30,"q":"在校園災害防救應變組織與任務中，由避難引導組負責清除障礙物以協助逃生。","opts":null,"ans":"X","exp":"應為搶救組的責任。"},{"id":341,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":31,"q":"在校園災害防救應變組織與任務中，由安全防護組負責設立急救站。","opts":null,"ans":"X","exp":"應由緊急救護組負責。"},{"id":342,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":32,"q":"校園災害防救應變組織主要分為指揮中心、通報組、避難引導組、搶救組、安全防護組、緊急救護組。","opts":null,"ans":"O","exp":""},{"id":343,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":33,"q":"發生火災時，應大喊失火示警大家，若火在門外，先摸門把測試溫度，若門把燙或開門見煙，則關門以衣物或毛巾塞門縫。","opts":null,"ans":"O","exp":""},{"id":344,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":34,"q":"災防告警系統主要是因應災害發生時，使民眾能即時收到告警訊息，掌握應變時機，例如透過國家級警報發布災害防救相關的疏散避難警報訊息。","opts":null,"ans":"X","exp":"國家級警報發布時機為民眾可能立 即受危害，如地震速報、空襲警報。緊急警報是災害防救相關的疏散避難警報，如重大災害警報、疏散避難訊息。"},{"id":345,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"TF","num":35,"q":"T91步槍由中科院生產製造，因於民國91年生產製造，列為國軍編裝武器，全名為5.56公釐 T91 戰鬥步槍，簡稱 T91步槍。","opts":null,"ans":"X","exp":"應為軍備局 205 廠。"},{"id":346,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"TF","num":36,"q":"步槍操作前、後由教師統一指揮驗槍，確認槍管內有無堵塞物，並檢查槍機各機件是否齊備。","opts":null,"ans":"X","exp":"應為確認槍膛內有無堵塞物。"},{"id":347,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"TF","num":37,"q":"安全規定可分為射擊前、射擊中兩大方向，以及最高指導原則： 「所有的動作，都必須聽從靶場指揮官的口令才能進行，不能私自操作口令以外的動作」。","opts":null,"ans":"O","exp":""},{"id":348,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"TF","num":38,"q":"聞看靶口令時，射手跑步至目標區更換靶板後，快步離開，切勿於目標區逗留。","opts":null,"ans":"O","exp":""},{"id":349,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"TF","num":39,"q":"射擊助教戴黃色頭盔，負責協助學生射擊、清（驗）槍、故障排除。","opts":null,"ans":"X","exp":"射擊助教戴藍色頭盔。"},{"id":350,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"TF","num":40,"q":"靶場安全勤務人員主要包括射擊指揮官、安全軍官、彈藥管制官 /彈藥兵、預備區管制軍官，以及醫護人員。","opts":null,"ans":"X","exp":"尚包括射擊助教。"},{"id":351,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":1,"q":"我國訂定什麼法案，用以制定各項動員準備作為？","opts":["全民防衛動員準備法","國防法","消防法","兵役法施行法"],"ans":"A","exp":""},{"id":352,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":2,"q":"軍事動員包括","opts":["軍隊動員、物資經濟動員","衛生動員、軍需工業動員","精神動員、軍隊動員","軍隊動員、軍需工業動員"],"ans":"D","exp":""},{"id":353,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":3,"q":"精神動員由哪一單位負責？","opts":["教育部","國防部","內政部","各級政府"],"ans":"A","exp":""},{"id":354,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":4,"q":"下列學校青年服勤動員的敘述，何者正確？","opts":["由各地方政府依需求人數、專長及服勤地區分配任務","隨時須協助支援其他縣市政府","定期參與漢光演習落實軍事演練","動員實施階段各縣（市）政府自性調配學校青年人力"],"ans":"A","exp":"以就地服勤為原則；軍事非訓練項目；動員實施階段透過各直轄市、縣（市）政府「聯合應變指揮管制中心」體系協調學校青年人力運用。"},{"id":355,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":5,"q":"美美是國防老師、阿國是總務主任、飛飛是學生、小圓是志工媽媽。誰不屬於學校防護團成員？","opts":["美美","阿國","飛飛","小圓"],"ans":"D","exp":""},{"id":356,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":6,"q":"CPR 的施作口訣為","opts":["沖脫泡蓋送","叫叫壓吹電","托抵握貼描停扣報","拉描壓掃"],"ans":"B","exp":"CPR 口訣為「叫叫 CABD」，衛福部為使民眾方便記憶，以中文版「叫叫壓吹電」或簡易版「叫叫壓電」推廣宣導。"},{"id":357,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":7,"q":"關於交通事故處理原則的敘述，何者有誤？","opts":["第一：放置警告標誌","第二：撥打110、119、112 等電話求援","第三：將事故雙方車輛位置劃線定位或遠、近拍攝","第四、五：將車輛移至警察局，等候警察、救護人員"],"ans":"D","exp":"第四：經雙方同意移開車輛，移至不影響交通處；第五：平心靜氣等候警察、救護人員，不與車禍對象爭吵。"},{"id":358,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":8,"q":"我國於民國 89 年制定哪項法規，使災害救援與動員在法制上接軌，也使國軍救災時有法源依據？","opts":["災害防救法","申請國軍支援災害處理辦法","全民防衛動員準備法","全民國防教育法"],"ans":"A","exp":""},{"id":359,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":9,"q":"下列何者不是災害防制應變的原則？","opts":["減災","整備","動員","復原"],"ans":"C","exp":"災害防制的應變原則為減災、整備、應變、復原。"},{"id":360,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":10,"q":"校園緊急避難時，應聽從師長指示，遵守哪項原則，依序從授課場地離開、循疏散路線避難？","opts":["不推、快跑、不單獨","迅速移動、互相吆喝","不單獨、迅速、不推擠","不語、不跑、不推"],"ans":"D","exp":""},{"id":361,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"MC","num":11,"q":"何謂按開拿拉轉？","opts":["體外心臟電擊去顫器使用方法","室內消防栓使用方法","消防滅火器使用方法","射擊要領"],"ans":"B","exp":""},{"id":362,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":12,"q":"關於救溺五步何者正確？","opts":["「伸」代表盡可能伸展四肢拉筋避免抽筋","「叫」代表呼救包含 119、110 等緊急電話","「拋」代表拋棄重物、易沈水物品","「划」代表游向溺水者使其靠近自己"],"ans":"B","exp":"「伸」為利用延伸物（竹竿、樹枝等）； 「拋」為拋送漂浮物（球、繩、瓶等）； 「划」為利用大型浮具划過去（船、浮木、救生圈、救生浮標、保麗龍等）。"},{"id":363,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"MC","num":13,"q":"瞄準練習中，應依序由右眼開始將哪三點連成一線？","opts":["覘孔、準星、目標","準星、覘孔、目標","目標、覘孔、準星","目標、準星、覘孔"],"ans":"A","exp":""},{"id":364,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":14,"q":"動員準備階段中，各部會的權責配置，以下何者正確？","opts":["交通部：建立戰時緊急醫療救護體系與藥品醫材儲備","經濟部：確保軍事、工業及民生需求的供應與重要設施的安全維護","內政部：戰費籌措、預算轉換及金融外匯管制事宜","國家科學及技術委員會：宣揚全民國防理念，培養精神戰力"],"ans":"B","exp":"教育部：宣揚全民國防理念，培養精神戰力；內政部：確保動員實施階段獲得所需人力；財政部：戰費籌措、預算轉換及金融外匯管制事宜；交通部：統籌非軍用的運輸與通信能量，支援軍事作戰；衛生福利部：建立戰時緊急醫療救護體系與藥品醫材儲備；國家科學及技術委員會：建立科技人才庫支援軍事勤務。"},{"id":365,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":15,"q":"有關我國防衛動員的現況，下列何者有誤？","opts":["為提升動員準備效能，民國 111 年成立全民防衛動員署","藉全民防衛動員署強化各部會與縣市政府人力、物力、財力、科技等動員的協調整合","為了強化後備戰力，自 111 年起教育召集改為「年年施訓、每次14 天」","結合部隊任務至各戰術位置施訓，以便於教召員就近訓練"],"ans":"D","exp":"結合部隊任務至各戰術位置施訓，強化教召員熟悉戰場環境與戰鬥技能。"},{"id":366,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":16,"q":"有關青年服勤動員協助的勤務內容，下列何者有誤？","opts":["避難引導","戰傷救護","公共服務","社區關懷"],"ans":"B","exp":"學校青年服勤動員以避難引導、社區關懷、公共服務及行政支援等協助勤務為主。"},{"id":367,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":17,"q":"在學男女青年依「學校青年服勤動員準備計畫」編組訓練，由學校遴選學生擔任服勤工作，下列何者並非遴選條件？","opts":["具服務熱忱","成績較好","學習態度認真","體能較佳"],"ans":"B","exp":"由學校遴選具服務熱忱、學習態度認真及體能較佳的學生，擔任服勤工作。"},{"id":368,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":18,"q":"有關青年服勤動員在動員實施階段的作為，下列何者有誤？","opts":["以報到站為基地，協助學校所在地的地方政府參與社區服務","開設青年學生報到站","針對青年學生進行編組及分配準備工作","如需青年協助勤務，得向各地方政府「聯合應變指揮管制中心」申請支援"],"ans":"A","exp":"以各學校為基地，協助學校所在地的地方政府參與社區服務。"},{"id":369,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":19,"q":"學校防護團應配合教育訓練與演習，下列何者不是其應參加的活動？","opts":["民安演習","自強演習","萬安演習","校園災害防救實作演練"],"ans":"B","exp":"須配合民安演習、萬安演習及校園災害防救實作演練。"},{"id":370,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":20,"q":"有關學校防護團的編組，下列何者正確？","opts":["團長由學務主任兼任","以學校教師為主參加防護團編組","設有團長及總幹事","團部以下設有消防班、救護班、防護班、工程班、供應班、特業班及管制中心"],"ans":"D","exp":""},{"id":371,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":21,"q":"有關我國災害防制應變原則，下列何者錯誤？","opts":["離災：平時透過政策管理與各種因應措施，減少災害造成的危險","整備：平日熟悉運作程序以減少災時損失","應變：遇緊急狀況時能執行防救處理，以降低生命財產損失","復原：重建一切損害，使其恢復舊觀"],"ans":"A","exp":"應為減災。"},{"id":372,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":22,"q":"災害防制應變原則各階段的對應內容，以下何者正確？","opts":["減災：平日熟悉運作程序以減少災時損失","應變：遇緊急狀況時能執行防救處理，以降低生命財產損失","整備：重建一切損害，使其恢復舊觀","復原：平時透過政策管理與各種因應措施，減少災害造成的危險"],"ans":"B","exp":"減災：平時透過政策管理與各種因應措施，減少災害造成的 危險。整備：平日熟悉運作程序以減少災時損失。復原：重建一切損害，使其恢復舊觀；並藉由檢討找出改進因素，提升日後運作的效能作的效能。"},{"id":373,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":23,"q":"有關校安中心的功能，下列何者正確？","opts":["預防宣導","緊急應變","情資蒐集","教育訓練"],"ans":"B","exp":"早期預警、即時通報、資源整合、緊急應變等功能。"},{"id":374,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":24,"q":"校園災害防救應變的指揮中心，其任務為何？","opts":["依情況調動各組織間相互支援","維護臨時收容空間安全","通報地方救災、治安、醫療等單位請求支援","設立急救站"],"ans":"A","exp":"維護臨時收容空間安全為安全防護組的任務。通報地方救災、治安、醫療等單位請求支援為通報組的任務。設立急救站為緊急救護組的任務。"},{"id":375,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":25,"q":"有關颱風剛遠離的應變作為，下列何者正確？","opts":["注意土石流潛勢區撤離資訊","檢查排水口是否堵塞","查詢住家附近是否有淹水和交通受阻的情形","遠離高樓防範掉落物"],"ans":"C","exp":""},{"id":376,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":26,"q":"有關地震發生時的應變處置作為，下列何者正確？","opts":["搭大眾交通工具時，若站著，則緊握扶手和握把，雙腳張開站穩","可以搭電梯，電梯門打開馬上走出避難","若正在開車或騎車，應加速前往目的地","上課時則躲在堅固的桌子下，或找柱子、牆壁蹲下，同時打開大門和窗戶"],"ans":"A","exp":"地震時不可搭乘電梯，若正在搭乘電梯，按每個樓層的按鈕並蹲下，電梯門打開馬上走出避難，如果沒開則按求救鈴等待救援；若正在開車或騎車，打開警示燈慢慢減速，把車子停在沒有東西倒下的路邊；地震結束後，再打開大門和窗戶，並遵從指示移動到空曠處。"},{"id":377,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":27,"q":"火災發生時，若遇門把燙或開門見煙，下列選項何者有利逃生？","opts":["開門逃出，往下往外逃生","開門逃出，隨手關門，以阻絕火煙擴散","關門、衣物塞門縫，尋找相對安全空間如浴室等待救援","關門、衣物塞門縫，開窗求救"],"ans":"D","exp":""},{"id":378,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":28,"q":"平日若能具備正確防火觀念，便能保護自身與家人安全，有關防範火災的觀念，下列何者有誤？","opts":["電器的電線應綑綁整齊，避免積灰塵","烹飪時，只要人離開爐火就應熄火","準備滅火器，可及時撲滅小火","安裝住宅用火災警報器，及早應變避難逃生"],"ans":"A","exp":"電線不綑綁。"},{"id":379,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":29,"q":"有關災防告警系統的說明，下列何者有誤？","opts":["國家級警報：民眾可能立即受危害，如地震速報、空襲警報","APP 推播：防災宣導資訊，例如防颱措施","緊急警報：災害防救相關的疏散避難警報，如重大災害警報、疏散避難訊息","警訊通知：較無急迫性但與民眾生活息息相關的警訊，如大雨即時訊息"],"ans":"B","exp":"災防告警系統並無 APP 推播功能。"},{"id":380,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"MC","num":30,"q":"有關 T91 步槍的部位構造與功能，下列何者正確？","opts":["多功能結合鏡座能結合強光手電筒","傳動機構定位銷能帶動槍機向後","槍機卡榫能保護槍機","避火罩能抑制槍口上揚"],"ans":"D","exp":"多功能結合鏡座可安裝表尺、可拆式提把、反射式瞄準鏡、光學瞄準鏡（狙擊鏡）、夜視鏡及榴彈發射器象限儀。傳動機構定位銷管制傳動機構。槍機卡榫管制槍機。"},{"id":381,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"MC","num":31,"q":"有關 T91 步槍變換鈕的射擊功能，下列何者正確？","opts":["保險：箭頭指向槍口","單發：箭頭指向握把","三連發：箭頭指向槍面","全自動：箭頭指向槍托"],"ans":"A","exp":"單發：箭頭指向槍面。三連發：箭頭指向槍托。全自動：箭頭指向握把。"},{"id":382,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"MC","num":32,"q":"有關三角瞄準練習的實施方式，下列何者正確？","opts":["開始後雙方稍息立於槍箱右方約一步","前者為導師、後者為學生","開始前雙方稍息立於槍箱後方約半步","前者為學生、後者為導師"],"ans":"D","exp":"開始前雙方稍息立於槍箱後方約一步。"},{"id":383,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"MC","num":33,"q":"有關射擊中若槍枝故障的處置方式，下列何者正確？","opts":["射手應直接將槍枝放下（呈現跪姿）","先由彈藥兵實施故障排除","若無法排除，助教舉紅旗，由安全軍官處理","若故障未能排除，聽從射擊指揮官口令，射手起立，後退至射擊位置後方蹲下"],"ans":"C","exp":"射手應直接將槍枝放下（維持臥姿）。先由助教實施故障排除。若故障未能排除，經安全軍官示意後，射手起立，後退至射擊位置後方蹲下。"},{"id":384,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"MC","num":34,"q":"有關參加實彈射擊活動時的著裝，下列何者正確？","opts":["鋼盔具特殊穿戴方式","穿脫防彈背心時，須獨力完成","卸下防彈背心，統一將右肩、右側腹魔鬼氈撕下，由右手邊脫下；著裝也從右手邊開始","防彈背心須調整為前高後低"],"ans":"C","exp":"穿戴方式與一般安全帽大致相同。穿脫防彈背心時，為加快活動流程，會要求兩兩互助。防彈背心前後高度調整一致。"},{"id":385,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"國防科技","type":"MC","num":35,"q":"有關射擊程序及口令的說明，下列何者正確？","opts":["左線預備是指左線助教檢查無誤後舉紅旗","全線預備是指右線助教檢查無誤後舉紅旗","全線預備是指所有助教檢查無誤後舉紅旗","開保險是指射手右手大拇指將變換鈕由「S」轉向「A」"],"ans":"A","exp":"全線預備是指所有助教檢查無誤後紅旗放下。開保險是指射手右手大拇指將變換鈕由「S」轉向「1」。"},{"id":386,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":36,"q":"有關空襲解除警報的說明，下列何者正確？","opts":["2長聲90秒","2短聲90秒","1長聲90 秒","1 短聲 90 秒"],"ans":"C","exp":""},{"id":387,"unit":"第四單元 防衛動員與災害防救","diff":"易","cat":"防衛動員","type":"MC","num":37,"q":"傷患搬運的方式中，適用於昏迷但身體無受傷者為何？","opts":["扶持法","背負法","前後抬法","兩人四手抬法"],"ans":"C","exp":""},{"id":388,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"TF","num":1,"q":"全民防禦作戰動員法是我國用來制定各項動員準備的法源依據。","opts":null,"ans":"X","exp":"應為全民防衛動員準備法。"},{"id":389,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"TF","num":2,"q":"王小明為某校的住宿學生，原戶籍在外縣市，在學校防護團編組成立時，有可能會被原戶籍所在的學校納入編組。","opts":null,"ans":"O","exp":""},{"id":390,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"TF","num":3,"q":"學校青年服勤動員以協助地方軍警治安、情報傳遞及民防防護、消防等軍事支援為主。","opts":null,"ans":"X","exp":"學校青年服勤動員以避難引導、社區關懷、公共服務及行政支援等協助勤務為主。"},{"id":391,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"TF","num":4,"q":"動員準備階段，學校青年所需接受的訓練包括軍事、消防、宣慰、簡易急救等。","opts":null,"ans":"X","exp":"每年配合防護團避難引導、社區關懷、公共服務及行政支援等教育訓練及演習外，各級學校結合每年各級政府定期防災演練、民安、萬安演習，落實逃生避難演練； 「軍事」非其訓練項目。"},{"id":392,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"TF","num":5,"q":"青年服勤動員是為了讓學生上戰場，隨時支援軍事作戰及重大災害各項工作。","opts":null,"ans":"X","exp":"青年服勤動員並非讓學生上戰場，而是積極發揮每位學生的專長，除了協助穩定社會運作，也能支援軍事作戰及重大災害各項後勤工作。"},{"id":393,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"TF","num":6,"q":"在使用自動體外心臟電擊去顫器（AED）時，應除去胸口衣物及導電物品，體毛較濃密者也應刮除，以確保貼片能正確黏貼。","opts":null,"ans":"O","exp":""},{"id":394,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"TF","num":7,"q":"災害防制應變原則的「整備」是平時透過各種因應措施，減少災害造成的危險。","opts":null,"ans":"X","exp":"應為「減災」。"},{"id":395,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"TF","num":8,"q":"直轄市、縣（市）災害防救會報的責任包含決定災害防救的基本方針及督導、考核轄區內災害防救相關事項。","opts":null,"ans":"X","exp":"決定災害防救的基本方針屬於行政院中央災害防救會報的責任。"},{"id":396,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"國防科技","type":"TF","num":9,"q":"一般而言，滅火時應將滅火器朝火源任意噴發藥劑。","opts":null,"ans":"X","exp":"應瞄準火苗底部。"},{"id":397,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"TF","num":10,"q":"從事水上活動時，應盡可能伸展四肢，做好暖身、拉筋等動作，避免抽筋，此為救溺步驟中的「伸」。","opts":null,"ans":"X","exp":"救溺五步的「伸」是指利用延伸物（竹竿、樹枝等）向溺水者施援。"},{"id":398,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"國防科技","type":"TF","num":11,"q":"射擊八大要領中， 「抵」為以槍托抵緊肩窩，且任何射擊姿勢下槍托與肩窩的接觸點皆相同。","opts":null,"ans":"X","exp":"槍托與肩窩的接觸點會因射擊姿勢有所不同。"},{"id":399,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"國防科技","type":"TF","num":12,"q":"瞄準線是指以右眼透過覘孔，使準星尖置於覘孔正中央，向前延伸至瞄準點所構成的假想直線。","opts":null,"ans":"O","exp":""},{"id":400,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"國防科技","type":"TF","num":13,"q":"射擊中若槍枝故障，射手應直接將槍枝放下（維持臥姿），由安全軍官實施故障排除。","opts":null,"ans":"X","exp":"射擊中若槍枝故障，射手應直接將槍枝放下（維持臥姿），由助教實施故障排除。"},{"id":401,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"MC","num":1,"q":"強調事前的預防、計畫、準備與演練，並以什麼為原則，蓄養戰力，協力災害救援，戰時發揮全民力量，爭取防衛作戰勝利？","opts":["勤儉建軍，積極開發高能武器","納動員於施政，寓戰備於經建","開發高效能武器，整治軍紀風氣","納動員實作於日常，厚植後備軍人"],"ans":"B","exp":""},{"id":402,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"MC","num":2,"q":"下列關於全民國防與全民防衛動員的敘述，何者有誤？","opts":["現代戰爭與國防需仰賴全國軍事力量、民間力量與精神戰力","建立融合傳統與非傳統的綜合性安全觀念是全民必須具備的基本概念與共識","國家安全威脅僅限於外部的軍事威脅","全民防衛動員的範圍包含重大災害或緊急事故的因應"],"ans":"C","exp":"國家安全威脅也不只限於外部的軍事威脅，應包括來自國家內部的天然與人為威脅。"},{"id":403,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"MC","num":3,"q":"下列有關青年服勤動員的敘述，何者有誤？","opts":["就讀國中小學的學生在平日須接受基礎訓練","各學校對未納入動員準備階段服勤隊和學校防護團編組的役男、接近役齡男子及現年 16 歲（含）以上女性學生列冊，作為動員實施階段青年服勤、返籍青年等服勤編組","動員實施階段以各學校為基地，協助學校所在地的地方政府參與社區服務，以務實行動展現全民防衛意志","學生具備青年服勤動員的基本常識與技能，災難發生時可發揮緊急支援的功能"],"ans":"A","exp":"高中學生在平日以志工服務培養團隊默契與實務訓練，培養團隊合作與實務工作演練。"},{"id":404,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"MC","num":4,"q":"透過何種過程，有助我們了解青年動員意義與方式，從而為社會盡一己之力，對國家有所貢獻？","opts":["漢光演習","退伍軍人召集","編組青年服勤團","後備軍人複訓"],"ans":"C","exp":""},{"id":405,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"MC","num":5,"q":"關於自動體外心臟電擊去顫器的敘述何者錯誤？","opts":["為爭取時效，衣物不便脫除時，亦可直接使用","聽從語音指示操作，依分析實施電擊急救傷患","建議電擊時，必須確認周遭人員是否遠離傷患","電擊完成後，依語言提示進行 CPR 2 分鐘後再次判讀"],"ans":"A","exp":"衣服如不易脫除可考慮剪開，使貼片確實黏貼於皮膚上。"},{"id":406,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"MC","num":6,"q":"下列哪位行人應加強的交通安全概念？","opts":["小娟：行人要走行人穿越道，不隨便穿越車道","小琦：馬路過到一半突然有重要訊息，看一下應該沒關係","米妮：盡量遠離車輛，在安全的地方等待通行才安全","華華：綠燈剩沒幾秒了，等下次綠燈再過最保險"],"ans":"B","exp":"行人應專心過馬路，不滑手機。"},{"id":407,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"MC","num":7,"q":"下列關於校園災害防救應變原則的敘述，何者為非？","opts":["整備階段應宣導防災教育、訓練及觀念宣導","受災人員的安置屬復原重建階段","研擬校園應變計畫為整備階段工作","應變階段包含防止其他災害擴大等措施"],"ans":"A","exp":"防災教育、訓練及觀念宣導應屬減災階段。"},{"id":408,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"MC","num":8,"q":"下列對校園災害防救應變組織與任務的敘述，何者正確？","opts":["基本急救、傷患就醫護送為緊急救護組責任","操作防救災設施為搶救組的責任","蒐集、評估、傳播、使用和災害、資源與狀況發展相關資訊為安全防護組責任","受災學校教職員工、學生的搶救及搜救為緊急救護組責任"],"ans":"A","exp":""},{"id":409,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"MC","num":9,"q":"何者不是針對颱風（水）災的有效減災作為？","opts":["注意水土保持","遠離建築物","不隨意傾倒廢棄物","定期清理排水設施"],"ans":"B","exp":""},{"id":410,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"MC","num":10,"q":"小獅在學校學習了防災知識，決定觀察家人們的生活習慣。請選出符合防火安全的行為","opts":["媽媽煮飯時突然想上廁所，很快就回來，所以把火轉小","爸爸冬天使用電暖器前，會將衣物、紙張等易燃物收好","哥哥覺得房間裡的延長線長又亂，所以把過長的線綁在一起","奶奶整理家裡後，把用不到的東西全部放到樓梯間"],"ans":"B","exp":"使用瓦斯爐後或暫時離開，皆須隨手關閉，落實「人離火熄」；須選擇檢驗合格且附有保護裝置的延長線，即使線材過長也不綑綁使用；家中梯間、大門附近、逃生通道須保持暢通，不可堆置雜物。"},{"id":411,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"國防科技","type":"MC","num":11,"q":"實彈射擊安全規定中，射擊前需遵守何規定？","opts":["發現有危害安全狀況時應立即報告","裝填子彈一律在射擊線上實施","未穿著鋼盔及防彈背心不得進入管制線","靶位豎起紅旗時立即停止射擊"],"ans":"C","exp":"發現有危害安全狀況時應立即報告、裝填子彈一律在射擊線上實施、靶位豎起紅旗時立即停止射擊為射擊中之注意事項。"},{"id":412,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"國防科技","type":"MC","num":12,"q":"一般學生在採取射擊姿勢的臥姿時，其注意事項何者敘述正確？","opts":["平趴於地面，以雙肘支撐上半身","臥倒時原地向前臥倒並取槍","取槍時，以左手提取槍再移至右手","臥倒後身體左翻，左腿向左，自然分開"],"ans":"A","exp":"臥倒時，雙腳蹲下、重心往前，雙手握拳以正拳面著地支撐身體，下半身略為向後彈跳，平趴於地面，並以雙肘支撐上半身抬頭面向目標；面向目標以後，右手提取槍枝，左小臂向前翻伸，手心向上，右手握槍前身交於左手後，移握握把；身體略向右翻，右腿向右，兩腿自然分開約與肩膀同寬、兩腳跟平貼於地。"},{"id":413,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"國防科技","type":"MC","num":13,"q":"關於射擊八大要領敘述何者錯誤？","opts":["托為托住槍重心","握為緊握握把","抵為抵住地面","停為停止呼吸"],"ans":"C","exp":"「抵」為抵緊肩窩。"},{"id":414,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"國防科技","type":"MC","num":14,"q":"再過兩週要進行實彈射擊，全班熱烈討論、練習。請選出正確的觀念或行為： a.安安：射擊前後都要確認保險是否關好，以免發生危險 b.小平：射擊時將槍托正確抵緊肩窩，可以有效減少後座力 c.美美：活動當天都會有指令，可以不用事先熟悉射擊程序與口令 d.小莉：靶場內應大步前進，確保安全","opts":["abc","abd","acd","bcd"],"ans":"B","exp":"活動前應熟悉射擊程序與口令，避免屆時手足無措，發生危險。"},{"id":415,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"防衛動員","type":"MC","num":15,"q":"小林坐在客廳看電視，突然聽到空襲警報響起，此時小林的哪種行為較不恰當？","opts":["打開門窗確認街道狀況","關閉門窗","聽從指示","先關閉瓦斯、水電，確保居家安全"],"ans":"A","exp":""},{"id":416,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"國防科技","type":"MC","num":16,"q":"有關 T91 步槍的部位構造與功能，下列何者正確？","opts":["槍管賦予彈頭飛行的方向","槍托本身不能移動，射擊時可穩定槍身","拉柄可帶動槍機向前、向後","散熱氣孔排出多餘瓦斯氣體，降低槍機溫度"],"ans":"A","exp":"槍托有伸縮裝置，射擊時可穩定槍身。 拉柄可帶動槍機向後。散熱氣孔排出多餘瓦斯氣體，降低槍管溫度。"},{"id":417,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"國防科技","type":"MC","num":17,"q":"有關持槍立正時的動作要領，下列何者正確？","opts":["右手握握把","身體其餘部位與稍息姿勢相同","拇指在右、餘指在左","將槍提於身體右側，槍身保持 45 度"],"ans":"A","exp":"身體其餘部位與立正姿勢相同。應為拇指在上、餘指在下。將槍提於身體右側，槍身保持垂直。"},{"id":418,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"國防科技","type":"MC","num":18,"q":"有關跪姿射擊瞄準目標的動作要領，下列何者正確？","opts":["右腳向左腳前踏出一步，腳尖指向目標，以右腳尖為軸，向右旋轉 90 度跪下","臀部輕倚於左腳跟上","左大臂崁入左大腿","右手移握握把，將槍托抵緊肩窩"],"ans":"D","exp":"左腳向右腳前踏出一步，腳尖指向目標，以右腳尖為軸，向右旋轉 90 度跪下；臀部輕倚於右腳跟上，左大臂崁入左膝凹部。"},{"id":419,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"國防科技","type":"MC","num":19,"q":"當彈著點集中於瞄準圖的左側，代表射手在瞄準時可能遭遇哪些問題，導致無法命中目標？","opts":["準星偏右，槍面左傾","準星偏左，槍面左傾","準星偏下，槍面左傾","準星偏上，槍面左傾"],"ans":"B","exp":""},{"id":420,"unit":"第四單元 防衛動員與災害防救","diff":"難","cat":"國防科技","type":"MC","num":20,"q":"有關三角瞄準練習的學生動作要領，下列何者正確？","opts":["在槍箱後方採臥姿方式臥倒，以右手肘支撐身體，左手托腮","聽聞「預備」口令始可進行瞄準練習","閉左眼，張右眼通視覘孔，即可進行瞄準練習","正確瞄準後，以右手握拳示意「好」"],"ans":"D","exp":"在槍箱後方採臥姿方式臥倒，以兩手肘支撐身體，左手托腮。聽聞「開始」口令。閉左眼，張右眼通視覘孔、準星，進行瞄準練習。"},{"id":421,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":1,"q":"自大海賊時代起，歐洲許多國家開始以海軍為首，在世界各地開始殖民政策。","opts":null,"ans":"X","exp":"應為大航海時代。"},{"id":422,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":2,"q":"在採納部屬意見及鼓舞後，鄭成功決意占領金門、廈門，做為反清復明的基地。","opts":null,"ans":"X","exp":"應為收復臺灣。"},{"id":423,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":3,"q":"鄭成功之所以順利登陸鹿耳門，可謂掌握了天時、地利，其中對登陸水域的情報掌握更是關鍵。","opts":null,"ans":"O","exp":""},{"id":424,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":4,"q":"鄭成功登陸臺南後的屯墾開發有助農業生產，獲得當地民心的支持。","opts":null,"ans":"O","exp":""},{"id":425,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":5,"q":"乙未戰役是臺灣近代重大的戰役之一，其最可貴的是不屈服外族統治的決心。","opts":null,"ans":"O","exp":""},{"id":426,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":6,"q":"馬關條約割讓臺灣、澎湖等地，日本統治可謂依法有據，但因臺灣人民積極備戰抵抗，不服外族侵犯，故仍需派軍隊武力鎮壓。","opts":null,"ans":"O","exp":""},{"id":427,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":7,"q":"首任臺灣民主國總統為唐景崧，雖然一度聲望極高，但戰事爆發之前即逃往中國。","opts":null,"ans":"O","exp":""},{"id":428,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":8,"q":"客家六堆義軍保密不足、行動曝光，被日軍所掌握，進而導致失敗。","opts":null,"ans":"X","exp":"客家義軍主要是因為訓練不足、裝備的落後及缺乏才導致失敗。"},{"id":429,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":9,"q":"日軍在登陸、占領臺北後，一度因為物資缺乏，航運運補不及而有所遲滯。","opts":null,"ans":"X","exp":"日軍是因臺灣軍民激烈抵抗而傷亡慘重，發展不如預期順利。"},{"id":430,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":10,"q":"民國 38 年國共內戰共軍渡過長江之後，除臺灣外均被中共所占據。","opts":null,"ans":"X","exp":"華南仍有福建、廣東、雲南三省的國軍奮力抵抗，企圖挽回頹勢。"},{"id":431,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":11,"q":"孫立人將軍獨到的戰術戰法及治軍手段，讓共軍不敢輕越雷池，甚至成立研究小組研究之。","opts":null,"ans":"X","exp":"應為胡璉將軍。"},{"id":432,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":12,"q":"古寧頭戰役因為國軍置之死地而後生的作戰，才能有現今的穩定。","opts":null,"ans":"O","exp":""},{"id":433,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":13,"q":"時任中共領導人鄧小平主張以砲擊金門，來轉移美軍對韓戰的注意，企圖從中達成其政治目的。","opts":null,"ans":"X","exp":"決意砲擊金門的中共領導人為毛澤東。"},{"id":434,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":14,"q":"金門砲兵善於利用地形，變換陣地，再加美軍榴彈砲的火力支援，始終讓共軍無法取得優勢，進而給予共軍沈重的反擊。","opts":null,"ans":"O","exp":""},{"id":435,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":15,"q":"八二三砲戰之所以能堅持，除國際間的支援與支持外，主要還是仰賴軍民高度的作戰意志。","opts":null,"ans":"O","exp":""},{"id":436,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":16,"q":"民國 38 年，國軍東南戰線潰敗，美國評估中華民國政府在國共內戰中徹底失敗，考量臺澎戰略價值，擬定對臺政策，對我政府的態度趨向積極。","opts":null,"ans":"X","exp":"美國對我政府的態度趨向觀望。"},{"id":437,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":17,"q":"金門守軍於戰前進行實彈演習，假想古寧頭一帶為敵軍登陸地點。","opts":null,"ans":"O","exp":""},{"id":438,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":18,"q":"國軍在金門立定腳跟，憑著金門在前方捍衛臺灣，臺灣才得以撐到越戰爆發。","opts":null,"ans":"X","exp":"臺灣才得以撐到韓戰爆發。"},{"id":439,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":19,"q":"民國 39 年，美國為了防堵共產勢力擴張，維護在印太地區的勢力，派遣第七艦隊協防臺灣。","opts":null,"ans":"X","exp":"維護在太平洋地區的勢力。"},{"id":440,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":20,"q":"國軍戍守大陳期間，投注相當多的軍事資源與民生建設，大陳遂成浙江沿岸重要的反共堡壘，共軍將拿下大陳視為重要作戰目標，計畫先奪回大陳。","opts":null,"ans":"X","exp":"共軍將拿下大陳視為重要作戰目標，計畫先奪大陳北邊的一江山。"},{"id":441,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":21,"q":"一江山戰役國軍指揮官身先士卒，率領全島官兵死守陣地，精神可佩。","opts":null,"ans":"O","exp":""},{"id":442,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":22,"q":"共軍記取古寧頭戰役教訓，陸海空三軍協同作戰，掌握制海、制空權，以優勢兵力包圍大陳島，阻斷國軍補給線，成功執行奪島戰術。","opts":null,"ans":"X","exp":"以優勢兵力包圍一江山。"},{"id":443,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":23,"q":"共軍於八二三砲戰期間「單打雙不打」的砲擊原則是指「雙日不打，單日才打」。","opts":null,"ans":"X","exp":"「單打雙不打」的發動砲擊是指「雙日一定不打，單日不一定打」原則。"},{"id":444,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":24,"q":"國軍能在八二三砲戰立於不敗之地，要歸功於當時軍民同心協力。國軍堅定信念，抱持與陣地共存的信念誓死捍衛金門；民防隊配合國軍作戰，擔負碼頭軍需卸載船運任務。","opts":null,"ans":"O","exp":""},{"id":445,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"TF","num":25,"q":"臺海飛彈危機後，美國加強亞太防務，研議部署戰區飛彈防禦系統，並強化與我國的雙邊軍事合作。","opts":null,"ans":"X","exp":"強化與日本的雙邊軍事合作。"},{"id":446,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":1,"q":"臺灣因位處南洋至日本的必經航道，使得歐洲國家覬覦，其中又以哪兩個 國家為最？","opts":["西班牙、英國","荷蘭、美國","西班牙、荷蘭","法國、葡萄牙"],"ans":"C","exp":""},{"id":447,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":2,"q":"鄭成功來臺初期，曾一度因糧食不足，致使軍隊無法進展。鄭成功後採取什麼樣的措施改善其窘境？","opts":["向鄰近部落徴收","開始屯墾種植糧食","掠奪荷蘭人的村落","由金門、廈門海運而來"],"ans":"B","exp":""},{"id":448,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":3,"q":"鄭成功之所以能成功登陸搶奪先機，主要因素是掌握以下何者，使船艦順利通過鹿耳門水道？","opts":["天色掩護","當地民心","潮水變化","軍心士氣"],"ans":"C","exp":""},{"id":449,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":4,"q":"日本之所以興起侵臺的野心，主要原因是日本自何時開始積極學習西化，使日本躍升世界列強？","opts":["明治維新","大化革新","戊戌變法","自強運動"],"ans":"A","exp":""},{"id":450,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":5,"q":"日軍占領臺北後便開始往南進軍，戰況一度順利推展，直至遭遇何人所率領的客家義勇軍？","opts":["黎景嵩、吳湯興","劉永福、姜紹袓","吳湯興、姜紹袓","吳湯興、丘逢甲"],"ans":"C","exp":""},{"id":451,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":6,"q":"著名戰役「八卦山之役」，乃乙未戰爭中最慘烈的一役，主因為","opts":["集結各地退守義軍與黑旗軍，準備與日軍決戰","臺灣義軍均集結在此，並獲得新式武器狀備支持","清廷為顧全日軍在臺利益，枉顧同胞，透露軍情","臺灣人員久歷戰禍已萌生退意，戰鬥意志低落"],"ans":"A","exp":""},{"id":452,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":7,"q":"日軍的征臺之役未如預期般順利，主因是遭遇各地抗日隊伍的抵抗，但大致上，臺灣方面的軍隊因為什麼原因最終導致落敗？","opts":["訓練不足、缺乏裝備","軍餉不足、兵源缺乏","連年戰事、戰志驟降","兵力調度、指揮失當"],"ans":"A","exp":""},{"id":453,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":8,"q":"為何日軍乙未攻臺登陸，自占領臺北城後征伐之路便一再受阻？","opts":["地形不熟，行軍不易","物資缺乏，有賴航運","情報有誤，錯失良機","臺灣軍民頑強抵抗"],"ans":"D","exp":""},{"id":454,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":9,"q":"哪位將領所帶領的部隊，戍守古寧頭，讓共軍吃足苦頭？","opts":["劉鼎漢","李良榮","孫立人","胡璉"],"ans":"C","exp":""},{"id":455,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":10,"q":"我國哪位將領因卓越的領導及高深的戰術戰法，一度讓共軍吃足苦頭，甚至成立特別研究小組？","opts":["孫立人","劉鼎漢","李良榮","胡璉"],"ans":"D","exp":""},{"id":456,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":11,"q":"中共前領導人毛澤東，曾經以「狡如孤，猛如虎，宜驅避之」來形容何人，足以證明共軍對其的重視及敬畏？","opts":["胡璉","孫立人","李良榮","劉鼎漢"],"ans":"A","exp":""},{"id":457,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":12,"q":"共軍因初期作戰順利，致使在攻擊金門時，即便有哪方面的不足，仍貿然渡海作戰，以致種下敗因？","opts":["後勤尚未補給完畢前","未掌握國軍兵力情報","未熟悉新式武器操作","未料及美軍軍援協防"],"ans":"B","exp":""},{"id":458,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":13,"q":"哪一次事件提升國軍士氣，奠定了日後臺海的安全？","opts":["八二三砲戰","徐蚌會戰","古寧頭戰役","臺兒莊大捷"],"ans":"C","exp":""},{"id":459,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":14,"q":"韓戰後，中國大陸為何無預警砲擊金門？","opts":["為轉移國際焦點","金門守軍空洞，有機可乘","共軍已做好全面侵臺準備","為與蘇聯連成一氣，瓜分亞太地區"],"ans":"A","exp":""},{"id":460,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":15,"q":"八二三砲戰直到何契機，才宣告結束？","opts":["共軍本身內部調整","美國與中共建交","美國艦隊協防臺灣","蘇聯宣告不支持中共"],"ans":"B","exp":""},{"id":461,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":16,"q":"金門砲兵善於利用何種優勢，隨打隨換陣地，給予共軍痛擊？","opts":["地形","準度","火網涵蓋","後勤系統"],"ans":"A","exp":""},{"id":462,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":17,"q":"未來臺灣若遭受外來侵略，何者是最重要的？","opts":["強大的武器系統","龐大的兵員","強力的國際靠山","軍民合作"],"ans":"D","exp":""},{"id":463,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":18,"q":"下列何者不是民國 84、85 年，在中共不斷軍事演習及飛彈試射下穩定臺海和平的原因？","opts":["我國軍民團結一心","美國展現軍事介入決心","我國整合軍民資源","美國駐軍臺灣"],"ans":"D","exp":""},{"id":464,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":19,"q":"下列何者不是我國 111 年 3 月起為提升後備戰力，達到後備部隊實戰化訓練目標的作為？","opts":["全面延長教召年限","提高教召訓練強度","教召結合演習","增加教召時數"],"ans":"A","exp":""},{"id":465,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":20,"q":"有關古寧頭戰役的戰前情勢，下列何者正確？","opts":["國軍據守大陸東南沿海，擊敗來犯共軍","共軍渡海發動廈門戰役，被國軍擊潰","臨近金門的大嶝、小嶝、角嶼等處宣告易幟","福建福州失守，國軍退守金門、馬祖駐防"],"ans":"C","exp":"國軍據守大陸東南沿海，面對共軍進逼，東南戰線潰敗。共軍渡海發動廈門戰役，登陸廈門，擊敗守島國軍，占領廈門島。8 月福建福州失守，國軍退守廈門、金門駐防。"},{"id":466,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":21,"q":"有關共軍於古寧頭戰役失敗的因素，下列何者有誤？","opts":["缺乏制空權","缺乏制海權","船隻不足","兵力過度集中"],"ans":"D","exp":"船隻不足，導致兵力分散。"},{"id":467,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":22,"q":"我國以大陸東南沿海何處作為軍事據點，阻礙中共的國際貿易，並以游擊戰方式騷擾中共，反制共軍？","opts":["烈嶼","澎湖","大陳","大膽島"],"ans":"C","exp":""},{"id":468,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":23,"q":"有關第一次臺海危機的戰前情勢，下列何者有誤？","opts":["美國實施「臺海中立政策」，支持中華民國政府為合法的中國政府","韓戰停戰後，中共重新將軍事力量投入兩岸之間的戰事","中共以游擊戰方式騷擾我國，國共雙方展開激烈的島嶼攻防戰","中共反對臺澎金馬納入東南亞公約組織的防衛體系"],"ans":"C","exp":"我國阻礙中共的國際貿易，並以游擊戰方式騷擾中共，反制共軍，防衛臺澎，國共雙方展開激烈的島嶼攻防戰。"},{"id":469,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":24,"q":"關於共軍於一江山戰役的攻島情形，下列何者有誤？","opts":["共軍首度陸海空三軍協同作戰","共軍雖掌握戰區制空權與制海權，國軍仍伺機靠近戰場增援運補","共軍軍機進行轟炸封鎖","共軍實施艦艇圍堵，並展開登陸作戰"],"ans":"B","exp":"共軍掌握戰區制空權與制海權，國軍軍機、船艦無法靠近戰場增援運補。"},{"id":470,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":25,"q":"有關第一次臺海危機的經過，下列何者正確？","opts":["九三砲戰時，國軍擊落共軍 12 架戰機","守軍在劣勢下負隅頑抗，成功守住一江山","大陳作為臺灣北面的防禦前哨，為使國軍能專注作戰，故商請美方協助民眾撤退","第一次臺海危機包括九三砲戰、一江山戰役及大陳撤退"],"ans":"D","exp":"民國 43 年 9 月 5 日，國軍戰機升空轟炸廈門，卻遭共軍防空力量擊落 12 架戰機。守軍在劣勢下負隅頑抗 61 小時後，一江山遭共軍攻陷。政府基於戰略考量及美方建議，雙方協議由美方協助撤離大陳。"},{"id":471,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":26,"q":"有關第一次臺海危機造成的影響，下列何者有誤？","opts":["臺美軍事同盟成形","美國選擇放棄支持中華民國政府","我國與美國簽署中美共同防禦條約","美國國會通過福爾摩沙決議案"],"ans":"B","exp":"美國本打算放棄支持中華民國政府，這次的臺海危機，顯示出維護臺海局勢穩定，嚇阻中共採取軍事行動的重要性與迫切性。"},{"id":472,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":27,"q":"有關八二三前空戰，下列何者有誤？","opts":["七二八南澳空戰揭開八二三戰役前一連串空戰的序幕","八一四平潭空戰則被我國視為八二三砲戰的首場戰役","共軍向廈門集結，空軍加強金門、馬祖附近空域偵察","我空軍 F-86F 與共軍米格 17 遭遇，纏鬥後我軍擊落 3 架共機，確保臺海空防"],"ans":"C","exp":"當時共軍向福建集結。"},{"id":473,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":28,"q":"八二三砲戰獲勝後，對我國的影響，下列何者有誤？","opts":["共軍再也不敢輕舉妄動","奠定兩岸在武裝對峙下仍和平分治的基礎","加強我國與美國的軍事合作","戰略地位更加鞏固"],"ans":"A","exp":"此次國軍的勝利，使共軍暫時不敢輕舉妄動，也加強了我國與美國的軍事合作，臺灣的戰略地位更加鞏固，奠定兩岸在武裝對峙下仍和平分治的基礎。"},{"id":474,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":29,"q":"有關臺海飛彈危機期間，中國大陸文攻武嚇的策略，下列何者有誤？","opts":["透過官方媒體人民日報、新華社，強烈抨擊李登輝破壞兩岸關係","官方發表聲明，強調臺灣問題是內政問題","海軍鳳陽艦在蘇澳外海發現不明潛艦","對金門發射 6 枚東風 15 型彈道飛彈"],"ans":"D","exp":"發射 6 枚東風 15 型彈道飛彈為東海演習時的實兵演練。"},{"id":475,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":30,"q":"在臺海飛彈危機期間，我國以三層危機因應機制應對，下列何者為非？","opts":["國防部軍事準備，穩定民心","維持與美聯繫，爭取支持","運用國際輿論譴責中國大陸","國安會決策分析"],"ans":"C","exp":"政府沉著應對，在臺海飛彈危機期間以三層危機因應機制：維持與美聯繫，爭取支持、國安會決策分析、國防部軍事準備，穩定民心。"},{"id":476,"unit":"第五單元 戰爭啟示與全民國防","diff":"易","cat":"全民國防","type":"MC","num":31,"q":"臺海飛彈危機期間，有關國軍的應對情形，下列何者有誤？","opts":["國防部軍事準備，穩定民心","維持與美聯繫，爭取支持","封鎖民間消息，積極備戰","國防部、參謀本部頻繁探視前線，激勵士氣"],"ans":"C","exp":"掌握敵情，積極備戰。"},{"id":477,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"TF","num":1,"q":"鄭成功因為開始屯墾種植糧食，直接、間接造福當地農民農業技術的改善。","opts":null,"ans":"O","exp":""},{"id":478,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"TF","num":2,"q":"鄭成功登陸作戰初期一度無法取得絕對優勢，但因為陸續擴充軍備武器，強大的軍事武力是致勝關鍵。","opts":null,"ans":"X","exp":"關鍵原因在於能掌握國際戰略環境變化、地理環境，以及堅強的作戰意志和民心。"},{"id":479,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"TF","num":3,"q":"客家六堆義勇軍是自八卦山之役最具規模的反抗行動，可惜訓練不足、缺乏裝備，最終導致兵敗。","opts":null,"ans":"O","exp":""},{"id":480,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"TF","num":4,"q":"金門原本並非重要的戰略陣地，然因福建沿海被共軍占領加上撤守軍暫時駐紮，使得金門成為共軍的作戰目標。","opts":null,"ans":"O","exp":""},{"id":481,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"TF","num":5,"q":"金門、烏坵、馬祖及東沙群島等不但控制臺灣海峽南北航線，更是臺、澎防禦前線。","opts":null,"ans":"O","exp":""},{"id":482,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"TF","num":6,"q":"古寧頭之役共軍因為事先準備不足，雖依計畫於古寧頭登陸，但因無法及時獲得後續增援，被迫倉促向金門攻擊。","opts":null,"ans":"X","exp":"共軍因偏離航道而在古寧頭登陸。"},{"id":483,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"TF","num":7,"q":"中共自古寧頭戰役失敗後心有不甘，一直找機會意圖染指臺灣。直至砲戰前夕，陸海空軍均做好萬全準備、內部政局穩定才實施砲擊。","opts":null,"ans":"X","exp":"中共砲擊金門主要是為轉移國際焦點及企圖以用兵勝利緩和內部危機；此時其內部矛盾、陸海空三軍並未具備全面侵臺能力。"},{"id":484,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"TF","num":8,"q":"一江山島戰役的慘烈，讓國軍歷歷在目，促使金門歷任司令官積極建設金門。","opts":null,"ans":"X","exp":"應為古寧頭戰役。"},{"id":485,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"TF","num":9,"q":"中共突然砲擊金門，未事先告知美國因而引起美國領導人的不滿，導致後續與中共形成分裂局面。","opts":null,"ans":"X","exp":"應為蘇聯。"},{"id":486,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"TF","num":10,"q":"由八二三砲戰甚或古寧頭戰役的經驗我們可以得知，有堅強的國防作後盾，堅定全民國防的理念與作為，才能獲得最後勝利的契機。","opts":null,"ans":"O","exp":""},{"id":487,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"MC","num":1,"q":"早在鄭成功驅離荷蘭人之前，原本在臺灣便有漢人起而反抗，其中著名的為","opts":["各地義軍集結的八卦山之役","郭懷一事件","客家部落的六堆義勇軍","莫那魯道所率領的霧社事件"],"ans":"B","exp":"除郭懷一事件外，其餘戰役均是對抗日軍。"},{"id":488,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"MC","num":2,"q":"鄭成功攻取臺灣時，雖然兵力較多，但因裝備相對老舊無法取得絕對優勢。最後鄭成功仍能獲勝的關鍵是？","opts":["串聯當地漢人組軍奇襲","聯合原住民部落作戰","運用計謀離間分化荷軍","軍紀嚴明，戰志高昂"],"ans":"D","exp":""},{"id":489,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"MC","num":3,"q":"馬關條約後，日本意欲派遣軍隊接收臺灣，受到臺灣人民的扺抗，其中最著名的戰役之一便是","opts":["衡陽大捷","泉州戰役","海澄戰役","乙未戰爭"],"ans":"D","exp":"除乙未戰爭外，餘三戰均是南明軍對清軍的戰役。"},{"id":490,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"MC","num":4,"q":"下列關於日軍乙未攻臺的分析與啟示，何者有誤？","opts":["此役並非臺灣人民主動挑起","日軍登陸後不熟悉環境，水土不服，傷亡慘重","抗日義勇軍利用地形優勢成功擊退日軍","臺灣軍民火力強大，造成日軍重大傷亡"],"ans":"C","exp":"臺灣軍民憑藉堅定的作戰意志造成日軍重大傷亡，甚至派兵增援。"},{"id":491,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"MC","num":5,"q":"原本金門非重要戰略陣地，卻因（　　），使得金門成為共軍的作戰目標。","opts":["資源豐富","為進攻臺灣的跳板","國軍撤守軍暫時駐紮","世界列強爭奪"],"ans":"C","exp":""},{"id":492,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"MC","num":6,"q":"古寧頭戰役凸顯了什麼，也讓臺灣成為冷戰時期國際間對抗共產陣營的最前線？","opts":["登陸作戰初期準備事項的繁雜","金門與馬袓屏障臺灣安全的重要性","現代化武器裝備運用的重要性","國際間對兩岸關係的重視及支持與否"],"ans":"B","exp":""},{"id":493,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"MC","num":7,"q":"韓戰後，臺灣為何失去戰略優勢？","opts":["韓戰爆發，美軍重韓輕臺，致使共軍有機可趁","美軍對臺軍售受阻，未能即時獲得現代化武器裝備","中共接收大量蘇聯軍事力量，快速壯大","共軍攻擊一江山島後，國軍撤退，使共軍有機可乘"],"ans":"D","exp":""},{"id":494,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"MC","num":8,"q":"古寧頭戰役爆發之前，下列何者曾宣告易幟？","opts":["大嶝、小嶝、大金門","角嶼、鼓浪嶼、小金門","鼓浪嶼、大嶝、大膽島","大嶝、小嶝、角嶼"],"ans":"D","exp":""},{"id":495,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"MC","num":9,"q":"胡璉將軍主政金門期間在軍事防務外，致力推動民生建設，奠定金門現代化基石，下列何者與其無關？","opts":["設立紀念館","鋪設馬路","興修水利","設立酒廠"],"ans":"A","exp":"致力推動民生建設，興建學校、綠化造林、鋪設馬路、興修水利、設立酒廠等，奠定金門現代化基石。"},{"id":496,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"MC","num":10,"q":"有關國軍於古寧頭戰役的敘述，下列何者有誤？","opts":["戰前洞悉共軍攻擊金門的意圖","即時增援，全軍有所準備","指揮官對共軍登陸地點判斷正確","海陸協同作戰，使共軍行動受制"],"ans":"D","exp":"海空協同作戰，不分彼此，加入戰場，使共軍行動受制，無法增援運補。"},{"id":497,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"MC","num":11,"q":"關於九三砲戰，下列何者有誤？","opts":["共軍在浙江沿海集結，準備奪取國軍戍守的大膽島","共軍對金門、烈嶼及大膽島展開猛烈砲擊","我國 12 架戰機遭共軍防空力量擊落","掀起第一次臺海危機的序幕"],"ans":"A","exp":"共軍在浙江沿海集結，準備奪取國軍戍守的大陳群島。"},{"id":498,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"MC","num":12,"q":"關於第一次臺海危機的經過，下列何者有誤？","opts":["共軍於 9 月 3 日猝然對金門、烈嶼及大膽島展開猛烈砲擊，掀起第一次臺海危機的序幕","共軍轟炸機、沿岸砲兵頻繁攻擊大陳和一江山，一江山遭共軍攻陷","共軍占領一江山後，政府基於美方建議，由國軍自行撤離大陳","國軍與美軍第七艦隊共同實施金剛計畫，軍民物資全面撤離大陳、披山、漁山等島"],"ans":"C","exp":"政府基於戰略考量及美方建議，雙方協議由美方協助撤離大陳。"},{"id":499,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"MC","num":13,"q":"小美收視八二三砲戰紀錄片時，看到美軍增援的片段，下列何者可能與事實不符？","opts":["美空軍戰機聯隊進駐臺灣空軍基地","美國派遣第七艦隊協防運補金門","美國提供國軍六門 M55 自走砲","美國與國軍海空軍進行聯合演習"],"ans":"D","exp":"美國與國軍陸海空軍進行聯合演習。"},{"id":500,"unit":"第五單元 戰爭啟示與全民國防","diff":"難","cat":"全民國防","type":"MC","num":14,"q":"有關臺海飛彈危機期間，中國大陸發動四波實兵演練，下列何者正確？","opts":["第一波：解放軍進行飛彈試射，目標為彭佳嶼海域","第二波：解放軍在臺北北方約 28 海里、東引西方 89 海里的海域，進行海上攻防演練","第三波：解放軍海空部隊在青島東南方海域集結，大規模武力展示","第四波：解放軍在福建平潭島舉行兩棲登陸演習，出動海空部隊"],"ans":"A","exp":"第二波，解放軍在東引北方約 28 海里、臺北西方 89 海里的海域，進行海上攻防演練。第三波，解放軍陸海空部隊在青島南方海域集結，大規模武力展示。第四波，解放軍在福建東山島舉行兩棲登陸演習，出動陸海空部隊。"}];
+
+const EXAM_SECTIONS = [
+  { key: "國防政策", count: 12, seconds: 360, points: 24, desc: "國際情勢、國家安全、國防戰略與兵役制度" },
+  { key: "全民國防", count: 13, seconds: 390, points: 26, desc: "全民國防概論、各國制度與戰爭啟示" },
+  { key: "防衛動員", count: 12, seconds: 360, points: 24, desc: "全民防衛動員、青年服勤、校園安全與災害防救" },
+  { key: "國防科技", count: 13, seconds: 390, points: 26, desc: "國軍武器裝備、國防自主產業與 T91 步槍射擊" }
+];
+
+const UNITS = [
+  "第一單元 全民國防概論",
+  "第二單元 國際情勢與國家安全",
+  "第三單元 我國國防現況與發展",
+  "第四單元 防衛動員與災害防救",
+  "第五單元 戰爭啟示與全民國防"
+];
+
+const STORAGE_KEY = "roc_defense_114_state_v1";
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        wrongs: parsed.wrongs || {},
+        stars: parsed.stars || {},
+        practiced: parsed.practiced || {},
+        history: parsed.history || [],
+        prefs: Object.assign({
+          alwaysShowExp: true,
+          autoNextOnCorrect: false,
+          removeWrongOnCorrect: false,
+          theme: null
+        }, parsed.prefs || {})
+      };
+    }
+  } catch (e) {}
+  return {
+    wrongs: {},
+    stars: {},
+    practiced: {},
+    history: [],
+    prefs: { alwaysShowExp: true, autoNextOnCorrect: false, removeWrongOnCorrect: false, theme: null }
+  };
+}
+
+let store = loadStore();
+function saveStore() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+  updateWrongBadges();
+}
+
+const Q_BY_ID = {};
+QUESTIONS.forEach(q => { Q_BY_ID[q.id] = q; });
+
+function esc(str) {
+  return String(str == null ? "" : str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function fmtAns(q, ans) {
+  if (!ans) return "未作答";
+  if (q.type === "TF") return ans === "O" ? "○ 正確" : "✕ 錯誤";
+  const idx = ["A", "B", "C", "D"].indexOf(ans);
+  return idx >= 0 && q.opts ? `(${ans}) ${q.opts[idx]}` : ans;
+}
+
+function getExplanation(q) {
+  if (q.exp && q.exp.trim()) {
+    return { official: true, text: q.exp };
+  }
+  if (q.type === "TF") {
+    return {
+      official: false,
+      text: q.ans === "O"
+        ? "本題敘述正確（○），請熟記題幹中的核心觀念。"
+        : "本題敘述錯誤（✕），請留意關鍵字差異。"
+    };
+  }
+  const idx = ["A", "B", "C", "D"].indexOf(q.ans);
+  const optText = (idx >= 0 && q.opts) ? q.opts[idx] : "";
+  return {
+    official: false,
+    text: `本題正確答案為 (${q.ans}) ${optText}。`
+  };
+}
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function dedupByStem(list) {
+  const seen = new Set();
+  const out = [];
+  for (const q of list) {
+    if (!seen.has(q.q)) {
+      seen.add(q.q);
+      out.push(q);
+    }
+  }
+  return out;
+}
+
+// Theme
+function initTheme() {
+  const pref = store.prefs.theme;
+  const dark = pref ? pref === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  document.getElementById("themeBtn").textContent = dark ? "☀️" : "🌙";
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  const next = cur === "dark" ? "light" : "dark";
+  store.prefs.theme = next;
+  saveStore();
+  initTheme();
+}
+
+function updateWrongBadges() {
+  const n = Object.keys(store.wrongs).length;
+  const dp = document.getElementById("desktopWrongPill");
+  const mp = document.getElementById("mobileWrongPill");
+  if (dp) { dp.textContent = n; dp.classList.toggle("hidden", n === 0); }
+  if (mp) { mp.textContent = n > 99 ? "99+" : n; mp.classList.toggle("hidden", n === 0); }
+}
+
+// App State
+let state = {
+  view: "home",
+  // Exam state
+  exam: {
+    phase: "setup", // setup | active | intermission | result
+    mode: "full",   // full | single
+    singleCat: "國防政策",
+    diffMode: "balanced", // balanced (7:3) | random | hard
+    sections: [], // [{key, seconds, points, questions: [...], answers: {}, flags: {}, timeUsed: 0}]
+    secIdx: 0,
+    qIdx: 0,
+    timeLeft: 0,
+    timerId: null,
+    resultFilter: "wrong" // wrong | all | unanswered
+  },
+  // Practice state
+  practice: {
+    phase: "setup", // setup | active | summary
+    source: "all", // all | wrong | star
+    groupBy: "cat", // cat | unit
+    selectedCat: "ALL",
+    selectedUnit: "ALL",
+    diff: "ALL",
+    type: "ALL",
+    count: 20,
+    order: "random", // random | seq
+    questions: [],
+    qIdx: 0,
+    answers: {},
+    showExpMap: {}
+  },
+  // Bank state
+  bank: {
+    search: "",
+    cat: "ALL",
+    unit: "ALL",
+    diff: "ALL",
+    type: "ALL",
+    status: "ALL", // ALL | wrong | star | hasExp
+    hideAnswers: false,
+    revealedIds: {},
+    page: 1,
+    perPage: 25
+  },
+  // Review state
+  review: {
+    tab: "wrong" // wrong | star | history
+  }
+};
+
+function clearExamTimer() {
+  if (state.exam.timerId) {
+    clearInterval(state.exam.timerId);
+    state.exam.timerId = null;
+  }
+}
+
+function switchView(v) {
+  if (state.view === "exam" && state.exam.phase === "active" && v !== "exam") {
+    if (!confirm("正式測驗進行中，離開將中止本次測驗且不計分。確定要離開嗎？")) return;
+    clearExamTimer();
+    state.exam.phase = "setup";
+  }
+  state.view = v;
+  document.querySelectorAll("#desktopNav button, #mobileNav button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === v);
+  });
+  window.scrollTo({ top: 0, behavior: "instant" });
+  render();
+}
+
+function toggleStar(qid) {
+  if (store.stars[qid]) delete store.stars[qid];
+  else store.stars[qid] = Date.now();
+  saveStore();
+  render();
+}
+
+function recordWrong(qid) {
+  store.wrongs[qid] = (store.wrongs[qid] || 0) + 1;
+  saveStore();
+}
+
+function removeWrong(qid) {
+  delete store.wrongs[qid];
+  saveStore();
+  render();
+}
+
+// ==========================================
+// RENDER DISPATCHER
+// ==========================================
+function render() {
+  const root = document.getElementById("app");
+  if (state.view === "home") root.innerHTML = renderHome();
+  else if (state.view === "exam") root.innerHTML = renderExam();
+  else if (state.view === "practice") root.innerHTML = renderPractice();
+  else if (state.view === "bank") root.innerHTML = renderBank();
+  else if (state.view === "review") root.innerHTML = renderReview();
+}
+
+// ==========================================
+// 1. HOME VIEW
+// ==========================================
+function renderHome() {
+  const wrongCount = Object.keys(store.wrongs).length;
+  const practicedCount = Object.keys(store.practiced).length;
+  const fullExams = store.history.filter(h => h.mode === "full");
+  const bestScore = fullExams.length ? Math.max(...fullExams.map(h => h.score)) : "--";
+
+  const catCounts = {};
+  EXAM_SECTIONS.forEach(s => { catCounts[s.key] = QUESTIONS.filter(q => q.cat === s.key).length; });
+
+  return `
+    <div class="grid-4" style="margin-bottom:16px">
+      <div class="stat-box">
+        <div class="stat-val">${QUESTIONS.length}</div>
+        <div class="stat-lbl">完整題庫總題數</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">${practicedCount}</div>
+        <div class="stat-lbl">已練習不重複題數</div>
+      </div>
+      <div class="stat-box" style="cursor:pointer" onclick="switchView('review')">
+        <div class="stat-val danger">${wrongCount}</div>
+        <div class="stat-lbl">錯題本待複習</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val success">${bestScore}${bestScore === "--" ? "" : "分"}</div>
+        <div class="stat-lbl">全真模擬最高分</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px">
+      <button class="hero-card" onclick="switchView('exam')">
+        <div>
+          <h2>⏱️ 正式考試模式（分段計時）</h2>
+          <p style="margin-top:8px">完全比照《國軍智力測驗及全民國防線上測驗實施規定》附表二，四科獨立倒數計時（共 50 題、25 分鐘、滿分 100 分），考後即時呈現各科成績與錯題解析。</p>
+        </div>
+        <span class="hero-cta">進入模擬考 →</span>
+      </button>
+      <button class="hero-card practice" onclick="switchView('practice')">
+        <div>
+          <h2>📝 不計時自由練習</h2>
+          <p style="margin-top:8px">無時間壓力！可依考科、課本單元、難易度、是非/選擇題或錯題本客製化刷題，作答當下立即顯示對錯與完整解析。</p>
+        </div>
+        <span class="hero-cta">開始自由刷題 →</span>
+      </button>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">📋 考試規則與配分（依附表二）</h3>
+      <p style="margin:0 0 12px;font-size:0.88rem;color:var(--text-muted)">依據《國軍智力測驗及全民國防線上測驗實施規定》附表二，每題 2 分，各考科採分段計時：</p>
+      <div style="overflow-x:auto">
+        <table class="rules-table">
+          <thead>
+            <tr>
+              <th>測驗科目</th>
+              <th>測驗題數</th>
+              <th>作答時間</th>
+              <th>滿分</th>
+              <th>收錄題庫量</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${EXAM_SECTIONS.map(s => `
+              <tr>
+                <td><strong>${s.key}</strong><div style="font-size:0.78rem;color:var(--text-muted)">${s.desc}</div></td>
+                <td>${s.count} 題</td>
+                <td>${Math.floor(s.seconds/60)} 分${s.seconds%60 ? ` ${s.seconds%60} 秒` : "鐘"}</td>
+                <td>${s.points} 分</td>
+                <td>${catCounts[s.key]} 題</td>
+              </tr>
+            `).join("")}
+            <tr>
+              <td>合計（全真模擬考）</td>
+              <td>50 題</td>
+              <td>25 分鐘</td>
+              <td>100 分</td>
+              <td>500 題</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">📖 114年題庫五大單元收錄概覽</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+        ${UNITS.map(u => {
+          const allU = QUESTIONS.filter(q => q.unit === u);
+          const easyU = allU.filter(q => q.diff === "易").length;
+          const hardU = allU.filter(q => q.diff === "難").length;
+          return `
+            <div style="padding:12px 14px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border);cursor:pointer" onclick="quickPracticeUnit('${u}')">
+              <div style="font-weight:800;font-size:0.93rem;margin-bottom:6px">${u}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span class="badge b-cat">共 ${allU.length} 題</span>
+                <span class="badge b-easy">易 ${easyU}</span>
+                <span class="badge b-hard">難 ${hardU}</span>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+      <div style="margin-top:12px;font-size:0.82rem;color:var(--text-muted)">💡 點擊上方任一單元可直接進入該單元的不計時練習；手機與電腦皆可離線使用，進度自動儲存在瀏覽器中。</div>
+    </div>
+  `;
+}
+
+function quickPracticeUnit(unitName) {
+  state.practice.phase = "setup";
+  state.practice.source = "all";
+  state.practice.groupBy = "unit";
+  state.practice.selectedUnit = unitName;
+  state.practice.diff = "ALL";
+  state.practice.type = "ALL";
+  switchView("practice");
+}
+
+// ==========================================
+// 2. EXAM VIEW (TIMED)
+// ==========================================
+function sampleSectionQuestions(catKey, count, diffMode) {
+  let pool = dedupByStem(QUESTIONS.filter(q => q.cat === catKey));
+  if (diffMode === "hard") {
+    const hard = shuffle(pool.filter(q => q.diff === "難"));
+    const easy = shuffle(pool.filter(q => q.diff === "易"));
+    return hard.concat(easy).slice(0, count);
+  }
+  if (diffMode === "balanced") {
+    // 70% easy, 30% hard (matches official 350:150 ratio)
+    const hardTarget = Math.round(count * 0.3);
+    const easyTarget = count - hardTarget;
+    const hardPool = shuffle(pool.filter(q => q.diff === "難"));
+    const easyPool = shuffle(pool.filter(q => q.diff === "易"));
+    let picked = hardPool.slice(0, hardTarget).concat(easyPool.slice(0, easyTarget));
+    if (picked.length < count) {
+      const pickedIds = new Set(picked.map(x => x.id));
+      const rest = shuffle(pool.filter(x => !pickedIds.has(x.id)));
+      picked = picked.concat(rest.slice(0, count - picked.length));
+    }
+    return shuffle(picked);
+  }
+  return shuffle(pool).slice(0, count);
+}
+
+function startExam() {
+  clearExamTimer();
+  const secsToRun = state.exam.mode === "full"
+    ? EXAM_SECTIONS
+    : EXAM_SECTIONS.filter(s => s.key === state.exam.singleCat);
+
+  state.exam.sections = secsToRun.map(s => ({
+    key: s.key,
+    seconds: s.seconds,
+    points: s.points,
+    questions: sampleSectionQuestions(s.key, s.count, state.exam.diffMode),
+    answers: {},
+    flags: {},
+    timeUsed: 0
+  }));
+  state.exam.secIdx = 0;
+  state.exam.qIdx = 0;
+  state.exam.resultFilter = "wrong";
+  beginCurrentExamSection();
+}
+
+function beginCurrentExamSection() {
+  clearExamTimer();
+  const sec = state.exam.sections[state.exam.secIdx];
+  state.exam.qIdx = 0;
+  state.exam.timeLeft = sec.seconds;
+  state.exam.phase = "active";
+  render();
+  state.exam.timerId = setInterval(() => {
+    state.exam.timeLeft--;
+    sec.timeUsed = sec.seconds - state.exam.timeLeft;
+    const timerEl = document.getElementById("examTimerVal");
+    const timerBox = document.getElementById("examTimerBox");
+    if (timerEl) timerEl.textContent = fmtTime(state.exam.timeLeft);
+    if (timerBox) {
+      timerBox.classList.toggle("warn", state.exam.timeLeft <= 60 && state.exam.timeLeft > 30);
+      timerBox.classList.toggle("danger", state.exam.timeLeft <= 30);
+    }
+    if (state.exam.timeLeft <= 0) {
+      finishCurrentExamSection(true);
+    }
+  }, 1000);
+}
+
+function finishCurrentExamSection(autoTimeout = false) {
+  clearExamTimer();
+  const sec = state.exam.sections[state.exam.secIdx];
+  sec.timeUsed = Math.min(sec.seconds, sec.seconds - Math.max(0, state.exam.timeLeft));
+
+  if (!autoTimeout) {
+    const unanswered = sec.questions.length - Object.keys(sec.answers).length;
+    if (unanswered > 0) {
+      if (!confirm(`本科還有 ${unanswered} 題尚未作答，確定要提前交卷嗎？`)) {
+        // resume timer
+        state.exam.timerId = setInterval(() => {
+          state.exam.timeLeft--;
+          sec.timeUsed = sec.seconds - state.exam.timeLeft;
+          const timerEl = document.getElementById("examTimerVal");
+          if (timerEl) timerEl.textContent = fmtTime(state.exam.timeLeft);
+          if (state.exam.timeLeft <= 0) finishCurrentExamSection(true);
+        }, 1000);
+        return;
+      }
+    }
+  }
+
+  if (state.exam.secIdx + 1 < state.exam.sections.length) {
+    state.exam.secIdx++;
+    state.exam.phase = "intermission";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    render();
+  } else {
+    finalizeExam();
+  }
+}
+
+function finalizeExam() {
+  clearExamTimer();
+  state.exam.phase = "result";
+
+  let totalScore = 0;
+  let maxScore = 0;
+  let totalTimeUsed = 0;
+  const secSummary = [];
+
+  state.exam.sections.forEach(sec => {
+    let secCorrect = 0;
+    sec.questions.forEach(q => {
+      store.practiced[q.id] = true;
+      const ua = sec.answers[q.id];
+      if (ua === q.ans) {
+        secCorrect++;
+      } else {
+        recordWrong(q.id);
+      }
+    });
+    const secScore = secCorrect * 2;
+    totalScore += secScore;
+    maxScore += sec.points;
+    totalTimeUsed += sec.timeUsed;
+    secSummary.push({
+      key: sec.key,
+      correct: secCorrect,
+      total: sec.questions.length,
+      score: secScore,
+      max: sec.points,
+      timeUsed: sec.timeUsed
+    });
+  });
+
+  store.history.unshift({
+    date: new Date().toLocaleString("zh-TW", { hour12: false }),
+    mode: state.exam.mode,
+    score: totalScore,
+    maxScore,
+    timeUsed: totalTimeUsed,
+    sections: secSummary
+  });
+  if (store.history.length > 50) store.history.length = 50;
+  saveStore();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  render();
+}
+
+function examSelectOption(ans) {
+  const sec = state.exam.sections[state.exam.secIdx];
+  const q = sec.questions[state.exam.qIdx];
+  sec.answers[q.id] = ans;
+  render();
+}
+
+function examToggleFlag() {
+  const sec = state.exam.sections[state.exam.secIdx];
+  const q = sec.questions[state.exam.qIdx];
+  if (sec.flags[q.id]) delete sec.flags[q.id];
+  else sec.flags[q.id] = true;
+  render();
+}
+
+function renderExam() {
+  const ex = state.exam;
+  if (ex.phase === "setup") {
+    return `
+      <div class="card">
+        <h2 class="card-title">⏱️ 正式考試模式設定</h2>
+        <p style="margin:0 0 16px;color:var(--text-muted);font-size:0.92rem">比照國軍全民國防線上測驗正式規則，各考科分段倒數計時，交卷或時間到後自動切換下一科，全部結束後計算總分並顯示錯題解析。</p>
+
+        <div class="form-group">
+          <label class="form-label">測驗範圍</label>
+          <div class="chip-row">
+            <button class="chip ${ex.mode==='full'?'active':''}" onclick="state.exam.mode='full';render()">🏆 全真四科模擬（50題 / 25分鐘 / 100分）</button>
+            <button class="chip ${ex.mode==='single'?'active':''}" onclick="state.exam.mode='single';render()">🎯 單科限時衝刺</button>
+          </div>
+        </div>
+
+        ${ex.mode === "single" ? `
+          <div class="form-group">
+            <label class="form-label">選擇測驗科目</label>
+            <div class="chip-row">
+              ${EXAM_SECTIONS.map(s => `
+                <button class="chip ${ex.singleCat===s.key?'active':''}" onclick="state.exam.singleCat='${s.key}';render()">
+                  ${s.key}（${s.count}題 / ${Math.floor(s.seconds/60)}分${s.seconds%60?s.seconds%60+'秒':''}）
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="form-group">
+          <label class="form-label">難易度抽題策略</label>
+          <div class="chip-row">
+            <button class="chip ${ex.diffMode==='balanced'?'active':''}" onclick="state.exam.diffMode='balanced';render()">標準配比（約 70% 易、30% 難）</button>
+            <button class="chip ${ex.diffMode==='random'?'active':''}" onclick="state.exam.diffMode='random';render()">完全隨機抽題</button>
+            <button class="chip ${ex.diffMode==='hard'?'active':''}" onclick="state.exam.diffMode='hard';render()">🔥 高難度挑戰（優先抽難題）</button>
+          </div>
+        </div>
+
+        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:18px;font-size:0.88rem">
+          <strong>📌 應考須知：</strong>
+          <ul style="margin:6px 0 0;padding-left:20px;color:var(--text-muted)">
+            <li>每題 2 分，答錯不倒扣；作答中可隨時修改本科答案及標記待檢查題目。</li>
+            <li>單科倒數剩餘 1 分鐘轉為琥珀色警示、剩餘 30 秒轉為紅色閃爍；時間到自動交卷並鎖定本科答案。</li>
+            <li>所有答錯或未作答題目將於考後自動收入「錯題本」，方便考前重點複習。</li>
+          </ul>
+        </div>
+
+        <button class="btn btn-primary btn-block" style="font-size:1.05rem;min-height:52px" onclick="startExam()">
+          🚀 開始正式計時測驗
+        </button>
+      </div>
+    `;
+  }
+
+  if (ex.phase === "intermission") {
+    const prevSec = ex.sections[ex.secIdx - 1];
+    const nextSec = ex.sections[ex.secIdx];
+    const prevAnswered = Object.keys(prevSec.answers).length;
+    return `
+      <div class="card" style="text-align:center;padding:34px 20px">
+        <div style="font-size:2.6rem;margin-bottom:10px">✅</div>
+        <h2 style="margin:0 0 8px">第 ${ex.secIdx} 科「${prevSec.key}」已交卷！</h2>
+        <p style="color:var(--text-muted);margin:0 0 22px">已作答 ${prevAnswered} / ${prevSec.questions.length} 題，耗時 ${fmtTime(prevSec.timeUsed)}</p>
+
+        <div style="max-width:420px;margin:0 auto 24px;padding:18px;border-radius:14px;background:var(--primary-soft);border:1px solid var(--border)">
+          <div style="font-size:0.85rem;color:var(--primary-light);font-weight:700">下一測驗科目（第 ${ex.secIdx + 1} / ${ex.sections.length} 科）</div>
+          <div style="font-size:1.4rem;font-weight:900;margin:6px 0">${nextSec.key}</div>
+          <div style="font-size:0.95rem;font-weight:700;color:var(--text-muted)">
+            題數：${nextSec.questions.length} 題 ｜ 限時：${fmtTime(nextSec.seconds)} ｜ 滿分：${nextSec.points} 分
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="min-width:220px;min-height:50px;font-size:1.05rem" onclick="beginCurrentExamSection()">
+          ▶ 開始「${nextSec.key}」計時作答
+        </button>
+      </div>
+    `;
+  }
+
+  if (ex.phase === "active") {
+    const sec = ex.sections[ex.secIdx];
+    const q = sec.questions[ex.qIdx];
+    const chosen = sec.answers[q.id];
+    const answeredCount = Object.keys(sec.answers).length;
+    const isFlagged = !!sec.flags[q.id];
+    const isStarred = !!store.stars[q.id];
+    const timerClass = ex.timeLeft <= 30 ? "danger" : (ex.timeLeft <= 60 ? "warn" : "");
+
+    return `
+      <div class="quiz-sticky-bar">
+        <div class="quiz-bar-top">
+          <div>
+            <span class="badge b-cat">第 ${ex.secIdx+1}/${ex.sections.length} 科：${sec.key}</span>
+            <span style="font-size:0.88rem;font-weight:700;margin-left:8px;color:var(--text-muted)">
+              第 ${ex.qIdx+1} / ${sec.questions.length} 題（已答 ${answeredCount}）
+            </span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="timer-box ${timerClass}" id="examTimerBox">⏱️ <span id="examTimerVal">${fmtTime(ex.timeLeft)}</span></div>
+            <button class="btn btn-outline btn-sm" onclick="openExamPalette()">題卡</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${(answeredCount / sec.questions.length) * 100}%"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="q-meta">
+          <div class="q-tags">
+            <span class="badge b-type">${q.type === "TF" ? "是非題" : "選擇題"}</span>
+            <span class="badge ${q.diff==='易'?'b-easy':'b-hard'}">${q.diff}</span>
+          </div>
+          <div class="q-actions">
+            <button class="icon-btn ${isFlagged?'active-flag':''}" onclick="examToggleFlag()">⚑ ${isFlagged?'已標記':'待檢查'}</button>
+            <button class="icon-btn ${isStarred?'active-star':''}" onclick="toggleStar(${q.id})">${isStarred?'★ 已收藏':'☆ 收藏'}</button>
+          </div>
+        </div>
+
+        <div class="q-stem"><span class="q-num-inline">${ex.qIdx + 1}.</span>${esc(q.q)}</div>
+
+        ${q.type === "TF" ? `
+          <div class="options-list tf-grid">
+            <button class="opt-btn ${chosen==='O'?'selected':''}" onclick="examSelectOption('O')">○ 正確</button>
+            <button class="opt-btn ${chosen==='X'?'selected':''}" onclick="examSelectOption('X')">✕ 錯誤</button>
+          </div>
+        ` : `
+          <div class="options-list">
+            ${["A","B","C","D"].map((k, idx) => `
+              <button class="opt-btn ${chosen===k?'selected':''}" onclick="examSelectOption('${k}')">
+                <span class="opt-key">${k}</span>
+                <span>${esc(q.opts[idx])}</span>
+              </button>
+            `).join("")}
+          </div>
+        `}
+
+        <div class="quiz-footer">
+          <button class="btn btn-outline" ${ex.qIdx===0?'disabled':''} onclick="state.exam.qIdx--;render()">← 上一題</button>
+          ${ex.qIdx + 1 < sec.questions.length ? `
+            <button class="btn btn-primary" onclick="state.exam.qIdx++;render()">下一題 →</button>
+          ` : `
+            <button class="btn btn-success" onclick="finishCurrentExamSection(false)">
+              ${ex.secIdx + 1 < ex.sections.length ? "交卷進入下一科 →" : "🏁 完成交卷看成績"}
+            </button>
+          `}
+        </div>
+
+        <div class="kbd-hint">⌨️ 鍵盤快捷鍵：${q.type==="TF" ? "O / X 或 1 / 2" : "A / B / C / D 或 1-4"} 作答 ｜ ← → 切換題目 ｜ F 標記待檢查</div>
+      </div>
+
+      <div style="text-align:center;margin-top:8px">
+        <button class="btn btn-outline btn-sm" onclick="finishCurrentExamSection(false)">提前結束本科並交卷</button>
+      </div>
+    `;
+  }
+
+  // Result view
+  let totalScore = 0, maxScore = 0, totalCorrect = 0, totalQ = 0, totalTime = 0;
+  const allItems = [];
+  ex.sections.forEach(sec => {
+    totalTime += sec.timeUsed;
+    maxScore += sec.points;
+    sec.questions.forEach((q, idx) => {
+      totalQ++;
+      const ua = sec.answers[q.id];
+      const ok = ua === q.ans;
+      if (ok) { totalCorrect++; totalScore += 2; }
+      allItems.push({ secKey: sec.key, secIdx: idx + 1, q, ua, ok });
+    });
+  });
+  const pct = Math.round((totalScore / maxScore) * 100);
+  const wrongItems = allItems.filter(x => !x.ok);
+  const shownItems = ex.resultFilter === "wrong"
+    ? wrongItems
+    : (ex.resultFilter === "unanswered" ? allItems.filter(x => !x.ua) : allItems);
+
+  return `
+    <div class="card">
+      <div class="score-hero">
+        <div style="font-size:0.9rem;font-weight:700;color:var(--text-muted)">測驗完成成績報告</div>
+        <div class="score-big ${pct >= 60 ? 'pass' : 'fail'}">${totalScore} <span style="font-size:1.3rem;color:var(--text-muted)">/ ${maxScore} 分</span></div>
+        <div style="margin-top:8px;font-weight:700;font-size:0.95rem">
+          答對 ${totalCorrect} / ${totalQ} 題（正確率 ${pct}%）｜ 總耗時 ${fmtTime(totalTime)}
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="state.exam.phase='setup';render()">再考一次</button>
+          ${wrongItems.length > 0 ? `<button class="btn btn-danger" onclick="practiceFromIds([${wrongItems.map(x=>x.q.id).join(',')}])">🔁 重練本次 ${wrongItems.length} 題錯題</button>` : ""}
+          <button class="btn btn-outline" onclick="switchView('home')">返回首頁</button>
+        </div>
+      </div>
+
+      <h3 class="card-title">📊 各科成績分析</h3>
+      ${ex.sections.map(sec => {
+        const sc = sec.questions.filter(q => sec.answers[q.id] === q.ans).length * 2;
+        const sp = Math.round((sc / sec.points) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>${sec.key}（耗時 ${fmtTime(sec.timeUsed)} / ${fmtTime(sec.seconds)}）</span>
+              <span>${sc} / ${sec.points} 分（${sp}%）</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${sp}%;background:${sp>=80?'var(--success)':(sp>=60?'var(--primary-light)':'var(--danger)')}"></div></div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">🔎 試題詳解檢討</h3>
+      <div class="subtabs">
+        <button class="${ex.resultFilter==='wrong'?'active':''}" onclick="state.exam.resultFilter='wrong';render()">❌ 錯題與未答 (${wrongItems.length})</button>
+        <button class="${ex.resultFilter==='all'?'active':''}" onclick="state.exam.resultFilter='all';render()">📋 全部試題 (${allItems.length})</button>
+        <button class="${ex.resultFilter==='unanswered'?'active':''}" onclick="state.exam.resultFilter='unanswered';render()">⚪ 僅未作答 (${allItems.filter(x=>!x.ua).length})</button>
+      </div>
+
+      ${shownItems.length === 0 ? `
+        <div style="text-align:center;padding:32px;color:var(--success);font-weight:800;font-size:1.1rem">🎉 太強了！這個分類沒有錯題！</div>
+      ` : shownItems.map(item => {
+        const exp = getExplanation(item.q);
+        const isStarred = !!store.stars[item.q.id];
+        return `
+          <div class="bank-item" style="border-left:4px solid ${item.ok?'var(--success)':'var(--danger)'}">
+            <div class="q-meta">
+              <div class="q-tags">
+                <span class="badge ${item.ok?'b-easy':'b-hard'}">${item.ok?'✔ 答對':'✘ 答錯'}</span>
+                <span class="badge b-cat">${item.secKey} #${item.secIdx}</span>
+                <span class="badge b-unit">${item.q.unit} (${item.q.diff})</span>
+              </div>
+              <button class="icon-btn ${isStarred?'active-star':''}" onclick="toggleStar(${item.q.id})">${isStarred?'★ 已收藏':'☆ 收藏'}</button>
+            </div>
+            <div style="font-weight:700;font-size:1rem;margin-bottom:8px">${esc(item.q.q)}</div>
+            ${item.q.type === "MC" ? `
+              <div class="bank-opts">
+                ${["A","B","C","D"].map((k,i) => `
+                  <div class="bank-opt ${k===item.q.ans?'is-ans':''}" style="${k===item.ua && !item.ok ? 'background:var(--danger-bg);border:1px solid var(--danger-border)' : ''}">
+                    <strong>(${k})</strong> ${esc(item.q.opts[i])}
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+            <div class="exp-box ${item.ok?'is-correct':'is-wrong'}" style="margin-top:10px">
+              <div class="exp-head">
+                <span>你的答案：<strong>${esc(fmtAns(item.q, item.ua))}</strong> ｜ 正確答案：<strong style="color:var(--success)">${esc(fmtAns(item.q, item.q.ans))}</strong></span>
+                <span class="badge ${exp.official?'b-cat':'b-unit'}">${exp.official?'官方解析':'重點提示'}</span>
+              </div>
+              <div class="exp-text">${esc(exp.text)}</div>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function openExamPalette() {
+  const sec = state.exam.sections[state.exam.secIdx];
+  const html = `
+    <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="modal-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h3 style="margin:0">📌 ${sec.key} 題號總覽</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">關閉</button>
+        </div>
+        <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px">藍色＝已作答 ｜ 灰框＝未作答 ｜ ⚑＝已標記待檢查</div>
+        <div class="palette-grid">
+          ${sec.questions.map((q, idx) => {
+            const cls = [
+              "pal-btn",
+              idx === state.exam.qIdx ? "current" : "",
+              sec.answers[q.id] ? "answered" : "",
+              sec.flags[q.id] ? "flagged" : ""
+            ].join(" ");
+            return `<button class="${cls}" onclick="state.exam.qIdx=${idx};closeModal();render()">${idx+1}</button>`;
+          }).join("")}
+        </div>
+        <div style="margin-top:16px">
+          <button class="btn btn-success btn-block" onclick="closeModal();finishCurrentExamSection(false)">交卷結束本科</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById("modalRoot").innerHTML = html;
+}
+
+function closeModal() {
+  document.getElementById("modalRoot").innerHTML = "";
+}
+
+// ==========================================
+// 3. PRACTICE VIEW (UNTIMED)
+// ==========================================
+function getPracticeFilteredPool() {
+  const p = state.practice;
+  let pool = QUESTIONS.slice();
+  if (p.source === "wrong") pool = pool.filter(q => store.wrongs[q.id]);
+  else if (p.source === "star") pool = pool.filter(q => store.stars[q.id]);
+
+  if (p.groupBy === "cat" && p.selectedCat !== "ALL") {
+    pool = pool.filter(q => q.cat === p.selectedCat);
+  }
+  if (p.groupBy === "unit" && p.selectedUnit !== "ALL") {
+    pool = pool.filter(q => q.unit === p.selectedUnit);
+  }
+  if (p.diff !== "ALL") pool = pool.filter(q => q.diff === p.diff);
+  if (p.type !== "ALL") pool = pool.filter(q => q.type === p.type);
+  return pool;
+}
+
+function startPractice() {
+  const p = state.practice;
+  let pool = getPracticeFilteredPool();
+  if (!pool.length) {
+    alert("目前篩選條件下沒有符合的題目，請調整條件！");
+    return;
+  }
+  if (p.order === "random") pool = shuffle(dedupByStem(pool));
+  const limit = p.count === 0 ? pool.length : Math.min(p.count, pool.length);
+  p.questions = pool.slice(0, limit);
+  p.qIdx = 0;
+  p.answers = {};
+  p.showExpMap = {};
+  p.phase = "active";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  render();
+}
+
+function practiceFromIds(ids) {
+  const uniq = [...new Set(ids)].map(id => Q_BY_ID[id]).filter(Boolean);
+  if (!uniq.length) return;
+  state.practice.questions = uniq;
+  state.practice.qIdx = 0;
+  state.practice.answers = {};
+  state.practice.showExpMap = {};
+  state.practice.phase = "active";
+  switchView("practice");
+}
+
+function practiceSelectOption(ans) {
+  const p = state.practice;
+  const q = p.questions[p.qIdx];
+  if (p.answers[q.id]) return; // already answered
+  p.answers[q.id] = ans;
+  store.practiced[q.id] = true;
+
+  const isCorrect = ans === q.ans;
+  if (!isCorrect) {
+    recordWrong(q.id);
+    p.showExpMap[q.id] = true; // ALWAYS show explanation on wrong answer!
+  } else {
+    if (store.prefs.removeWrongOnCorrect && store.wrongs[q.id]) {
+      delete store.wrongs[q.id];
+    }
+    if (store.prefs.alwaysShowExp) {
+      p.showExpMap[q.id] = true;
+    }
+    saveStore();
+  }
+  render();
+
+  if (isCorrect && store.prefs.autoNextOnCorrect) {
+    setTimeout(() => {
+      if (state.view === "practice" && state.practice.phase === "active" && state.practice.questions[state.practice.qIdx]?.id === q.id) {
+        if (state.practice.qIdx + 1 < state.practice.questions.length) {
+          state.practice.qIdx++;
+          render();
+        } else {
+          state.practice.phase = "summary";
+          render();
+        }
+      }
+    }, 650);
+  }
+}
+
+function renderPractice() {
+  const p = state.practice;
+  if (p.phase === "setup") {
+    const pool = getPracticeFilteredPool();
+    const wrongN = Object.keys(store.wrongs).length;
+    const starN = Object.keys(store.stars).length;
+
+    return `
+      <div class="card">
+        <h2 class="card-title">📝 不計時自由練習設定</h2>
+        <p style="margin:0 0 16px;color:var(--text-muted);font-size:0.9rem">沒有時間壓力，作答後立即顯示對錯；答錯時會自動展開解析並收錄至錯題本。</p>
+
+        <div class="form-group">
+          <label class="form-label">1. 題目來源</label>
+          <div class="chip-row">
+            <button class="chip ${p.source==='all'?'active':''}" onclick="state.practice.source='all';render()">📚 全部題庫 (500)</button>
+            <button class="chip ${p.source==='wrong'?'active':''}" onclick="state.practice.source='wrong';render()">❌ 錯題本專攻 (${wrongN})</button>
+            <button class="chip ${p.source==='star'?'active':''}" onclick="state.practice.source='star';render()">⭐ 我的收藏 (${starN})</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">2. 篩選分類方式</label>
+          <div class="chip-row" style="margin-bottom:10px">
+            <button class="chip ${p.groupBy==='cat'?'active':''}" onclick="state.practice.groupBy='cat';render()">依考試四科</button>
+            <button class="chip ${p.groupBy==='unit'?'active':''}" onclick="state.practice.groupBy='unit';render()">依課本五單元</button>
+          </div>
+          ${p.groupBy === "cat" ? `
+            <div class="chip-row">
+              <button class="chip ${p.selectedCat==='ALL'?'active':''}" onclick="state.practice.selectedCat='ALL';render()">全部考科</button>
+              ${EXAM_SECTIONS.map(s => `<button class="chip ${p.selectedCat===s.key?'active':''}" onclick="state.practice.selectedCat='${s.key}';render()">${s.key}</button>`).join("")}
+            </div>
+          ` : `
+            <div class="chip-row">
+              <button class="chip ${p.selectedUnit==='ALL'?'active':''}" onclick="state.practice.selectedUnit='ALL';render()">全部單元</button>
+              ${UNITS.map(u => `<button class="chip ${p.selectedUnit===u?'active':''}" onclick="state.practice.selectedUnit='${u}';render()">${u}</button>`).join("")}
+            </div>
+          `}
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">3. 難易度</label>
+            <div class="chip-row">
+              <button class="chip ${p.diff==='ALL'?'active':''}" onclick="state.practice.diff='ALL';render()">全部</button>
+              <button class="chip ${p.diff==='易'?'active':''}" onclick="state.practice.diff='易';render()">易 (基礎)</button>
+              <button class="chip ${p.diff==='難'?'active':''}" onclick="state.practice.diff='難';render()">難 (進階)</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">4. 題型</label>
+            <div class="chip-row">
+              <button class="chip ${p.type==='ALL'?'active':''}" onclick="state.practice.type='ALL';render()">全部</button>
+              <button class="chip ${p.type==='TF'?'active':''}" onclick="state.practice.type='TF';render()">是非題</button>
+              <button class="chip ${p.type==='MC'?'active':''}" onclick="state.practice.type='MC';render()">選擇題</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">5. 本次練習題數</label>
+            <div class="chip-row">
+              ${[10, 20, 30, 50, 0].map(c => `
+                <button class="chip ${p.count===c?'active':''}" onclick="state.practice.count=${c};render()">${c===0?'全部':c+'題'}</button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">6. 出題順序</label>
+            <div class="chip-row">
+              <button class="chip ${p.order==='random'?'active':''}" onclick="state.practice.order='random';render()">🔀 隨機抽題</button>
+              <button class="chip ${p.order==='seq'?'active':''}" onclick="state.practice.order='seq';render()">🔢 依題庫順序</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div style="font-weight:700;font-size:0.92rem">答題後一律顯示解析</div>
+            <div style="font-size:0.8rem;color:var(--text-muted)">關閉時：答錯仍會自動彈出解析，答對可手動展開</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" ${store.prefs.alwaysShowExp?'checked':''} onchange="store.prefs.alwaysShowExp=this.checked;saveStore()">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div style="font-weight:700;font-size:0.92rem">答對後自動跳下一題</div>
+            <div style="font-size:0.8rem;color:var(--text-muted)">適合手機單手快速刷題（答錯不會自動跳轉）</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" ${store.prefs.autoNextOnCorrect?'checked':''} onchange="store.prefs.autoNextOnCorrect=this.checked;saveStore()">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div style="font-weight:700;font-size:0.92rem">重練答對自動移出錯題本</div>
+            <div style="font-size:0.8rem;color:var(--text-muted)">答對曾做錯的題目時，自動從錯題本銷帳</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" ${store.prefs.removeWrongOnCorrect?'checked':''} onchange="store.prefs.removeWrongOnCorrect=this.checked;saveStore()">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div style="margin-top:16px">
+          <button class="btn btn-success btn-block" style="font-size:1.05rem;min-height:52px" ${pool.length===0?'disabled':''} onclick="startPractice()">
+            ▶ 開始練習（符合條件共 ${pool.length} 題）
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (p.phase === "active") {
+    const q = p.questions[p.qIdx];
+    const ua = p.answers[q.id];
+    const answered = ua !== undefined;
+    const isCorrect = answered && ua === q.ans;
+    const showExp = answered && (!isCorrect || p.showExpMap[q.id]);
+    const exp = getExplanation(q);
+    const isStarred = !!store.stars[q.id];
+    const answeredCount = Object.keys(p.answers).length;
+    const correctCount = p.questions.filter(x => p.answers[x.id] === x.ans).length;
+
+    return `
+      <div class="quiz-sticky-bar">
+        <div class="quiz-bar-top">
+          <div>
+            <span class="badge b-easy">不計時練習</span>
+            <span style="font-size:0.88rem;font-weight:700;margin-left:8px">
+              第 ${p.qIdx+1} / ${p.questions.length} 題
+            </span>
+            <span style="font-size:0.82rem;color:var(--text-muted);margin-left:6px">
+              （✔ ${correctCount} / ✘ ${answeredCount - correctCount}）
+            </span>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-outline btn-sm" onclick="openPracticePalette()">題卡</button>
+            <button class="btn btn-outline btn-sm" onclick="state.practice.phase='summary';render()">結算</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${(answeredCount / p.questions.length) * 100}%;background:var(--success)"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="q-meta">
+          <div class="q-tags">
+            <span class="badge b-cat">${q.cat}</span>
+            <span class="badge b-unit">${q.unit}</span>
+            <span class="badge ${q.diff==='易'?'b-easy':'b-hard'}">${q.diff}</span>
+            <span class="badge b-type">${q.type==='TF'?'是非題':'選擇題'}</span>
+          </div>
+          <div class="q-actions">
+            <button class="icon-btn ${isStarred?'active-star':''}" onclick="toggleStar(${q.id})">${isStarred?'★ 已收藏':'☆ 收藏'}</button>
+          </div>
+        </div>
+
+        <div class="q-stem"><span class="q-num-inline">${p.qIdx+1}.</span>${esc(q.q)}</div>
+
+        ${q.type === "TF" ? `
+          <div class="options-list tf-grid">
+            ${["O","X"].map(k => {
+              let cls = "opt-btn";
+              if (answered) {
+                if (k === q.ans) cls += " correct";
+                else if (k === ua) cls += " wrong";
+              }
+              return `<button class="${cls}" ${answered?'disabled':''} onclick="practiceSelectOption('${k}')">${k==='O'?'○ 正確':'✕ 錯誤'}</button>`;
+            }).join("")}
+          </div>
+        ` : `
+          <div class="options-list">
+            ${["A","B","C","D"].map((k, idx) => {
+              let cls = "opt-btn";
+              if (answered) {
+                if (k === q.ans) cls += " correct";
+                else if (k === ua) cls += " wrong";
+              }
+              return `
+                <button class="${cls}" ${answered?'disabled':''} onclick="practiceSelectOption('${k}')">
+                  <span class="opt-key">${k}</span>
+                  <span>${esc(q.opts[idx])}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `}
+
+        ${answered && !showExp ? `
+          <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:10px;background:var(--success-bg);border:1px solid var(--success-border)">
+            <strong style="color:var(--success)">✔ 回答正確！</strong>
+            <button class="btn btn-outline btn-sm" onclick="state.practice.showExpMap[${q.id}]=true;render()">展開解析</button>
+          </div>
+        ` : ""}
+
+        ${showExp ? `
+          <div class="exp-box ${isCorrect?'is-correct':'is-wrong'}">
+            <div class="exp-head">
+              <span style="color:${isCorrect?'var(--success)':'var(--danger)'}">
+                ${isCorrect ? "✔ 回答正確！" : `✘ 答錯了！正確答案：${esc(fmtAns(q, q.ans))}`}
+              </span>
+              <span class="badge ${exp.official?'b-cat':'b-unit'}">${exp.official?'官方解析':'重點提示'}</span>
+            </div>
+            <div class="exp-text">${esc(exp.text)}</div>
+            <div class="exp-source">出處：${q.unit}（${q.diff}）${q.type==='TF'?'是非題':'選擇題'} 第 ${q.num} 題 ${!isCorrect ? '｜ 已自動加入錯題本' : ''}</div>
+          </div>
+        ` : ""}
+
+        <div class="quiz-footer">
+          <button class="btn btn-outline" ${p.qIdx===0?'disabled':''} onclick="state.practice.qIdx--;render()">← 上一題</button>
+          ${p.qIdx + 1 < p.questions.length ? `
+            <button class="btn btn-primary" onclick="state.practice.qIdx++;render()">下一題 →</button>
+          ` : `
+            <button class="btn btn-success" onclick="state.practice.phase='summary';render()">📊 查看本次練習結果</button>
+          `}
+        </div>
+
+        <div class="kbd-hint">⌨️ 鍵盤快捷鍵：${q.type==="TF" ? "O / X 或 1 / 2" : "A / B / C / D 或 1-4"} 作答 ｜ ← → 或 Enter 下一題</div>
+      </div>
+    `;
+  }
+
+  // Practice summary
+  const total = p.questions.length;
+  const answeredList = p.questions.filter(q => p.answers[q.id] !== undefined);
+  const correctList = answeredList.filter(q => p.answers[q.id] === q.ans);
+  const wrongList = answeredList.filter(q => p.answers[q.id] !== q.ans);
+  const acc = answeredList.length ? Math.round((correctList.length / answeredList.length) * 100) : 0;
+
+  return `
+    <div class="card">
+      <div class="score-hero">
+        <div style="font-size:0.9rem;font-weight:700;color:var(--text-muted)">不計時練習結算</div>
+        <div class="score-big ${acc>=60?'pass':'fail'}">${acc}%</div>
+        <div style="margin-top:6px;font-weight:700">
+          已作答 ${answeredList.length} / ${total} 題 ｜ 答對 ${correctList.length} 題 ｜ 答錯 ${wrongList.length} 題
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="state.practice.phase='setup';render()">回練習設定</button>
+          ${wrongList.length > 0 ? `<button class="btn btn-danger" onclick="practiceFromIds([${wrongList.map(q=>q.id).join(',')}])">🔁 重練本次 ${wrongList.length} 題錯題</button>` : ""}
+          <button class="btn btn-outline" onclick="switchView('home')">返回首頁</button>
+        </div>
+      </div>
+
+      ${wrongList.length > 0 ? `
+        <h3 class="card-title">❌ 本次答錯題目與解析</h3>
+        ${wrongList.map(q => {
+          const exp = getExplanation(q);
+          return `
+            <div class="bank-item" style="border-left:4px solid var(--danger)">
+              <div class="q-tags" style="margin-bottom:8px">
+                <span class="badge b-cat">${q.cat}</span>
+                <span class="badge b-unit">${q.unit} (${q.diff})</span>
+              </div>
+              <div style="font-weight:700;margin-bottom:8px">${esc(q.q)}</div>
+              <div class="exp-box is-wrong">
+                <div class="exp-head">
+                  <span>你的答案：${esc(fmtAns(q, p.answers[q.id]))} ｜ 正確答案：<strong style="color:var(--success)">${esc(fmtAns(q, q.ans))}</strong></span>
+                </div>
+                <div class="exp-text">${esc(exp.text)}</div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      ` : `<div style="text-align:center;padding:24px;color:var(--success);font-weight:800">🎉 本次已作答題目全數答對！</div>`}
+    </div>
+  `;
+}
+
+function openPracticePalette() {
+  const p = state.practice;
+  const html = `
+    <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="modal-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h3 style="margin:0">📌 練習題號總覽</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">關閉</button>
+        </div>
+        <div class="palette-grid">
+          ${p.questions.map((q, idx) => {
+            const ua = p.answers[q.id];
+            const cls = [
+              "pal-btn",
+              idx === p.qIdx ? "current" : "",
+              ua !== undefined ? (ua === q.ans ? "ok" : "ng") : ""
+            ].join(" ");
+            return `<button class="${cls}" onclick="state.practice.qIdx=${idx};closeModal();render()">${idx+1}</button>`;
+          }).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById("modalRoot").innerHTML = html;
+}
+
+// ==========================================
+// 4. FULL QUESTION BANK VIEW
+// ==========================================
+function getBankFiltered() {
+  const b = state.bank;
+  const kw = b.search.trim().toLowerCase();
+  return QUESTIONS.filter(q => {
+    if (b.cat !== "ALL" && q.cat !== b.cat) return false;
+    if (b.unit !== "ALL" && q.unit !== b.unit) return false;
+    if (b.diff !== "ALL" && q.diff !== b.diff) return false;
+    if (b.type !== "ALL" && q.type !== b.type) return false;
+    if (b.status === "wrong" && !store.wrongs[q.id]) return false;
+    if (b.status === "star" && !store.stars[q.id]) return false;
+    if (b.status === "hasExp" && !q.exp) return false;
+    if (kw) {
+      const hay = (q.q + " " + (q.opts ? q.opts.join(" ") : "") + " " + q.exp + " " + q.unit + " " + q.cat).toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+}
+
+function renderBankResultsHtml() {
+  const b = state.bank;
+  const list = getBankFiltered();
+  const totalPages = Math.max(1, Math.ceil(list.length / b.perPage));
+  if (b.page > totalPages) b.page = 1;
+  const start = (b.page - 1) * b.perPage;
+  const slice = list.slice(start, start + b.perPage);
+
+  const countEl = document.getElementById("bankCountText");
+  if (countEl) countEl.textContent = `共找到 ${list.length} 題`;
+
+  return `
+    ${slice.length === 0 ? `
+      <div class="card" style="text-align:center;padding:36px;color:var(--text-muted)">找不到符合條件的題目，請嘗試更改關鍵字或篩選條件。</div>
+    ` : slice.map(q => {
+      const showAns = !b.hideAnswers || !!b.revealedIds[q.id];
+      const isStarred = !!store.stars[q.id];
+      const wrongTimes = store.wrongs[q.id] || 0;
+      return `
+        <div class="bank-item">
+          <div class="q-meta">
+            <div class="q-tags">
+              <span class="badge b-unit">#${q.id}</span>
+              <span class="badge b-cat">${q.cat}</span>
+              <span class="badge b-unit">${q.unit}</span>
+              <span class="badge ${q.diff==='易'?'b-easy':'b-hard'}">${q.diff}</span>
+              <span class="badge b-type">${q.type==='TF'?'是非':'選擇'} #${q.num}</span>
+              ${wrongTimes ? `<span class="badge b-hard">曾錯 ${wrongTimes} 次</span>` : ""}
+            </div>
+            <div class="q-actions">
+              <button class="icon-btn ${isStarred?'active-star':''}" onclick="toggleStar(${q.id})">${isStarred?'★':'☆'}</button>
+            </div>
+          </div>
+
+          <div style="font-weight:700;font-size:1.02rem;line-height:1.65;margin-bottom:8px">${esc(q.q)}</div>
+
+          ${q.type === "MC" ? `
+            <div class="bank-opts">
+              ${["A","B","C","D"].map((k,i) => `
+                <div class="bank-opt ${showAns && k===q.ans ? 'is-ans' : ''}">
+                  <strong>(${k})</strong> ${esc(q.opts[i])}
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+
+          ${showAns ? `
+            <div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);font-size:0.92rem">
+              <div style="font-weight:800;color:var(--success);margin-bottom:${q.exp?'4px':'0'}">
+                正確答案：${esc(fmtAns(q, q.ans))}
+                ${q.exp ? `<span class="badge b-cat" style="margin-left:6px">官方解析</span>` : ""}
+              </div>
+              ${q.exp ? `<div style="color:var(--text)">${esc(q.exp)}</div>` : ""}
+            </div>
+          ` : `
+            <button class="btn btn-soft btn-sm" style="margin-top:6px" onclick="state.bank.revealedIds[${q.id}]=true;updateBankResultsOnly()">👁️ 點擊顯示答案與解析</button>
+          `}
+        </div>
+      `;
+    }).join("")}
+
+    ${totalPages > 1 ? `
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <button class="btn btn-outline btn-sm" ${b.page<=1?'disabled':''} onclick="state.bank.page--;window.scrollTo({top:0,behavior:'smooth'});updateBankResultsOnly()">← 上一頁</button>
+        <span style="font-weight:700;font-size:0.9rem">第 ${b.page} / ${totalPages} 頁（共 ${list.length} 題）</span>
+        <button class="btn btn-outline btn-sm" ${b.page>=totalPages?'disabled':''} onclick="state.bank.page++;window.scrollTo({top:0,behavior:'smooth'});updateBankResultsOnly()">下一頁 →</button>
+      </div>
+    ` : ""}
+  `;
+}
+
+function updateBankResultsOnly() {
+  const el = document.getElementById("bankResultsContainer");
+  if (el) el.innerHTML = renderBankResultsHtml();
+  else render();
+}
+
+function onBankSearchInput(val) {
+  state.bank.search = val;
+  state.bank.page = 1;
+  updateBankResultsOnly();
+}
+
+function renderBank() {
+  const b = state.bank;
+  const list = getBankFiltered();
+
+  return `
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+        <h2 class="card-title" style="margin:0">📚 完整 500 題題庫瀏覽</h2>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn ${b.hideAnswers?'btn-primary':'btn-outline'} btn-sm" onclick="state.bank.hideAnswers=!state.bank.hideAnswers;state.bank.revealedIds={};render()">
+            ${b.hideAnswers ? "👁️ 背題模式：已隱藏答案" : "🙈 切換背題模式（隱藏答案）"}
+          </button>
+        </div>
+      </div>
+
+      <div class="bank-filter-grid">
+        <input class="input" type="search" placeholder="🔍 搜尋題目、選項或解析關鍵字（如：沱江、911、刺針）..." value="${esc(b.search)}" oninput="onBankSearchInput(this.value)">
+        <select class="select" onchange="state.bank.cat=this.value;state.bank.page=1;render()">
+          <option value="ALL" ${b.cat==='ALL'?'selected':''}>全部考科</option>
+          ${EXAM_SECTIONS.map(s => `<option value="${s.key}" ${b.cat===s.key?'selected':''}>${s.key}</option>`).join("")}
+        </select>
+        <select class="select" onchange="state.bank.unit=this.value;state.bank.page=1;render()">
+          <option value="ALL" ${b.unit==='ALL'?'selected':''}>全部單元</option>
+          ${UNITS.map(u => `<option value="${u}" ${b.unit===u?'selected':''}>${u}</option>`).join("")}
+        </select>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+        <div class="chip-row">
+          <button class="chip ${b.diff==='ALL'?'active':''}" onclick="state.bank.diff='ALL';state.bank.page=1;render()">全難度</button>
+          <button class="chip ${b.diff==='易'?'active':''}" onclick="state.bank.diff='易';state.bank.page=1;render()">易</button>
+          <button class="chip ${b.diff==='難'?'active':''}" onclick="state.bank.diff='難';state.bank.page=1;render()">難</button>
+          <button class="chip ${b.type==='TF'?'active':''}" onclick="state.bank.type=state.bank.type==='TF'?'ALL':'TF';state.bank.page=1;render()">是非題</button>
+          <button class="chip ${b.type==='MC'?'active':''}" onclick="state.bank.type=state.bank.type==='MC'?'ALL':'MC';state.bank.page=1;render()">選擇題</button>
+          <button class="chip ${b.status==='hasExp'?'active':''}" onclick="state.bank.status=state.bank.status==='hasExp'?'ALL':'hasExp';state.bank.page=1;render()">僅看有官方解析</button>
+        </div>
+        <div id="bankCountText" style="font-size:0.85rem;font-weight:700;color:var(--text-muted)">共找到 ${list.length} 題</div>
+      </div>
+    </div>
+
+    <div id="bankResultsContainer">
+      ${renderBankResultsHtml()}
+    </div>
+  `;
+}
+
+// ==========================================
+// 5. REVIEW VIEW (WRONGS, STARS, HISTORY)
+// ==========================================
+function renderReview() {
+  const tab = state.review.tab;
+  const wrongIds = Object.keys(store.wrongs).map(Number).sort((a, b) => store.wrongs[b] - store.wrongs[a]);
+  const starIds = Object.keys(store.stars).map(Number).sort((a, b) => store.stars[b] - store.stars[a]);
+
+  let content = "";
+
+  if (tab === "wrong") {
+    content = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+        <div style="font-weight:700;color:var(--text-muted)">目前共有 ${wrongIds.length} 題錯題待加強（依答錯次數排序）</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${wrongIds.length ? `<button class="btn btn-danger btn-sm" onclick="practiceFromIds([${wrongIds.join(',')}])">🔥 全部錯題重練</button>` : ""}
+          ${wrongIds.length ? `<button class="btn btn-outline btn-sm" onclick="if(confirm('確定要清空所有錯題紀錄嗎？')){store.wrongs={};saveStore();render();}">清空錯題本</button>` : ""}
+        </div>
+      </div>
+      ${wrongIds.length === 0 ? `
+        <div class="card" style="text-align:center;padding:40px;color:var(--text-muted)">
+          <div style="font-size:2.2rem;margin-bottom:8px">✨</div>
+          錯題本目前空空如也！開始做模擬考或練習時，答錯的題目會自動記錄在這裡。
+        </div>
+      ` : wrongIds.map(id => {
+        const q = Q_BY_ID[id];
+        if (!q) return "";
+        const exp = getExplanation(q);
+        return `
+          <div class="bank-item" style="border-left:4px solid var(--danger)">
+            <div class="q-meta">
+              <div class="q-tags">
+                <span class="badge b-hard">答錯 ${store.wrongs[id]} 次</span>
+                <span class="badge b-cat">${q.cat}</span>
+                <span class="badge b-unit">${q.unit} (${q.diff})</span>
+              </div>
+              <div class="q-actions">
+                <button class="icon-btn" onclick="removeWrong(${id})">✔ 已學會移出</button>
+              </div>
+            </div>
+            <div style="font-weight:700;margin-bottom:8px">${esc(q.q)}</div>
+            ${q.type === "MC" ? `
+              <div class="bank-opts">
+                ${["A","B","C","D"].map((k,i) => `
+                  <div class="bank-opt ${k===q.ans?'is-ans':''}"><strong>(${k})</strong> ${esc(q.opts[i])}</div>
+                `).join("")}
+              </div>
+            ` : ""}
+            <div class="exp-box is-wrong" style="margin-top:8px">
+              <div class="exp-head">
+                <span style="color:var(--success)">正確答案：${esc(fmtAns(q, q.ans))}</span>
+                <span class="badge ${exp.official?'b-cat':'b-unit'}">${exp.official?'官方解析':'重點提示'}</span>
+              </div>
+              <div class="exp-text">${esc(exp.text)}</div>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    `;
+  } else if (tab === "star") {
+    content = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+        <div style="font-weight:700;color:var(--text-muted)">共收藏 ${starIds.length} 題重點題目</div>
+        ${starIds.length ? `<button class="btn btn-primary btn-sm" onclick="practiceFromIds([${starIds.join(',')}])">⭐ 練習全部收藏題</button>` : ""}
+      </div>
+      ${starIds.length === 0 ? `
+        <div class="card" style="text-align:center;padding:40px;color:var(--text-muted)">尚未收藏題目，做題或看題庫時點擊「☆ 收藏」即可加入！</div>
+      ` : starIds.map(id => {
+        const q = Q_BY_ID[id];
+        if (!q) return "";
+        const exp = getExplanation(q);
+        return `
+          <div class="bank-item">
+            <div class="q-meta">
+              <div class="q-tags">
+                <span class="badge b-cat">${q.cat}</span>
+                <span class="badge b-unit">${q.unit} (${q.diff})</span>
+              </div>
+              <button class="icon-btn active-star" onclick="toggleStar(${id})">★ 取消收藏</button>
+            </div>
+            <div style="font-weight:700;margin-bottom:8px">${esc(q.q)}</div>
+            <div style="font-size:0.92rem;padding:10px 12px;border-radius:10px;background:var(--surface-2)">
+              <strong style="color:var(--success)">答案：${esc(fmtAns(q, q.ans))}</strong>
+              <div style="margin-top:4px">${esc(exp.text)}</div>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    `;
+  } else {
+    content = `
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div>
+            <strong>🔄 跨裝置進度備份（手機 ↔ 電腦）</strong>
+            <div style="font-size:0.82rem;color:var(--text-muted)">可匯出錯題本、收藏與考試紀錄成 JSON 檔，於另一台裝置匯入同步</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-outline btn-sm" onclick="exportProgress()">⬇️ 匯出紀錄</button>
+            <label class="btn btn-outline btn-sm" style="margin:0">
+              ⬆️ 匯入紀錄
+              <input type="file" accept=".json" style="display:none" onchange="importProgress(event)">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      ${store.history.length === 0 ? `
+        <div class="card" style="text-align:center;padding:40px;color:var(--text-muted)">尚無模擬考紀錄，快去挑戰一次正式計時測驗吧！</div>
+      ` : store.history.map((h, i) => {
+        const pct = Math.round((h.score / h.maxScore) * 100);
+        return `
+          <div class="bank-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+              <div>
+                <span class="badge ${h.mode==='full'?'b-cat':'b-type'}">${h.mode==='full'?'全真四科模擬':'單科限時模擬'}</span>
+                <span style="font-size:0.84rem;color:var(--text-muted);margin-left:8px">${esc(h.date)}</span>
+              </div>
+              <div style="font-size:1.2rem;font-weight:900;color:${pct>=60?'var(--success)':'var(--danger)'}">
+                ${h.score} / ${h.maxScore} 分（${pct}%）
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:0.84rem;color:var(--text-muted)">
+              <span>⏱️ 總耗時 ${fmtTime(h.timeUsed)}</span>
+              ${h.sections.map(s => `<span>｜${s.key}：<strong>${s.score}/${s.max}</strong></span>`).join("")}
+            </div>
+          </div>
+        `;
+      }).join("")}
+    `;
+  }
+
+  return `
+    <div class="subtabs">
+      <button class="${tab==='wrong'?'active':''}" onclick="state.review.tab='wrong';render()">❌ 錯題本 (${wrongIds.length})</button>
+      <button class="${tab==='star'?'active':''}" onclick="state.review.tab='star';render()">⭐ 我的收藏 (${starIds.length})</button>
+      <button class="${tab==='history'?'active':''}" onclick="state.review.tab='history';render()">📈 測驗紀錄 (${store.history.length})</button>
+    </div>
+    ${content}
+  `;
+}
+
+function exportProgress() {
+  const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `全民國防練習紀錄_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+
+function importProgress(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (data && typeof data === "object") {
+        store.wrongs = Object.assign(store.wrongs, data.wrongs || {});
+        store.stars = Object.assign(store.stars, data.stars || {});
+        store.practiced = Object.assign(store.practiced, data.practiced || {});
+        if (Array.isArray(data.history)) {
+          store.history = data.history.concat(store.history).slice(0, 50);
+        }
+        saveStore();
+        alert("紀錄已成功匯入並合併！");
+        render();
+      }
+    } catch (err) {
+      alert("檔案格式錯誤，無法匯入。");
+    }
+  };
+  reader.readAsText(file);
+}
+
+// ==========================================
+// DESKTOP KEYBOARD SHORTCUTS
+// ==========================================
+document.addEventListener("keydown", (e) => {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
+  const k = e.key.toUpperCase();
+
+  if (state.view === "exam" && state.exam.phase === "active") {
+    const sec = state.exam.sections[state.exam.secIdx];
+    const q = sec.questions[state.exam.qIdx];
+    if (q.type === "TF") {
+      if (k === "O" || k === "1") examSelectOption("O");
+      else if (k === "X" || k === "2") examSelectOption("X");
+    } else {
+      const map = { A:"A", B:"B", C:"C", D:"D", "1":"A", "2":"B", "3":"C", "4":"D" };
+      if (map[k]) examSelectOption(map[k]);
+    }
+    if (e.key === "ArrowLeft" && state.exam.qIdx > 0) { state.exam.qIdx--; render(); }
+    else if (e.key === "ArrowRight" && state.exam.qIdx + 1 < sec.questions.length) { state.exam.qIdx++; render(); }
+    else if (k === "F") examToggleFlag();
+  } else if (state.view === "practice" && state.practice.phase === "active") {
+    const p = state.practice;
+    const q = p.questions[p.qIdx];
+    if (!p.answers[q.id]) {
+      if (q.type === "TF") {
+        if (k === "O" || k === "1") practiceSelectOption("O");
+        else if (k === "X" || k === "2") practiceSelectOption("X");
+      } else {
+        const map = { A:"A", B:"B", C:"C", D:"D", "1":"A", "2":"B", "3":"C", "4":"D" };
+        if (map[k]) practiceSelectOption(map[k]);
+      }
+    }
+    if (e.key === "ArrowLeft" && p.qIdx > 0) { p.qIdx--; render(); }
+    else if (e.key === "ArrowRight" || (e.key === "Enter" && p.answers[q.id])) {
+      if (p.qIdx + 1 < p.questions.length) { p.qIdx++; render(); }
+      else { p.phase = "summary"; render(); }
+    }
+  }
+});
+
+// Init
+initTheme();
+updateWrongBadges();
+render();
+</script>
+</body>
+</html>
